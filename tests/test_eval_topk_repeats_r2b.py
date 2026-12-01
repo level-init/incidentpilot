@@ -67,13 +67,15 @@ def test_rule_baseline_deterministic(rules, topk):
     )
 
     candidates = sorted({d.key for d in load_all_definitions()})
+    # Pass B added hard-tier keys; closed set is easy 8 + hard (≥13 total).
+    assert len(candidates) >= 8
     definition = resolve_scenario_name("bad-deployment")
     snap = topk.build_sanitized_snapshot(definition, CATALOG)
     a = rules.rank_rule_baseline(snap, candidates)
     b = rules.rank_rule_baseline(snap, candidates)
     assert a == b
     assert set(a) == set(candidates)
-    assert len(a) == 8
+    assert len(a) == len(candidates)
 
 
 def test_rule_baseline_covers_all_faults(rules, topk):
