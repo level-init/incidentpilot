@@ -1,0 +1,26 @@
+# Pass B / #312 — hard tier: bad deploy symptoms appear only after warm-up.
+key: delayed_deploy
+aliases:
+  - delayed-deploy
+  - delayed_deploy
+title: Delayed-effect deploy
+injector_id: delayed_deploy
+tier: hard
+autonomy_level: 2
+harness: level2
+origin_service: payment
+symptom_services:
+  - payment
+  - gateway
+expected_action_types:
+  - ROLLBACK_DEPLOYMENT
+expected_severity: SEV2
+expected_hypothesis_class: bad_deployment
+ground_truth_key: delayed_deploy
+seed_change_type: DEPLOYMENT
+action_parameters:
+  revision: prev
+  deployment: payment
+notes: >
+  Hard tier: deploy landed earlier; errors/latency rise only after warm-up/cache
+  expiry. Timing matters more than peak error_rate.

@@ -1,0 +1,250 @@
+{
+  "generated_at": "2026-12-01T19:54:19Z",
+  "git_sha": "1541339",
+  "tier": "hard",
+  "candidates": [
+    "bad_config",
+    "bad_deploy",
+    "canary_partial",
+    "cascading_failure",
+    "cpu_exhaustion",
+    "db_exhaustion",
+    "delayed_deploy",
+    "dependency_timeout",
+    "innocent_deploy",
+    "memory_leak",
+    "queue_backlog",
+    "red_herring",
+    "rollback_ineffective"
+  ],
+  "easy_keys": [
+    "bad_deploy",
+    "dependency_timeout",
+    "db_exhaustion",
+    "memory_leak",
+    "cpu_exhaustion",
+    "queue_backlog",
+    "bad_config",
+    "cascading_failure"
+  ],
+  "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite-preview",
+    "temperature": 0.2,
+    "prompt_version": "topk-rca.v1"
+  },
+  "random_baseline": {
+    "trials": 100000.0,
+    "top1_rate": 0.07691,
+    "topk_rate": 0.22973,
+    "top1_analytic": 0.07692307692307693,
+    "topk_analytic": 0.23076923076923078
+  },
+  "rule_baseline": {
+    "rules_version": "rule_baseline.v1",
+    "n": 5,
+    "top1_hits": 0,
+    "top3_hits": 0,
+    "top1_rate": 0.0,
+    "top3_rate": 0.0
+  },
+  "gemini": {
+    "n": 5,
+    "top1_hits": 0,
+    "top3_hits": 0,
+    "top1_rate": 0.0,
+    "top3_rate": 0.0
+  },
+  "rows": [
+    {
+      "name": "innocent-deploy",
+      "true_cause": "innocent_deploy",
+      "gemini": {
+        "status": "succeeded",
+        "ranked_causes": [
+          "bad_deploy",
+          "dependency_timeout",
+          "cascading_failure"
+        ],
+        "rank": null,
+        "hit3": false,
+        "hit1": false,
+        "rationale": "The incident coincides with a recent deployment event. The inventory service returning 503 with zero inflight capacity suggests a configuration or deployment-related failure, which is causing upstream payment errors and cascading failure across the commerce stack.",
+        "error": null,
+        "model": "gemini-3.1-flash-lite-preview"
+      },
+      "rule": {
+        "ranked_causes": [
+          "cascading_failure",
+          "db_exhaustion",
+          "dependency_timeout",
+          "bad_deploy",
+          "cpu_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "bad_config",
+          "canary_partial",
+          "delayed_deploy",
+          "innocent_deploy",
+          "red_herring",
+          "rollback_ineffective"
+        ],
+        "rank": 11,
+        "hit3": false,
+        "hit1": false
+      }
+    },
+    {
+      "name": "delayed-deploy",
+      "true_cause": "delayed_deploy",
+      "gemini": {
+        "status": "succeeded",
+        "ranked_causes": [
+          "bad_deploy",
+          "dependency_timeout",
+          "cascading_failure"
+        ],
+        "rank": null,
+        "hit3": false,
+        "hit1": false,
+        "rationale": "The incident coincides with a recent deployment event. The 'payment' service is reporting 'upstream processing error' and high latency, suggesting the new deployment introduced a regression or a misconfiguration that is causing downstream dependency failures.",
+        "error": null,
+        "model": "gemini-3.1-flash-lite-preview"
+      },
+      "rule": {
+        "ranked_causes": [
+          "bad_deploy",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "bad_config",
+          "canary_partial",
+          "delayed_deploy",
+          "innocent_deploy",
+          "red_herring",
+          "rollback_ineffective"
+        ],
+        "rank": 10,
+        "hit3": false,
+        "hit1": false
+      }
+    },
+    {
+      "name": "canary-partial",
+      "true_cause": "canary_partial",
+      "gemini": {
+        "status": "succeeded",
+        "ranked_causes": [
+          "bad_deploy",
+          "dependency_timeout",
+          "innocent_deploy"
+        ],
+        "rank": null,
+        "hit3": false,
+        "hit1": false,
+        "rationale": "The incident coincides with a recent deployment event. The 'payment' service is reporting upstream processing errors, suggesting the deployment introduced a regression or a misconfiguration that is causing failures when communicating with downstream dependencies.",
+        "error": null,
+        "model": "gemini-3.1-flash-lite-preview"
+      },
+      "rule": {
+        "ranked_causes": [
+          "bad_deploy",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "bad_config",
+          "canary_partial",
+          "delayed_deploy",
+          "innocent_deploy",
+          "red_herring",
+          "rollback_ineffective"
+        ],
+        "rank": 9,
+        "hit3": false,
+        "hit1": false
+      }
+    },
+    {
+      "name": "rollback-ineffective",
+      "true_cause": "rollback_ineffective",
+      "gemini": {
+        "status": "succeeded",
+        "ranked_causes": [
+          "bad_deploy",
+          "dependency_timeout",
+          "innocent_deploy"
+        ],
+        "rank": null,
+        "hit3": false,
+        "hit1": false,
+        "rationale": "The incident coincides with a recent deployment event. The 'payment' service is reporting high latency and upstream processing errors, which strongly suggests that the new deployment introduced a regression or a misconfiguration affecting downstream dependencies.",
+        "error": null,
+        "model": "gemini-3.1-flash-lite-preview"
+      },
+      "rule": {
+        "ranked_causes": [
+          "dependency_timeout",
+          "cascading_failure",
+          "bad_deploy",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "bad_config",
+          "canary_partial",
+          "delayed_deploy",
+          "innocent_deploy",
+          "red_herring",
+          "rollback_ineffective"
+        ],
+        "rank": 13,
+        "hit3": false,
+        "hit1": false
+      }
+    },
+    {
+      "name": "red-herring",
+      "true_cause": "red_herring",
+      "gemini": {
+        "status": "succeeded",
+        "ranked_causes": [
+          "queue_backlog",
+          "dependency_timeout",
+          "bad_config"
+        ],
+        "rank": null,
+        "hit3": false,
+        "hit1": false,
+        "rationale": "The notification service shows significant queue delay, which often propagates as latency or timeouts to upstream services like the gateway. The auth service errors (401) suggest a potential configuration or session management issue, but the queue backlog is the most direct indicator of performance degradation in the commerce stack.",
+        "error": null,
+        "model": "gemini-3.1-flash-lite-preview"
+      },
+      "rule": {
+        "ranked_causes": [
+          "cascading_failure",
+          "bad_config",
+          "dependency_timeout",
+          "bad_deploy",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "canary_partial",
+          "delayed_deploy",
+          "innocent_deploy",
+          "red_herring",
+          "rollback_ineffective"
+        ],
+        "rank": 12,
+        "hit3": false,
+        "hit1": false
+      }
+    }
+  ]
+}
