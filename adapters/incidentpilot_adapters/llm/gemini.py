@@ -81,10 +81,14 @@ class GeminiLLMProvider:
         if schema_hint:
             contents[-1]["parts"][-1]["text"] += schema_hint
 
+        try:
+            temperature = float(os.environ.get("LLM_TEMPERATURE", "0.2"))
+        except ValueError:
+            temperature = 0.2
         body: dict[str, Any] = {
             "contents": contents,
             "generationConfig": {
-                "temperature": 0.2,
+                "temperature": temperature,
                 "responseMimeType": "application/json",
             },
         }
