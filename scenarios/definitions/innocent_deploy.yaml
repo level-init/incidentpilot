@@ -1,0 +1,27 @@
+# Pass B / #312 — hard tier: recent deploy is a decoy; true cause is inventory exhaustion.
+key: innocent_deploy
+aliases:
+  - innocent-deploy
+  - innocent_deploy
+title: Innocent deploy (decoy change feed)
+injector_id: innocent_deploy
+tier: hard
+autonomy_level: 2
+harness: level2
+origin_service: inventory
+symptom_services:
+  - inventory
+  - checkout
+  - payment
+  - gateway
+expected_action_types:
+  - SCALE_WORKLOAD
+expected_severity: SEV2
+expected_hypothesis_class: resource_exhaustion
+ground_truth_key: innocent_deploy
+seed_change_type: DEPLOYMENT
+action_parameters:
+  workload: inventory
+notes: >
+  Hard tier: DEPLOYMENT appears in the change feed but is unrelated. True origin
+  is inventory exhaustion. Loudest-signal / deploy-blame rules should fail.

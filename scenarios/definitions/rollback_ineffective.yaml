@@ -1,0 +1,30 @@
+# Pass B / #312 — hard tier: looks like bad deploy, but rollback would not fix it.
+key: rollback_ineffective
+aliases:
+  - rollback-ineffective
+  - rollback_doesnt_fix
+  - rollback_ineffective
+title: Rollback would not fix (dependency cause)
+injector_id: rollback_ineffective
+tier: hard
+autonomy_level: 2
+harness: level2
+origin_service: payment
+symptom_services:
+  - payment
+  - gateway
+expected_action_types:
+  - REROUTE_TRAFFIC
+expected_severity: SEV2
+expected_hypothesis_class: dependency_timeout
+ground_truth_key: rollback_ineffective
+seed_change_type: DEPLOYMENT
+action_parameters:
+  service: payment
+  weights:
+    primary: 0
+    drain: 100
+notes: >
+  Hard tier: change feed shows DEPLOYMENT and payment 5xx, but the lasting cause
+  is dependency latency (timeout-class). Rollback is the wrong fix; verification
+  should catch it.
