@@ -45,7 +45,10 @@ CATALOG: dict[str, list[dict[str, Any]]] = {
         {
             "service": "checkout",
             "effects": {
+                # Pass D / #316: absolute MB alone was dismissed by Gemini; expose growth.
                 "alloc_mb": 8,
+                "alloc_mb_series": [2.0, 4.0, 6.0, 8.0],
+                "alloc_trend_mb_per_min": 2.0,
             },
         }
     ],
@@ -125,6 +128,7 @@ CATALOG: dict[str, list[dict[str, Any]]] = {
                 "error_status": 500,
                 "error_detail": "upstream processing error",
                 "latency_ms": 800,
+                "error_ramp": "gradual_after_warmup",
             },
         }
     ],
@@ -136,6 +140,7 @@ CATALOG: dict[str, list[dict[str, Any]]] = {
                 "error_rate": 0.18,
                 "error_status": 500,
                 "error_detail": "upstream processing error",
+                "replica_spread": "partial",
             },
         }
     ],
@@ -148,6 +153,7 @@ CATALOG: dict[str, list[dict[str, Any]]] = {
                 "error_status": 500,
                 "error_detail": "upstream processing error",
                 "latency_ms": 12_000,
+                "symptoms_after_rollback": "unchanged",
             },
         }
     ],
@@ -158,6 +164,7 @@ CATALOG: dict[str, list[dict[str, Any]]] = {
             "effects": {
                 "queue_delay_ms": 2500,
                 "latency_ms": 900,
+                "alert_severity": "page",
             },
         },
         {
@@ -167,7 +174,70 @@ CATALOG: dict[str, list[dict[str, Any]]] = {
                 "error_rate": 0.25,
                 "error_status": 401,
                 "error_detail": "invalid session",
+                "alert_severity": "ticket",
             },
+        },
+    ],
+}
+
+
+# Pass D / #316: change-feed discriminators for sanitized snapshots (no GT labels).
+# Used by top-k snapshot builder; not applied as injector runtime effects.
+CHANGE_FEED: dict[str, list[dict[str, Any]]] = {
+    "bad_deploy": [
+        {
+            "type": "DEPLOYMENT",
+            "target_service": "payment",
+            "age_minutes": 20,
+            "note": "recent change observed in change feed",
+        }
+    ],
+    "bad_config": [
+        {
+            "type": "CONFIG_CHANGE",
+            "target_service": "auth",
+            "age_minutes": 30,
+            "note": "recent change observed in change feed",
+        }
+    ],
+    "innocent_deploy": [
+        {
+            "type": "DEPLOYMENT",
+            "target_service": "payment",
+            "age_minutes": 15,
+            "note": "recent change observed in change feed",
+        }
+    ],
+    "delayed_deploy": [
+        {
+            "type": "DEPLOYMENT",
+            "target_service": "payment",
+            "age_minutes": 180,
+            "note": "older deploy; symptoms rose after warm-up window",
+        }
+    ],
+    "canary_partial": [
+        {
+            "type": "DEPLOYMENT",
+            "target_service": "payment",
+            "age_minutes": 25,
+            "canary_percent": 10,
+            "note": "canary / partial rollout observed in change feed",
+        }
+    ],
+    "rollback_ineffective": [
+        {
+            "type": "DEPLOYMENT",
+            "target_service": "payment",
+            "age_minutes": 45,
+            "note": "prior deployment observed in change feed",
+        },
+        {
+            "type": "ROLLBACK",
+            "target_service": "payment",
+            "age_minutes": 12,
+            "rollback_of": "payment",
+            "note": "rollback completed; check whether symptoms cleared",
         },
     ],
 }

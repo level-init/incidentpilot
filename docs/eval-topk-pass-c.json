@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01T19:59:52Z",
-  "git_sha": "846bdb5",
+  "generated_at": "2026-12-01T20:14:34Z",
+  "git_sha": "66e8251",
   "tier": "pass_c",
   "generator_version": "scenario_generator.v1",
   "seed": 314,
@@ -20,7 +20,7 @@
     "provider": "gemini",
     "model": "unknown",
     "temperature": 0.2,
-    "prompt_version": "topk-rca.v1",
+    "prompt_version": "topk-rca.v2",
     "skipped": true
   },
   "random_baseline": {
