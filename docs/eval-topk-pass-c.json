@@ -1,0 +1,3045 @@
+{
+  "generated_at": "2026-12-01T19:59:52Z",
+  "git_sha": "846bdb5",
+  "tier": "pass_c",
+  "generator_version": "scenario_generator.v1",
+  "seed": 314,
+  "n_per_class": 5,
+  "n_variants": 40,
+  "candidates": [
+    "bad_deploy",
+    "dependency_timeout",
+    "db_exhaustion",
+    "memory_leak",
+    "cpu_exhaustion",
+    "queue_backlog",
+    "bad_config",
+    "cascading_failure"
+  ],
+  "llm": {
+    "provider": "gemini",
+    "model": "unknown",
+    "temperature": 0.2,
+    "prompt_version": "topk-rca.v1",
+    "skipped": true
+  },
+  "random_baseline": {
+    "trials": 100000.0,
+    "top1_rate": 0.12471,
+    "topk_rate": 0.37555,
+    "top1_analytic": 0.125,
+    "topk_analytic": 0.375
+  },
+  "ablations": [
+    {
+      "ablation": "metrics_only",
+      "rule_v1": {
+        "n": 40,
+        "top1_hits": 34,
+        "top3_hits": 35,
+        "top1_rate": 0.85,
+        "top3_rate": 0.875
+      },
+      "rule_v2": {
+        "n": 40,
+        "top1_hits": 39,
+        "top3_hits": 40,
+        "top1_rate": 0.975,
+        "top3_rate": 1.0
+      },
+      "rows": [
+        {
+          "id": "bad_deploy/s314/v0",
+          "true_cause": "bad_deploy",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_deploy/s314/v1",
+          "true_cause": "bad_deploy",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_deploy/s314/v2",
+          "true_cause": "bad_deploy",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_deploy/s314/v3",
+          "true_cause": "bad_deploy",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_deploy/s314/v4",
+          "true_cause": "bad_deploy",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "dependency_timeout/s314/v0",
+          "true_cause": "dependency_timeout",
+          "v1": {
+            "rank": 3,
+            "hit1": false,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 3,
+            "hit1": false,
+            "hit3": true
+          }
+        },
+        {
+          "id": "dependency_timeout/s314/v1",
+          "true_cause": "dependency_timeout",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "dependency_timeout/s314/v2",
+          "true_cause": "dependency_timeout",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "dependency_timeout/s314/v3",
+          "true_cause": "dependency_timeout",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "dependency_timeout/s314/v4",
+          "true_cause": "dependency_timeout",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "db_exhaustion/s314/v0",
+          "true_cause": "db_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "db_exhaustion/s314/v1",
+          "true_cause": "db_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "db_exhaustion/s314/v2",
+          "true_cause": "db_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "db_exhaustion/s314/v3",
+          "true_cause": "db_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "db_exhaustion/s314/v4",
+          "true_cause": "db_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "memory_leak/s314/v0",
+          "true_cause": "memory_leak",
+          "v1": {
+            "rank": 6,
+            "hit1": false,
+            "hit3": false
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "memory_leak/s314/v1",
+          "true_cause": "memory_leak",
+          "v1": {
+            "rank": 6,
+            "hit1": false,
+            "hit3": false
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "memory_leak/s314/v2",
+          "true_cause": "memory_leak",
+          "v1": {
+            "rank": 6,
+            "hit1": false,
+            "hit3": false
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "memory_leak/s314/v3",
+          "true_cause": "memory_leak",
+          "v1": {
+            "rank": 6,
+            "hit1": false,
+            "hit3": false
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "memory_leak/s314/v4",
+          "true_cause": "memory_leak",
+          "v1": {
+            "rank": 6,
+            "hit1": false,
+            "hit3": false
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cpu_exhaustion/s314/v0",
+          "true_cause": "cpu_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cpu_exhaustion/s314/v1",
+          "true_cause": "cpu_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cpu_exhaustion/s314/v2",
+          "true_cause": "cpu_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cpu_exhaustion/s314/v3",
+          "true_cause": "cpu_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cpu_exhaustion/s314/v4",
+          "true_cause": "cpu_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "queue_backlog/s314/v0",
+          "true_cause": "queue_backlog",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "queue_backlog/s314/v1",
+          "true_cause": "queue_backlog",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "queue_backlog/s314/v2",
+          "true_cause": "queue_backlog",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "queue_backlog/s314/v3",
+          "true_cause": "queue_backlog",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "queue_backlog/s314/v4",
+          "true_cause": "queue_backlog",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_config/s314/v0",
+          "true_cause": "bad_config",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_config/s314/v1",
+          "true_cause": "bad_config",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_config/s314/v2",
+          "true_cause": "bad_config",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_config/s314/v3",
+          "true_cause": "bad_config",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_config/s314/v4",
+          "true_cause": "bad_config",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cascading_failure/s314/v0",
+          "true_cause": "cascading_failure",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cascading_failure/s314/v1",
+          "true_cause": "cascading_failure",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cascading_failure/s314/v2",
+          "true_cause": "cascading_failure",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cascading_failure/s314/v3",
+          "true_cause": "cascading_failure",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cascading_failure/s314/v4",
+          "true_cause": "cascading_failure",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        }
+      ]
+    },
+    {
+      "ablation": "metrics_plus_changes",
+      "rule_v1": {
+        "n": 40,
+        "top1_hits": 34,
+        "top3_hits": 35,
+        "top1_rate": 0.85,
+        "top3_rate": 0.875
+      },
+      "rule_v2": {
+        "n": 40,
+        "top1_hits": 39,
+        "top3_hits": 40,
+        "top1_rate": 0.975,
+        "top3_rate": 1.0
+      },
+      "rows": [
+        {
+          "id": "bad_deploy/s314/v0",
+          "true_cause": "bad_deploy",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_deploy/s314/v1",
+          "true_cause": "bad_deploy",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_deploy/s314/v2",
+          "true_cause": "bad_deploy",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_deploy/s314/v3",
+          "true_cause": "bad_deploy",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_deploy/s314/v4",
+          "true_cause": "bad_deploy",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "dependency_timeout/s314/v0",
+          "true_cause": "dependency_timeout",
+          "v1": {
+            "rank": 3,
+            "hit1": false,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 3,
+            "hit1": false,
+            "hit3": true
+          }
+        },
+        {
+          "id": "dependency_timeout/s314/v1",
+          "true_cause": "dependency_timeout",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "dependency_timeout/s314/v2",
+          "true_cause": "dependency_timeout",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "dependency_timeout/s314/v3",
+          "true_cause": "dependency_timeout",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "dependency_timeout/s314/v4",
+          "true_cause": "dependency_timeout",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "db_exhaustion/s314/v0",
+          "true_cause": "db_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "db_exhaustion/s314/v1",
+          "true_cause": "db_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "db_exhaustion/s314/v2",
+          "true_cause": "db_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "db_exhaustion/s314/v3",
+          "true_cause": "db_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "db_exhaustion/s314/v4",
+          "true_cause": "db_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "memory_leak/s314/v0",
+          "true_cause": "memory_leak",
+          "v1": {
+            "rank": 6,
+            "hit1": false,
+            "hit3": false
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "memory_leak/s314/v1",
+          "true_cause": "memory_leak",
+          "v1": {
+            "rank": 6,
+            "hit1": false,
+            "hit3": false
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "memory_leak/s314/v2",
+          "true_cause": "memory_leak",
+          "v1": {
+            "rank": 6,
+            "hit1": false,
+            "hit3": false
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "memory_leak/s314/v3",
+          "true_cause": "memory_leak",
+          "v1": {
+            "rank": 6,
+            "hit1": false,
+            "hit3": false
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "memory_leak/s314/v4",
+          "true_cause": "memory_leak",
+          "v1": {
+            "rank": 6,
+            "hit1": false,
+            "hit3": false
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cpu_exhaustion/s314/v0",
+          "true_cause": "cpu_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cpu_exhaustion/s314/v1",
+          "true_cause": "cpu_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cpu_exhaustion/s314/v2",
+          "true_cause": "cpu_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cpu_exhaustion/s314/v3",
+          "true_cause": "cpu_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cpu_exhaustion/s314/v4",
+          "true_cause": "cpu_exhaustion",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "queue_backlog/s314/v0",
+          "true_cause": "queue_backlog",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "queue_backlog/s314/v1",
+          "true_cause": "queue_backlog",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "queue_backlog/s314/v2",
+          "true_cause": "queue_backlog",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "queue_backlog/s314/v3",
+          "true_cause": "queue_backlog",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "queue_backlog/s314/v4",
+          "true_cause": "queue_backlog",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_config/s314/v0",
+          "true_cause": "bad_config",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_config/s314/v1",
+          "true_cause": "bad_config",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_config/s314/v2",
+          "true_cause": "bad_config",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_config/s314/v3",
+          "true_cause": "bad_config",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "bad_config/s314/v4",
+          "true_cause": "bad_config",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cascading_failure/s314/v0",
+          "true_cause": "cascading_failure",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cascading_failure/s314/v1",
+          "true_cause": "cascading_failure",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cascading_failure/s314/v2",
+          "true_cause": "cascading_failure",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cascading_failure/s314/v3",
+          "true_cause": "cascading_failure",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        },
+        {
+          "id": "cascading_failure/s314/v4",
+          "true_cause": "cascading_failure",
+          "v1": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          },
+          "v2": {
+            "rank": 1,
+            "hit1": true,
+            "hit3": true
+          }
+        }
+      ]
+    },
+    {
+      "ablation": "full",
+      "rule_v1": {
+        "n": 40,
+        "top1_hits": 34,
+        "top3_hits": 35,
+        "top1_rate": 0.85,
+        "top3_rate": 0.875
+      },
+      "rule_v2": {
+        "n": 40,
+        "top1_hits": 39,
+        "top3_hits": 40,
+        "top1_rate": 0.975,
+        "top3_rate": 1.0
+      },
+      "rows": [
+        {
+          "id": "bad_deploy/s314/v0",
+          "true_cause": "bad_deploy",
+          "meta": {
+            "seed": 314,
+            "variant_index": 0,
+            "intensity": 1.5,
+            "noise_services": [],
+            "with_change": true,
+            "with_traces": false,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "bad_deploy",
+              "cascading_failure",
+              "dependency_timeout",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "bad_deploy",
+              "cascading_failure",
+              "dependency_timeout",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "bad_deploy/s314/v1",
+          "true_cause": "bad_deploy",
+          "meta": {
+            "seed": 314,
+            "variant_index": 1,
+            "intensity": 1.5,
+            "noise_services": [
+              "gateway"
+            ],
+            "with_change": true,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "bad_deploy",
+              "cascading_failure",
+              "dependency_timeout",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "bad_deploy",
+              "cascading_failure",
+              "dependency_timeout",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "bad_deploy/s314/v2",
+          "true_cause": "bad_deploy",
+          "meta": {
+            "seed": 314,
+            "variant_index": 2,
+            "intensity": 0.6,
+            "noise_services": [],
+            "with_change": true,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "bad_deploy",
+              "cascading_failure",
+              "dependency_timeout",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "bad_deploy",
+              "cascading_failure",
+              "dependency_timeout",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "bad_deploy/s314/v3",
+          "true_cause": "bad_deploy",
+          "meta": {
+            "seed": 314,
+            "variant_index": 3,
+            "intensity": 0.6,
+            "noise_services": [],
+            "with_change": true,
+            "with_traces": false,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "bad_deploy",
+              "cascading_failure",
+              "dependency_timeout",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "bad_deploy",
+              "cascading_failure",
+              "dependency_timeout",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "bad_deploy/s314/v4",
+          "true_cause": "bad_deploy",
+          "meta": {
+            "seed": 314,
+            "variant_index": 4,
+            "intensity": 1.5,
+            "noise_services": [
+              "gateway",
+              "auth"
+            ],
+            "with_change": true,
+            "with_traces": false,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "bad_deploy",
+              "cascading_failure",
+              "dependency_timeout",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "bad_deploy",
+              "cascading_failure",
+              "dependency_timeout",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "dependency_timeout/s314/v0",
+          "true_cause": "dependency_timeout",
+          "meta": {
+            "seed": 314,
+            "variant_index": 0,
+            "intensity": 0.6,
+            "noise_services": [
+              "inventory",
+              "notification"
+            ],
+            "with_change": true,
+            "with_traces": false,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "bad_deploy",
+              "cascading_failure",
+              "dependency_timeout",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 3,
+            "hit3": true,
+            "hit1": false
+          },
+          "v2": {
+            "ranked_causes": [
+              "bad_deploy",
+              "cascading_failure",
+              "dependency_timeout",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 3,
+            "hit3": true,
+            "hit1": false
+          }
+        },
+        {
+          "id": "dependency_timeout/s314/v1",
+          "true_cause": "dependency_timeout",
+          "meta": {
+            "seed": 314,
+            "variant_index": 1,
+            "intensity": 1.5,
+            "noise_services": [],
+            "with_change": true,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "dependency_timeout",
+              "cascading_failure",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "dependency_timeout",
+              "cascading_failure",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "dependency_timeout/s314/v2",
+          "true_cause": "dependency_timeout",
+          "meta": {
+            "seed": 314,
+            "variant_index": 2,
+            "intensity": 1.25,
+            "noise_services": [
+              "notification"
+            ],
+            "with_change": false,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "dependency_timeout",
+              "cascading_failure",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "dependency_timeout",
+              "cascading_failure",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "dependency_timeout/s314/v3",
+          "true_cause": "dependency_timeout",
+          "meta": {
+            "seed": 314,
+            "variant_index": 3,
+            "intensity": 1.25,
+            "noise_services": [],
+            "with_change": false,
+            "with_traces": false,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "dependency_timeout",
+              "cascading_failure",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "dependency_timeout",
+              "cascading_failure",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "dependency_timeout/s314/v4",
+          "true_cause": "dependency_timeout",
+          "meta": {
+            "seed": 314,
+            "variant_index": 4,
+            "intensity": 1.25,
+            "noise_services": [
+              "auth",
+              "inventory"
+            ],
+            "with_change": true,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "dependency_timeout",
+              "cascading_failure",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "dependency_timeout",
+              "cascading_failure",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "db_exhaustion/s314/v0",
+          "true_cause": "db_exhaustion",
+          "meta": {
+            "seed": 314,
+            "variant_index": 0,
+            "intensity": 1.5,
+            "noise_services": [],
+            "with_change": false,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "db_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "db_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "db_exhaustion/s314/v1",
+          "true_cause": "db_exhaustion",
+          "meta": {
+            "seed": 314,
+            "variant_index": 1,
+            "intensity": 0.6,
+            "noise_services": [
+              "auth",
+              "notification"
+            ],
+            "with_change": true,
+            "with_traces": false,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "db_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "db_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "db_exhaustion/s314/v2",
+          "true_cause": "db_exhaustion",
+          "meta": {
+            "seed": 314,
+            "variant_index": 2,
+            "intensity": 1.25,
+            "noise_services": [
+              "notification",
+              "checkout"
+            ],
+            "with_change": false,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "db_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "db_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "db_exhaustion/s314/v3",
+          "true_cause": "db_exhaustion",
+          "meta": {
+            "seed": 314,
+            "variant_index": 3,
+            "intensity": 1.25,
+            "noise_services": [
+              "notification"
+            ],
+            "with_change": false,
+            "with_traces": false,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "db_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "db_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "db_exhaustion/s314/v4",
+          "true_cause": "db_exhaustion",
+          "meta": {
+            "seed": 314,
+            "variant_index": 4,
+            "intensity": 0.6,
+            "noise_services": [
+              "gateway"
+            ],
+            "with_change": true,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "db_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "db_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "memory_leak/s314/v0",
+          "true_cause": "memory_leak",
+          "meta": {
+            "seed": 314,
+            "variant_index": 0,
+            "intensity": 1.25,
+            "noise_services": [
+              "notification"
+            ],
+            "with_change": true,
+            "with_traces": true,
+            "with_alloc_trend": true
+          },
+          "v1": {
+            "ranked_causes": [
+              "cpu_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 6,
+            "hit3": false,
+            "hit1": false
+          },
+          "v2": {
+            "ranked_causes": [
+              "memory_leak",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "memory_leak/s314/v1",
+          "true_cause": "memory_leak",
+          "meta": {
+            "seed": 314,
+            "variant_index": 1,
+            "intensity": 0.85,
+            "noise_services": [
+              "inventory",
+              "gateway"
+            ],
+            "with_change": false,
+            "with_traces": false,
+            "with_alloc_trend": true
+          },
+          "v1": {
+            "ranked_causes": [
+              "cpu_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 6,
+            "hit3": false,
+            "hit1": false
+          },
+          "v2": {
+            "ranked_causes": [
+              "memory_leak",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "memory_leak/s314/v2",
+          "true_cause": "memory_leak",
+          "meta": {
+            "seed": 314,
+            "variant_index": 2,
+            "intensity": 1.0,
+            "noise_services": [
+              "gateway",
+              "notification"
+            ],
+            "with_change": false,
+            "with_traces": true,
+            "with_alloc_trend": true
+          },
+          "v1": {
+            "ranked_causes": [
+              "cpu_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 6,
+            "hit3": false,
+            "hit1": false
+          },
+          "v2": {
+            "ranked_causes": [
+              "memory_leak",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "memory_leak/s314/v3",
+          "true_cause": "memory_leak",
+          "meta": {
+            "seed": 314,
+            "variant_index": 3,
+            "intensity": 1.5,
+            "noise_services": [
+              "gateway",
+              "payment"
+            ],
+            "with_change": false,
+            "with_traces": true,
+            "with_alloc_trend": true
+          },
+          "v1": {
+            "ranked_causes": [
+              "cpu_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 6,
+            "hit3": false,
+            "hit1": false
+          },
+          "v2": {
+            "ranked_causes": [
+              "memory_leak",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "memory_leak/s314/v4",
+          "true_cause": "memory_leak",
+          "meta": {
+            "seed": 314,
+            "variant_index": 4,
+            "intensity": 0.85,
+            "noise_services": [
+              "gateway",
+              "notification"
+            ],
+            "with_change": false,
+            "with_traces": true,
+            "with_alloc_trend": true
+          },
+          "v1": {
+            "ranked_causes": [
+              "cpu_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 6,
+            "hit3": false,
+            "hit1": false
+          },
+          "v2": {
+            "ranked_causes": [
+              "memory_leak",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "cpu_exhaustion/s314/v0",
+          "true_cause": "cpu_exhaustion",
+          "meta": {
+            "seed": 314,
+            "variant_index": 0,
+            "intensity": 0.6,
+            "noise_services": [
+              "notification"
+            ],
+            "with_change": false,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "cpu_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "cpu_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "cpu_exhaustion/s314/v1",
+          "true_cause": "cpu_exhaustion",
+          "meta": {
+            "seed": 314,
+            "variant_index": 1,
+            "intensity": 0.85,
+            "noise_services": [
+              "gateway"
+            ],
+            "with_change": true,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "cpu_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "cpu_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "cpu_exhaustion/s314/v2",
+          "true_cause": "cpu_exhaustion",
+          "meta": {
+            "seed": 314,
+            "variant_index": 2,
+            "intensity": 0.6,
+            "noise_services": [],
+            "with_change": true,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "cpu_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "cpu_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "cpu_exhaustion/s314/v3",
+          "true_cause": "cpu_exhaustion",
+          "meta": {
+            "seed": 314,
+            "variant_index": 3,
+            "intensity": 1.0,
+            "noise_services": [
+              "notification"
+            ],
+            "with_change": false,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "cpu_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "cpu_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "cpu_exhaustion/s314/v4",
+          "true_cause": "cpu_exhaustion",
+          "meta": {
+            "seed": 314,
+            "variant_index": 4,
+            "intensity": 0.85,
+            "noise_services": [
+              "payment",
+              "auth"
+            ],
+            "with_change": false,
+            "with_traces": false,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "cpu_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "cpu_exhaustion",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "queue_backlog/s314/v0",
+          "true_cause": "queue_backlog",
+          "meta": {
+            "seed": 314,
+            "variant_index": 0,
+            "intensity": 0.85,
+            "noise_services": [
+              "payment",
+              "gateway"
+            ],
+            "with_change": false,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "queue_backlog",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "queue_backlog",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "queue_backlog/s314/v1",
+          "true_cause": "queue_backlog",
+          "meta": {
+            "seed": 314,
+            "variant_index": 1,
+            "intensity": 1.0,
+            "noise_services": [
+              "gateway",
+              "checkout"
+            ],
+            "with_change": true,
+            "with_traces": false,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "queue_backlog",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "queue_backlog",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "queue_backlog/s314/v2",
+          "true_cause": "queue_backlog",
+          "meta": {
+            "seed": 314,
+            "variant_index": 2,
+            "intensity": 1.0,
+            "noise_services": [
+              "inventory"
+            ],
+            "with_change": false,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "queue_backlog",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "queue_backlog",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "queue_backlog/s314/v3",
+          "true_cause": "queue_backlog",
+          "meta": {
+            "seed": 314,
+            "variant_index": 3,
+            "intensity": 1.25,
+            "noise_services": [
+              "payment",
+              "checkout"
+            ],
+            "with_change": true,
+            "with_traces": false,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "queue_backlog",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "queue_backlog",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "queue_backlog/s314/v4",
+          "true_cause": "queue_backlog",
+          "meta": {
+            "seed": 314,
+            "variant_index": 4,
+            "intensity": 0.85,
+            "noise_services": [
+              "auth"
+            ],
+            "with_change": true,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "queue_backlog",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "queue_backlog",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "bad_config/s314/v0",
+          "true_cause": "bad_config",
+          "meta": {
+            "seed": 314,
+            "variant_index": 0,
+            "intensity": 0.85,
+            "noise_services": [],
+            "with_change": true,
+            "with_traces": false,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "bad_config",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "bad_config",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "bad_config/s314/v1",
+          "true_cause": "bad_config",
+          "meta": {
+            "seed": 314,
+            "variant_index": 1,
+            "intensity": 0.85,
+            "noise_services": [
+              "checkout",
+              "inventory"
+            ],
+            "with_change": true,
+            "with_traces": false,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "bad_config",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "bad_config",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "bad_config/s314/v2",
+          "true_cause": "bad_config",
+          "meta": {
+            "seed": 314,
+            "variant_index": 2,
+            "intensity": 1.5,
+            "noise_services": [
+              "payment"
+            ],
+            "with_change": true,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "bad_config",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "bad_config",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "bad_config/s314/v3",
+          "true_cause": "bad_config",
+          "meta": {
+            "seed": 314,
+            "variant_index": 3,
+            "intensity": 0.6,
+            "noise_services": [],
+            "with_change": true,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "bad_config",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "bad_config",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "bad_config/s314/v4",
+          "true_cause": "bad_config",
+          "meta": {
+            "seed": 314,
+            "variant_index": 4,
+            "intensity": 1.0,
+            "noise_services": [
+              "checkout",
+              "notification"
+            ],
+            "with_change": true,
+            "with_traces": false,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "bad_config",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "bad_config",
+              "cascading_failure",
+              "dependency_timeout",
+              "bad_deploy",
+              "db_exhaustion",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "cascading_failure/s314/v0",
+          "true_cause": "cascading_failure",
+          "meta": {
+            "seed": 314,
+            "variant_index": 0,
+            "intensity": 0.6,
+            "noise_services": [
+              "auth",
+              "notification"
+            ],
+            "with_change": false,
+            "with_traces": false,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "cascading_failure",
+              "db_exhaustion",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "cascading_failure",
+              "db_exhaustion",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "cascading_failure/s314/v1",
+          "true_cause": "cascading_failure",
+          "meta": {
+            "seed": 314,
+            "variant_index": 1,
+            "intensity": 1.0,
+            "noise_services": [
+              "gateway"
+            ],
+            "with_change": true,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "cascading_failure",
+              "db_exhaustion",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "cascading_failure",
+              "db_exhaustion",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "cascading_failure/s314/v2",
+          "true_cause": "cascading_failure",
+          "meta": {
+            "seed": 314,
+            "variant_index": 2,
+            "intensity": 1.0,
+            "noise_services": [],
+            "with_change": false,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "cascading_failure",
+              "db_exhaustion",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "cascading_failure",
+              "db_exhaustion",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "cascading_failure/s314/v3",
+          "true_cause": "cascading_failure",
+          "meta": {
+            "seed": 314,
+            "variant_index": 3,
+            "intensity": 1.0,
+            "noise_services": [
+              "auth"
+            ],
+            "with_change": true,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "cascading_failure",
+              "db_exhaustion",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "cascading_failure",
+              "db_exhaustion",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        },
+        {
+          "id": "cascading_failure/s314/v4",
+          "true_cause": "cascading_failure",
+          "meta": {
+            "seed": 314,
+            "variant_index": 4,
+            "intensity": 1.5,
+            "noise_services": [
+              "auth",
+              "gateway"
+            ],
+            "with_change": false,
+            "with_traces": true,
+            "with_alloc_trend": false
+          },
+          "v1": {
+            "ranked_causes": [
+              "cascading_failure",
+              "db_exhaustion",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          },
+          "v2": {
+            "ranked_causes": [
+              "cascading_failure",
+              "db_exhaustion",
+              "dependency_timeout",
+              "bad_deploy",
+              "cpu_exhaustion",
+              "memory_leak",
+              "queue_backlog",
+              "bad_config"
+            ],
+            "rank": 1,
+            "hit3": true,
+            "hit1": true
+          }
+        }
+      ]
+    }
+  ],
+  "memory_leak_cohort": {
+    "n": 5,
+    "v1": {
+      "n": 5,
+      "top1_hits": 0,
+      "top3_hits": 0,
+      "top1_rate": 0.0,
+      "top3_rate": 0.0
+    },
+    "v2": {
+      "n": 5,
+      "top1_hits": 5,
+      "top3_hits": 5,
+      "top1_rate": 1.0,
+      "top3_rate": 1.0
+    },
+    "ids": [
+      "memory_leak/s314/v0",
+      "memory_leak/s314/v1",
+      "memory_leak/s314/v2",
+      "memory_leak/s314/v3",
+      "memory_leak/s314/v4"
+    ]
+  },
+  "gemini": {
+    "n": 0,
+    "top1_hits": 0,
+    "top3_hits": 0,
+    "top1_rate": 0.0,
+    "top3_rate": 0.0,
+    "rows": []
+  },
+  "rules": {
+    "v1": "rule_baseline.v1",
+    "v2": "rule_baseline.v2"
+  }
+}

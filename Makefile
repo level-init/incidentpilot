@@ -24,7 +24,7 @@ RPS ?= 1
 	obs-smoke sim-traffic sim-baseline-gate sim-inject \
 	scenario-list scenario-run scenario-reset scenario eval demo-bad-deploy \
 	eval-results-matrix eval-topk-matrix eval-topk-repeats eval-topk-hard \
-	crash-point-outbox \
+	eval-topk-pass-c crash-point-outbox \
 	terraform-validate helm-validate helm-kind-smoke network-policies-validate \
 	staging-eks-smoke staging-eks-teardown
 
@@ -65,6 +65,7 @@ help:
 	@echo "  make eval-topk-matrix      - R2 Gemini top-3 RCA ranking → docs/eval-topk.*"
 	@echo "  make eval-topk-repeats     - R2b 10×8 repeats + baselines + determinism"
 	@echo "  make eval-topk-hard        - Pass B hard-tier top-k vs frozen rule"
+	@echo "  make eval-topk-pass-c      - Pass C generator + ablations + rule v2 trend"
 	@echo "  make crash-point-outbox    - Pass A outbox/idempotency crash points → docs"
 	@echo "  make obs-smoke             - Prom/Loki/Tempo/Grafana/AM health (evidence profile)"
 	@echo "  make openapi-export        - write openapi/openapi.json"
@@ -228,6 +229,10 @@ eval-topk-repeats: $(VENV)
 # Pass B / #312: hard decoy scenarios vs frozen rule_baseline.v1 → docs/eval-topk-hard.*
 eval-topk-hard: $(VENV)
 	./scripts/eval_topk_hard.sh
+
+# Pass C / #314: seeded generator + ablations + rule v1 vs v2 → docs/eval-topk-pass-c.*
+eval-topk-pass-c: $(VENV)
+	./scripts/eval_topk_pass_c.sh
 
 # Pass A / #308: in-process outbox crash points → docs/crash-point-results.*
 crash-point-outbox: $(VENV)
