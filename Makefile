@@ -23,7 +23,7 @@ RPS ?= 1
 	test-isolation isolation-scan \
 	obs-smoke sim-traffic sim-baseline-gate sim-inject \
 	scenario-list scenario-run scenario-reset scenario eval demo-bad-deploy \
-	eval-results-matrix crash-point-outbox \
+	eval-results-matrix eval-topk-matrix eval-topk-repeats crash-point-outbox \
 	terraform-validate helm-validate helm-kind-smoke network-policies-validate \
 	staging-eks-smoke staging-eks-teardown
 
@@ -61,6 +61,8 @@ help:
 	@echo "  make eval                  - N9 pin dual-stage eval for last scenario"
 	@echo "  make demo-bad-deploy       - P8 scored bad-deployment demo (+ isolation + eval)"
 	@echo "  make eval-results-matrix   - R1 run all 8 scored scenarios → docs/eval-results.*"
+	@echo "  make eval-topk-matrix      - R2 Gemini top-3 RCA ranking → docs/eval-topk.*"
+	@echo "  make eval-topk-repeats     - R2b 10×8 repeats + baselines + determinism"
 	@echo "  make crash-point-outbox    - Pass A outbox/idempotency crash points → docs"
 	@echo "  make obs-smoke             - Prom/Loki/Tempo/Grafana/AM health (evidence profile)"
 	@echo "  make openapi-export        - write openapi/openapi.json"
@@ -212,6 +214,14 @@ demo-bad-deploy:
 # R1 / #306: all scored scenarios → docs/eval-results.json + .md (resume evidence).
 eval-results-matrix: $(VENV)
 	./scripts/eval_results_matrix.sh
+
+# R2 / #307: Gemini closed-set top-3 ranking → docs/eval-topk.json + .md (resume RCA).
+eval-topk-matrix: $(VENV)
+	./scripts/eval_topk_matrix.sh
+
+# R2b: 10×8 repeats + random/rule baselines + determinism → docs/eval-topk-repeats.*
+eval-topk-repeats: $(VENV)
+	./scripts/eval_topk_repeats.sh
 
 # Pass A / #308: in-process outbox crash points → docs/crash-point-results.*
 crash-point-outbox: $(VENV)
