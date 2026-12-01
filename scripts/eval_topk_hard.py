@@ -78,7 +78,7 @@ def render_md(payload: dict[str, Any]) -> str:
     r = payload["rule_baseline"]
     rnd = payload["random_baseline"]
     lines = [
-        "# Eval top-k hard tier (Pass B / #312)",
+        "# Eval top-k hard tier (Pass B / #312; remeasured Pass D / #316)",
         "",
         f"Generated: `{payload['generated_at']}` · git `{payload['git_sha']}`",
         "",
@@ -86,6 +86,7 @@ def render_md(payload: dict[str, Any]) -> str:
         f"prompt `{payload['llm']['prompt_version']}` · rule `{r['rules_version']}` (frozen).",
         "",
         "Hard scenarios are self-authored decoy cases. Closed set = easy 8 + hard 5.",
+        "Pass D adds glossary + change-feed discriminators + full-permutation ranking.",
         "Do **not** retune rule_baseline.v1 against these results.",
         "",
         "## Overall (hard tier only)",
@@ -127,7 +128,8 @@ def render_md(payload: dict[str, Any]) -> str:
             "## Limitations",
             "",
             "- Hard faults are self-authored; closed-set still includes easy labels as distractors.",
-            "- Single pass per hard scenario (not 10×); expand with seeds in Pass C.",
+            "- Single pass per hard scenario (not 10×).",
+            "- Pass D summary: [eval-topk-pass-d.md](eval-topk-pass-d.md).",
             "",
             "## Regenerate",
             "",
