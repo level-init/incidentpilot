@@ -33,7 +33,7 @@ SCENARIO_ORDER = (
 TOP_K = 3
 OUT_JSON = ROOT / "docs" / "eval-topk.json"
 OUT_MD = ROOT / "docs" / "eval-topk.md"
-PROMPT_VERSION = "topk-rca.v1"
+PROMPT_VERSION = "topk-rca.v2"
 
 # Fields that must never appear in the model-facing snapshot / prompt text.
 _FORBIDDEN_PROMPT_MARKERS = (
@@ -48,12 +48,76 @@ _FORBIDDEN_PROMPT_MARKERS = (
     "eval.ground_truth",
 )
 
+# Fair closed-set semantics (Pass D / #316): what each label *means* as a hypothesis.
+# Never states which scenario is active.
+CANDIDATE_GLOSSARY: dict[str, str] = {
+    "bad_deploy": "Recent deploy to the failing service caused the regression.",
+    "dependency_timeout": "Upstream/dependency latency or timeouts are the lasting cause.",
+    "db_exhaustion": "Datastore / inventory capacity exhausted (inflight or 503 saturation).",
+    "memory_leak": "Memory allocation is growing over time on a service (trend, not a one-shot MB reading).",
+    "cpu_exhaustion": "CPU burn / compute saturation on a service.",
+    "queue_backlog": "Message/queue delay is the primary bottleneck.",
+    "bad_config": "Auth/session or config misconfiguration (e.g. elevated 401s).",
+    "cascading_failure": "Multiple services failing together; failure propagates across the stack.",
+    "innocent_deploy": (
+        "A recent deploy exists but is unrelated; the true fault matches a non-deploy "
+        "mechanism on a different service than the deploy target."
+    ),
+    "delayed_deploy": (
+        "Deploy landed earlier; symptoms appear only after a warm-up / delayed window."
+    ),
+    "canary_partial": (
+        "Only a canary/partial replica fraction is bad, so error rates stay modest."
+    ),
+    "rollback_ineffective": (
+        "A rollback already happened (or would not help); lasting dependency latency remains."
+    ),
+    "red_herring": (
+        "A loud secondary alert is a decoy; a quieter primary misconfig is the real cause."
+    ),
+}
+
 
 class RankResponse(BaseModel):
     """Structured ranking — closed-set hypothesis / fault keys, best first."""
 
     ranked_causes: list[str] = Field(min_length=1)
     rationale: str = ""
+
+
+def _norm_cause(s: str) -> str:
+    return s.strip().lower().replace("-", "_").replace(" ", "_")
+
+
+def normalize_closed_ranking(
+    ranked: list[str],
+    candidates: list[str],
+) -> tuple[list[str] | None, str | None]:
+    """Require a full permutation of candidates. Returns (ranked, error)."""
+    cand = [_norm_cause(c) for c in candidates]
+    cand_set = set(cand)
+    filtered: list[str] = []
+    seen: set[str] = set()
+    for item in ranked:
+        n = _norm_cause(str(item))
+        if n in cand_set and n not in seen:
+            filtered.append(n)
+            seen.add(n)
+    if len(filtered) != len(cand) or set(filtered) != cand_set:
+        missing = sorted(cand_set - set(filtered))
+        return None, f"incomplete_permutation missing={missing}"
+    return filtered, None
+
+
+def glossary_for_candidates(candidates: list[str]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for c in candidates:
+        key = _norm_cause(c)
+        if key in CANDIDATE_GLOSSARY:
+            out[key] = CANDIDATE_GLOSSARY[key]
+        else:
+            out[key] = f"Hypothesis class labeled {key}."
+    return out
 
 
 def _python() -> str:
@@ -153,8 +217,19 @@ def build_sanitized_snapshot(definition: Any, catalog: dict[str, list[dict[str, 
         ):
             effects.pop(bad, None)
         observed.append({"service": service, "signals": effects})
-    change_events: list[dict[str, str]] = []
-    if definition.seed_change_type:
+
+    change_events: list[dict[str, Any]] = []
+    change_feed: dict[str, list[dict[str, Any]]] = {}
+    try:
+        from faults.catalog import CHANGE_FEED as _CF
+
+        change_feed = _CF
+    except Exception:
+        change_feed = {}
+    feed = change_feed.get(injector)
+    if feed:
+        change_events = [dict(ev) for ev in feed]
+    elif definition.seed_change_type:
         change_events.append(
             {
                 "type": str(definition.seed_change_type),
@@ -202,19 +277,37 @@ def score_topk(
 
 def build_prompt(snapshot: dict[str, Any], candidates: list[str]) -> tuple[str, str]:
     snap = dict(snapshot)
-    snap["candidate_causes"] = list(candidates)
+    cand = [_norm_cause(c) for c in candidates]
+    snap["candidate_causes"] = list(cand)
+    glossary = glossary_for_candidates(cand)
     user = (
         "You are ranking root-cause hypotheses for an injected-fault incident.\n"
-        "Use only the telemetry snapshot. Do not invent services or signals.\n"
-        "Return JSON with ranked_causes: an ordered list (best first) using ONLY "
-        "keys from candidate_causes, and a short rationale.\n\n"
+        "Use only the telemetry snapshot and the candidate glossary.\n"
+        "Do not invent services or signals.\n"
+        "Return JSON with ranked_causes: an ordered list (best first) that is a "
+        "FULL permutation of every key in candidate_causes (no omissions), plus a "
+        "short rationale.\n\n"
+        "Ranking rules:\n"
+        "- Loud alert ≠ causal; prefer the service/mechanism that explains lasting symptoms.\n"
+        "- Before blaming bad_deploy, check whether change_events.target_service matches "
+        "the primary failing service; a deploy to a different service may be unrelated "
+        "(innocent_deploy).\n"
+        "- Rising alloc_mb_series / positive alloc_trend_mb_per_min ⇒ prefer memory_leak; "
+        "do not dismiss a leak because absolute alloc_mb looks small.\n"
+        "- If a ROLLBACK already appears and latency remains high, prefer "
+        "rollback_ineffective / dependency_timeout over bad_deploy.\n"
+        "- Modest error_rate with canary_percent set ⇒ consider canary_partial.\n"
+        "- Older deploy age_minutes with gradual ramp ⇒ consider delayed_deploy.\n"
+        "- Page-severity queue noise with quieter 401s elsewhere ⇒ consider red_herring.\n\n"
+        f"CANDIDATE_GLOSSARY:\n{json.dumps(glossary, indent=2, sort_keys=True)}\n\n"
         f"SNAPSHOT:\n{json.dumps(snap, indent=2, sort_keys=True)}\n"
     )
     system = (
-        "Closed-set root-cause ranking. Output JSON only. "
-        "ranked_causes must be a permutation prefix of candidate_causes."
+        "Closed-set root-cause ranking (topk-rca.v2). Output JSON only. "
+        "ranked_causes MUST list every candidate_causes key exactly once, best first."
     )
     assert_snapshot_leak_free(snap, system + "\n" + user)
+    assert_snapshot_leak_free({"glossary": glossary}, system + "\n" + user)
     return system, user
 
 
@@ -258,6 +351,8 @@ def run_one(
     )
     validated = None
     last_err: str | None = None
+    filtered: list[str] | None = None
+    rationale = ""
     max_attempts = int(os.environ.get("LLM_RETRIES", "3"))
     for attempt in range(1, max_attempts + 1):
         try:
@@ -267,7 +362,20 @@ def run_one(
             validated = None
             break
         if validated.status == "succeeded" and validated.parsed is not None:
-            last_err = None
+            parsed: RankResponse = validated.parsed  # type: ignore[assignment]
+            filtered, perm_err = normalize_closed_ranking(
+                list(parsed.ranked_causes), candidates
+            )
+            if filtered is not None:
+                last_err = None
+                rationale = (parsed.rationale or "")[:500]
+                break
+            last_err = perm_err
+            # Incomplete ranking: retry (Pass D full-permutation contract).
+            if attempt < max_attempts:
+                time.sleep(min(15, 2**attempt))
+                continue
+            validated = None
             break
         err = validated.error_summary or validated.status
         last_err = err
@@ -279,15 +387,15 @@ def run_one(
             time.sleep(min(15, 2 ** attempt))
             continue
         break
-    if validated is None:
+    if validated is None or filtered is None:
         return {
             "name": name,
             "scenario_key": definition.key,
             "provider": getattr(provider, "name", "unknown"),
             "model": os.environ.get("LLM_MODEL"),
             "status": "failed",
-            "latency_ms": None,
-            "error": last_err,
+            "latency_ms": getattr(validated, "latency_ms", None) if validated else None,
+            "error": last_err or "incomplete_permutation",
             "score": {
                 "true_cause": definition.key,
                 "ranked_causes": [],
@@ -302,33 +410,13 @@ def run_one(
         "scenario_key": definition.key,
         "provider": validated.provider,
         "model": validated.model,
-        "status": validated.status,
+        "status": "succeeded",
         "latency_ms": validated.latency_ms,
-        "error": last_err if validated.status != "succeeded" else None,
+        "error": None,
     }
-    if validated.status != "succeeded" or validated.parsed is None:
-        row["score"] = {
-            "true_cause": definition.key,
-            "ranked_causes": [],
-            "k": TOP_K,
-            "hit": False,
-            "rank": None,
-            "top_k": [],
-        }
-        return row
-    parsed: RankResponse = validated.parsed  # type: ignore[assignment]
-    # Keep only closed-set members; drop unknowns.
-    cand_set = {c.replace("-", "_") for c in candidates}
-    filtered: list[str] = []
-    seen: set[str] = set()
-    for item in parsed.ranked_causes:
-        n = item.strip().lower().replace("-", "_").replace(" ", "_")
-        if n in cand_set and n not in seen:
-            filtered.append(n)
-            seen.add(n)
     score = score_topk(filtered, true_cause=definition.key, k=TOP_K)
     row["score"] = score
-    row["rationale"] = parsed.rationale[:500]
+    row["rationale"] = rationale
     return row
 
 
@@ -395,14 +483,19 @@ def main() -> int:
     apply_dotenv_for_llm()
 
     from incidentpilot_adapters.llm.factory import resolve_llm_provider
-    from incidentpilot_scenario_runner.definitions import (
-        load_all_definitions,
-        resolve_scenario_name,
-    )
+    from incidentpilot_scenario_runner.definitions import resolve_scenario_name
 
-    defs = load_all_definitions()
-    # Closed set = the 8 scenario catalog keys (1:1 with injected faults).
-    candidates = sorted({d.key for d in defs})
+    # Easy closed set stays 8 keys (hard tier uses eval_topk_hard with 13).
+    candidates = [
+        "bad_deploy",
+        "dependency_timeout",
+        "db_exhaustion",
+        "memory_leak",
+        "cpu_exhaustion",
+        "queue_backlog",
+        "bad_config",
+        "cascading_failure",
+    ]
     if len(candidates) != 8:
         print(f"expected 8 scenario keys, got {len(candidates)}: {candidates}", file=sys.stderr)
         return 2

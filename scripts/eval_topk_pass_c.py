@@ -267,7 +267,19 @@ def _rank_gemini_snapshot(
         except StructuredOutputError as exc:
             return {"status": "failed", "error": str(exc)[:500], "ranked_causes": []}
         if validated.status == "succeeded" and validated.parsed is not None:
-            ranked = list(validated.parsed.ranked_causes)
+            ranked, perm_err = topk.normalize_closed_ranking(
+                list(validated.parsed.ranked_causes), candidates
+            )
+            if ranked is None:
+                last_err = perm_err
+                if attempt < max_attempts:
+                    time.sleep(min(15, 2**attempt))
+                    continue
+                return {
+                    "status": "failed",
+                    "error": perm_err,
+                    "ranked_causes": [],
+                }
             return {
                 "status": "succeeded",
                 "ranked_causes": ranked,

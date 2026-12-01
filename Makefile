@@ -66,6 +66,7 @@ help:
 	@echo "  make eval-topk-repeats     - R2b 10×8 repeats + baselines + determinism"
 	@echo "  make eval-topk-hard        - Pass B hard-tier top-k vs frozen rule"
 	@echo "  make eval-topk-pass-c      - Pass C generator + ablations + rule v2 trend"
+	@echo "  (Pass D) FORCE_REFRESH=1 make eval-topk-repeats; make eval-topk-hard"
 	@echo "  make crash-point-outbox    - Pass A outbox/idempotency crash points → docs"
 	@echo "  make obs-smoke             - Prom/Loki/Tempo/Grafana/AM health (evidence profile)"
 	@echo "  make openapi-export        - write openapi/openapi.json"
