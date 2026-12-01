@@ -1,6 +1,6 @@
 # Eval top-k Pass C (#314)
 
-Generated: `2026-12-01T19:59:52Z` · git `846bdb5`
+Generated: `2026-12-01T20:14:34Z` · git `66e8251`
 
 Generator `scenario_generator.v1` · seed `314` · 5 variants × 8 classes = **40** snapshots.
 

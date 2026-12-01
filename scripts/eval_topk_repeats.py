@@ -13,6 +13,7 @@ Env:
   LLM_PROVIDER=gemini LLM_MODEL=… LLM_TEMPERATURE=0.2
   SKIP_GEMINI=1       baselines + docs only (no live calls)
   ONLY=name,name      subset of faults for Gemini (merge into prior JSON)
+  FORCE_REFRESH=1     ignore prior Gemini slots and re-run all repeats
 """
 
 from __future__ import annotations
@@ -40,6 +41,17 @@ SCENARIO_ORDER = (
     "queue-backlog",
     "bad-config",
     "cascading-failure",
+)
+# Easy closed set stays size 8 even after Pass B hard definitions land in YAML.
+EASY_CANDIDATES = (
+    "bad_deploy",
+    "dependency_timeout",
+    "db_exhaustion",
+    "memory_leak",
+    "cpu_exhaustion",
+    "queue_backlog",
+    "bad_config",
+    "cascading_failure",
 )
 
 
@@ -297,13 +309,9 @@ def main() -> int:
     os.environ["LLM_TEMPERATURE"] = temperature
 
     from faults.catalog import CATALOG
-    from incidentpilot_scenario_runner.definitions import (
-        load_all_definitions,
-        resolve_scenario_name,
-    )
+    from incidentpilot_scenario_runner.definitions import resolve_scenario_name
 
-    defs = load_all_definitions()
-    candidates = sorted({d.key for d in defs})
+    candidates = list(EASY_CANDIDATES)
     assert len(candidates) == 8
 
     # --- Random baseline (no Gemini) ---
@@ -351,7 +359,8 @@ def main() -> int:
     # --- Gemini repeats ---
     gemini_by_fault: dict[str, list[dict[str, Any]]] = {n: [] for n in SCENARIO_ORDER}
     prior: dict[str, Any] = {}
-    if OUT_JSON.is_file():
+    force_refresh = os.environ.get("FORCE_REFRESH", "0") == "1"
+    if OUT_JSON.is_file() and not force_refresh:
         try:
             prior = json.loads(OUT_JSON.read_text(encoding="utf-8"))
             for name, runs in ((prior.get("gemini") or {}).get("runs") or {}).items():
@@ -359,6 +368,8 @@ def main() -> int:
                     gemini_by_fault[name] = runs
         except (json.JSONDecodeError, OSError):
             prior = {}
+    elif force_refresh:
+        print("==> FORCE_REFRESH=1 — ignoring prior Gemini slots", flush=True)
 
     only_raw = (os.environ.get("ONLY") or "").strip()
     only = {n.strip() for n in only_raw.split(",") if n.strip()} if only_raw else set()
