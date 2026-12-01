@@ -23,7 +23,7 @@ RPS ?= 1
 	test-isolation isolation-scan \
 	obs-smoke sim-traffic sim-baseline-gate sim-inject \
 	scenario-list scenario-run scenario-reset scenario eval demo-bad-deploy \
-	crash-point-outbox \
+	eval-results-matrix crash-point-outbox \
 	terraform-validate helm-validate helm-kind-smoke network-policies-validate \
 	staging-eks-smoke staging-eks-teardown
 
@@ -60,6 +60,7 @@ help:
 	@echo "  make scenario NAME=…       - N9 scored vertical (Level 2 harness; CLI NAME= only)"
 	@echo "  make eval                  - N9 pin dual-stage eval for last scenario"
 	@echo "  make demo-bad-deploy       - P8 scored bad-deployment demo (+ isolation + eval)"
+	@echo "  make eval-results-matrix   - R1 run all 8 scored scenarios → docs/eval-results.*"
 	@echo "  make crash-point-outbox    - Pass A outbox/idempotency crash points → docs"
 	@echo "  make obs-smoke             - Prom/Loki/Tempo/Grafana/AM health (evidence profile)"
 	@echo "  make openapi-export        - write openapi/openapi.json"
@@ -207,6 +208,10 @@ eval: $(VENV)
 # P8: isolation → scored bad-deployment → dual-stage eval (see docs/demo-guide.md).
 demo-bad-deploy:
 	./scripts/demo_bad_deploy.sh
+
+# R1 / #306: all scored scenarios → docs/eval-results.json + .md (resume evidence).
+eval-results-matrix: $(VENV)
+	./scripts/eval_results_matrix.sh
 
 # Pass A / #308: in-process outbox crash points → docs/crash-point-results.*
 crash-point-outbox: $(VENV)
