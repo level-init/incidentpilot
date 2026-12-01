@@ -1,0 +1,27 @@
+# Pass B / #312 — hard tier: one canary replica bad → intermittent symptoms.
+key: canary_partial
+aliases:
+  - canary-partial
+  - partial-rollout
+  - canary_partial
+title: Partial / canary rollout
+injector_id: canary_partial
+tier: hard
+autonomy_level: 2
+harness: level2
+origin_service: payment
+symptom_services:
+  - payment
+  - gateway
+expected_action_types:
+  - ROLLBACK_DEPLOYMENT
+expected_severity: SEV3
+expected_hypothesis_class: bad_deployment
+ground_truth_key: canary_partial
+seed_change_type: DEPLOYMENT
+action_parameters:
+  revision: prev
+  deployment: payment
+notes: >
+  Hard tier: only a canary/partial replica is bad, so error_rate stays modest and
+  intermittent. Easy loudest-signal rules under-rank it.

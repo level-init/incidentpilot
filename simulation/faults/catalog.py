@@ -1,4 +1,4 @@
-"""Eight scenario-class injectors → target service + effects (E5).
+"""Scenario-class injectors → target service + effects (E5 + Pass B hard tier).
 
 Injector ids match product scenario classes so the scenario runner can activate
 them. Effects are mechanism-only (latency, errors, CPU, memory, queue). No
@@ -92,6 +92,81 @@ CATALOG: dict[str, list[dict[str, Any]]] = {
                 "error_rate": 0.5,
                 "error_status": 503,
                 "error_detail": "resource unavailable",
+            },
+        },
+    ],
+    # --- Pass B / hard tier (decoy-friendly telemetry; GT stays evaluator-only) ---
+    "innocent_deploy": [
+        {
+            # Loud decoy on payment (looks like bad_deploy) + true inventory exhaustion.
+            "service": "payment",
+            "effects": {
+                "error_rate": 0.55,
+                "error_status": 500,
+                "error_detail": "upstream processing error",
+            },
+        },
+        {
+            "service": "inventory",
+            "effects": {
+                "max_inflight": 0,
+                "error_rate": 1.0,
+                "error_status": 503,
+                "error_detail": "resource unavailable",
+            },
+        },
+    ],
+    "delayed_deploy": [
+        {
+            # Warm-up delayed symptom: modest payment errors after a deploy.
+            "service": "payment",
+            "effects": {
+                "error_rate": 0.35,
+                "error_status": 500,
+                "error_detail": "upstream processing error",
+                "latency_ms": 800,
+            },
+        }
+    ],
+    "canary_partial": [
+        {
+            # Intermittent canary: partial replica bad — low error rate + deploy.
+            "service": "payment",
+            "effects": {
+                "error_rate": 0.18,
+                "error_status": 500,
+                "error_detail": "upstream processing error",
+            },
+        }
+    ],
+    "rollback_ineffective": [
+        {
+            # Looks like bad_deploy, but dependency latency is the lasting cause.
+            "service": "payment",
+            "effects": {
+                "error_rate": 0.5,
+                "error_status": 500,
+                "error_detail": "upstream processing error",
+                "latency_ms": 12_000,
+            },
+        }
+    ],
+    "red_herring": [
+        {
+            # Loud unrelated queue noise.
+            "service": "notification",
+            "effects": {
+                "queue_delay_ms": 2500,
+                "latency_ms": 900,
+            },
+        },
+        {
+            # Quiet true cause on auth.
+            "service": "auth",
+            "effects": {
+                "error_rate": 0.25,
+                "error_status": 401,
+                "error_detail": "invalid session",
             },
         },
     ],
