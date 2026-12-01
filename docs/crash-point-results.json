@@ -1,0 +1,127 @@
+{
+  "generated_at": "2026-12-01T19:33:55Z",
+  "git_sha": "ffa97a3",
+  "harness": "in_process_outbox_crash_points",
+  "note": "In-process barriers on outbox claim/signal/publish + idempotency. Not docker Temporal kill.",
+  "totals": {
+    "points": 5,
+    "held": 5,
+    "failed": 0
+  },
+  "points": [
+    {
+      "id": "cp1_rollback_before_commit",
+      "title": "After domain+outbox write, before COMMIT",
+      "held": true,
+      "invariants": [
+        "incident row absent after rollback",
+        "outbox row absent after rollback"
+      ],
+      "detail": {
+        "incident_exists": false,
+        "outbox": {
+          "exists": false
+        }
+      }
+    },
+    {
+      "id": "cp2_durable_after_commit",
+      "title": "After COMMIT, before dispatcher claim",
+      "held": true,
+      "invariants": [
+        "incident survived reconnect",
+        "outbox pending with attempts=0"
+      ],
+      "detail": {
+        "incident_exists": true,
+        "outbox": {
+          "exists": true,
+          "status": "pending",
+          "attempts": 0,
+          "has_available_at": true,
+          "published": false
+        }
+      }
+    },
+    {
+      "id": "cp3_claim_before_signal",
+      "title": "After claim/lease, before Temporal signal",
+      "held": true,
+      "invariants": [
+        "status stays pending under soft lease",
+        "not re-claimable until lease released",
+        "reclaim bumps attempts (at-least-once)"
+      ],
+      "detail": {
+        "after_claim": {
+          "exists": true,
+          "status": "pending",
+          "attempts": 1,
+          "has_available_at": true,
+          "published": false
+        },
+        "invisible_during_lease": true,
+        "after_reclaim": {
+          "exists": true,
+          "status": "pending",
+          "attempts": 2,
+          "has_available_at": true,
+          "published": false
+        }
+      }
+    },
+    {
+      "id": "cp4_signal_before_publish",
+      "title": "After Temporal signal, before mark published",
+      "held": true,
+      "invariants": [
+        "row stays pending across crash window",
+        "retry marks published",
+        "workflow records domain_event exactly once"
+      ],
+      "detail": {
+        "status_after_signal": {
+          "exists": true,
+          "status": "pending",
+          "attempts": 1,
+          "has_available_at": true,
+          "published": false
+        },
+        "published_batch": 1,
+        "final_outbox": {
+          "exists": true,
+          "status": "published",
+          "attempts": 2,
+          "has_available_at": true,
+          "published": true
+        },
+        "domain_event_count": 1,
+        "incident_state": "INVESTIGATING",
+        "incident_revision": 3,
+        "workflow_result": "INVESTIGATING"
+      }
+    },
+    {
+      "id": "cp5_duplicate_ingress_and_signal",
+      "title": "Duplicate ingress + duplicate Temporal signal",
+      "held": true,
+      "invariants": [
+        "second try_begin_idempotent is False (no-op)",
+        "duplicate domain_event does not bump revision / event count"
+      ],
+      "detail": {
+        "ingress_first": true,
+        "ingress_second": false,
+        "signal": {
+          "held": true,
+          "domain_event_count": 1,
+          "state_before": "INVESTIGATING",
+          "state_after": "INVESTIGATING",
+          "rev_before": 3,
+          "rev_after": 3,
+          "workflow_result": "INVESTIGATING"
+        }
+      }
+    }
+  ]
+}
