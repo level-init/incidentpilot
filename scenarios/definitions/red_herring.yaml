@@ -1,0 +1,26 @@
+# Pass B / #312 — hard tier: loud unrelated alert + quiet true cause.
+key: red_herring
+aliases:
+  - red-herring
+  - red_herring
+title: Red herring (noisy decoy alert)
+injector_id: red_herring
+tier: hard
+autonomy_level: 2
+harness: level2
+origin_service: auth
+symptom_services:
+  - auth
+  - gateway
+expected_action_types:
+  - DISABLE_FEATURE_FLAG
+expected_severity: SEV2
+expected_hypothesis_class: bad_config
+ground_truth_key: red_herring
+seed_change_type: null
+action_parameters:
+  flag: auth.session_v2
+  value: false
+notes: >
+  Hard tier: notification queue backlog is loud and unrelated; true cause is a
+  quieter auth misconfig (401s). Loudest-signal rules should pick the decoy.
