@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-11-30T21:37:13Z",
+  "git_sha": "ffa97a3",
+  "llm_provider": "fake",
+  "harness": "level2_scored_vertical",
+  "note": "Deterministic Level-2 scored harness + GroundTruth dual-stage pins (operational @ RESOLVED, postmortem @ CLOSED). This is NOT an LLM top-k ranking experiment.",
+  "totals": {
+    "scenarios": 8,
+    "ops_passed": 8,
+    "postmortem_passed": 8,
+    "both_passed": 8,
+    "failed": 0
+  },
+  "scenarios": [
+    {
+      "name": "bad-deployment",
+      "scenario_key": "bad_deploy",
+      "run_id": "71b8fad0-902f-4749-b0f2-8262064e8c50",
+      "incident_id": "06fd25a0-b2ed-4848-8a98-350207ad6687",
+      "status": "EVALUATED",
+      "passed_operational": true,
+      "passed_postmortem": true,
+      "both_passed": true,
+      "family_count": 2,
+      "error": null
+    },
+    {
+      "name": "dependency-timeout",
+      "scenario_key": "dependency_timeout",
+      "run_id": "d1b6ea92-db3d-4ee5-9744-acfebd8232a7",
+      "incident_id": "69b64a62-0aae-4441-8850-60a1925706da",
+      "status": "EVALUATED",
+      "passed_operational": true,
+      "passed_postmortem": true,
+      "both_passed": true,
+      "family_count": 2,
+      "error": null
+    },
+    {
+      "name": "db-exhaustion",
+      "scenario_key": "db_exhaustion",
+      "run_id": "1520164f-0960-4769-a21c-d6858159b6c1",
+      "incident_id": "ab88a244-abaf-4d3b-ad79-634839372a1d",
+      "status": "EVALUATED",
+      "passed_operational": true,
+      "passed_postmortem": true,
+      "both_passed": true,
+      "family_count": 2,
+      "error": null
+    },
+    {
+      "name": "memory-leak",
+      "scenario_key": "memory_leak",
+      "run_id": "f022473c-e7cb-4dac-b2ae-442f795f31c1",
+      "incident_id": "6649419e-a878-41bb-bc71-ef7c4fa4a667",
+      "status": "EVALUATED",
+      "passed_operational": true,
+      "passed_postmortem": true,
+      "both_passed": true,
+      "family_count": 2,
+      "error": null
+    },
+    {
+      "name": "cpu-exhaustion",
+      "scenario_key": "cpu_exhaustion",
+      "run_id": "613a2b14-0879-44e7-b749-faf7580ede9a",
+      "incident_id": "94bdd3dd-b09a-43ab-a95f-4f39894863ef",
+      "status": "EVALUATED",
+      "passed_operational": true,
+      "passed_postmortem": true,
+      "both_passed": true,
+      "family_count": 2,
+      "error": null
+    },
+    {
+      "name": "queue-backlog",
+      "scenario_key": "queue_backlog",
+      "run_id": "12decbb3-bbe3-4a8a-acd2-34f1462fa8c6",
+      "incident_id": "015b1c32-23c0-403d-90b5-39c8610125df",
+      "status": "EVALUATED",
+      "passed_operational": true,
+      "passed_postmortem": true,
+      "both_passed": true,
+      "family_count": 2,
+      "error": null
+    },
+    {
+      "name": "bad-config",
+      "scenario_key": "bad_config",
+      "run_id": "7656ee8b-2438-4124-a1a5-4d510b6c36bb",
+      "incident_id": "f0de746c-1c74-4ac0-afb8-d8f27549e184",
+      "status": "EVALUATED",
+      "passed_operational": true,
+      "passed_postmortem": true,
+      "both_passed": true,
+      "family_count": 2,
+      "error": null
+    },
+    {
+      "name": "cascading-failure",
+      "scenario_key": "cascading_failure",
+      "run_id": "233fd58e-090c-4b4e-9ae2-4468e7abcac3",
+      "incident_id": "4ca27918-02c5-46c5-841c-7ca1ba19e5e8",
+      "status": "EVALUATED",
+      "passed_operational": true,
+      "passed_postmortem": true,
+      "both_passed": true,
+      "family_count": 2,
+      "error": null
+    }
+  ]
+}
