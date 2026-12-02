@@ -45,7 +45,7 @@ Portfolio scored demo (bad-deployment):
 make demo-bad-deploy    # see docs/demo-guide.md
 ```
 
-## Measured results (resume-safe)
+## Measured results 
 
 From sealed artifacts under `docs/` (`gemini-3.1-flash-lite-preview` where noted).
 Closed-set RCA on a self-authored sim — not a claim about arbitrary fleets.
