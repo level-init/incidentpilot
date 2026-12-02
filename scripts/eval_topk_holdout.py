@@ -218,8 +218,7 @@ def render_md(payload: dict[str, Any]) -> str:
         f"| Rule `{v1['rules_version']}` (frozen easy loudness) | "
         f"**{v1['top1_rate']:.0%}** ({v1['top1_hits']}/{v1['n']}) | "
         f"**{v1['top3_rate']:.0%}** ({v1['top3_hits']}/{v1['n']}) | {v1['n']} |",
-        f"| Random (analytic) | {rnd['top1_analytic']:.1%} | "
-        f"{rnd['topk_analytic']:.1%} | — |",
+        f"| Random (analytic) | {rnd['top1_analytic']:.1%} | {rnd['topk_analytic']:.1%} | — |",
         "",
         "### By tier",
         "",
@@ -345,12 +344,8 @@ def main() -> int:
         comps = item.get("component_causes")
         r_sig = sig.rank_rule_baseline(snap, candidates)
         r_v1 = v1.rank_rule_baseline(snap, candidates)
-        h3_s, rank_s, mode_s = _hit(
-            r_sig, item["true_cause"], 3, component_causes=comps
-        )
-        h3_v, rank_v, mode_v = _hit(
-            r_v1, item["true_cause"], 3, component_causes=comps
-        )
+        h3_s, rank_s, mode_s = _hit(r_sig, item["true_cause"], 3, component_causes=comps)
+        h3_v, rank_v, mode_v = _hit(r_v1, item["true_cause"], 3, component_causes=comps)
         gem = {
             "status": "skipped",
             "ranked_causes": [],
@@ -362,13 +357,9 @@ def main() -> int:
         }
         if not skip and provider is not None:
             print(f"==> {item['id']} true={item['true_cause']}", flush=True)
-            out = _rank_gemini(
-                topk, snapshot=snap, candidates=candidates, provider=provider
-            )
+            out = _rank_gemini(topk, snapshot=snap, candidates=candidates, provider=provider)
             ranked = out.get("ranked_causes") or []
-            h3_g, rank_g, mode_g = _hit(
-                ranked, item["true_cause"], 3, component_causes=comps
-            )
+            h3_g, rank_g, mode_g = _hit(ranked, item["true_cause"], 3, component_causes=comps)
             ok = out.get("status") == "succeeded"
             gem = {
                 "status": out.get("status"),

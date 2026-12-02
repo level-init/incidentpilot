@@ -200,9 +200,7 @@ def test_reroute_baseline_is_not_applied() -> None:
 @pytest.mark.skipif(not _db_available(), reason="Postgres not reachable")
 def test_pause_verify_reconcile_path(conn: object) -> None:
     params = {"consumer": "notification-worker"}
-    proposed, attempt = _approved_attempt(
-        conn, action_type="PAUSE_CONSUMER", parameters=params
-    )
+    proposed, attempt = _approved_attempt(conn, action_type="PAUSE_CONSUMER", parameters=params)
     world = SimTrafficWorld()
     world.seed_queue_backlog_fault()
     adapter = SimPauseConsumerAdapter(world)
@@ -223,9 +221,7 @@ def test_pause_verify_reconcile_path(conn: object) -> None:
 @pytest.mark.skipif(not _db_available(), reason="Postgres not reachable")
 def test_reroute_partial_refuses_blind_retry(conn: object) -> None:
     params = {"service": "notification", "weights": {"primary": 0, "drain": 100}}
-    proposed, attempt = _approved_attempt(
-        conn, action_type="REROUTE_TRAFFIC", parameters=params
-    )
+    proposed, attempt = _approved_attempt(conn, action_type="REROUTE_TRAFFIC", parameters=params)
     world = SimTrafficWorld()
     world.seed_queue_backlog_fault()
     world.set_route_partial("notification", {"primary": 25, "drain": 75})
@@ -263,9 +259,7 @@ def test_reroute_partial_refuses_blind_retry(conn: object) -> None:
 @pytest.mark.skipif(not _db_available(), reason="Postgres not reachable")
 def test_reroute_full_apply_path(conn: object) -> None:
     params = {"service": "notification", "weights": {"primary": 0, "drain": 100}}
-    proposed, attempt = _approved_attempt(
-        conn, action_type="REROUTE_TRAFFIC", parameters=params
-    )
+    proposed, attempt = _approved_attempt(conn, action_type="REROUTE_TRAFFIC", parameters=params)
     world = SimTrafficWorld()
     world.seed_queue_backlog_fault()
     adapter = SimRerouteTrafficAdapter(world)

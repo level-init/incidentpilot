@@ -111,9 +111,7 @@ def post_manual_resolve(
     incident_id: UUID,
     body: ManualResolveBody,
     principal: Annotated[Principal, Depends(get_principal)],
-    conn: Annotated[
-        Connection, Depends(get_conn_with_permission(Permission.INCIDENT_WRITE))
-    ],
+    conn: Annotated[Connection, Depends(get_conn_with_permission(Permission.INCIDENT_WRITE))],
 ) -> ManualResolveOut:
     try:
         result = manual_resolve_incident_command(

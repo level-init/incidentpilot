@@ -39,11 +39,7 @@ class NoopRemediationAdapter:
 
     def reconcile(self, request: RemediationRequest) -> RemediationResult:
         self.reconcile_calls.append(request)
-        state = (
-            RECONCILE_APPLIED
-            if request.attempt_id in self._applied
-            else RECONCILE_NOT_APPLIED
-        )
+        state = RECONCILE_APPLIED if request.attempt_id in self._applied else RECONCILE_NOT_APPLIED
         return RemediationResult(
             ok=True,
             summary=f"noop reconcile {state}",

@@ -143,9 +143,7 @@ def run_collect_cycle(payload: CollectJob | dict[str, Any]) -> dict[str, Any]:
                 kwargs["query"] = job.query
             results.append(collect_traces_for_incident(**kwargs))
         elif name == "changes":
-            results.extend(
-                collect_changes_for_incident(incident_id=iid, start=start, end=end)
-            )
+            results.extend(collect_changes_for_incident(incident_id=iid, start=start, end=end))
 
     evidence_ids = [str(r.evidence_id) for r in results if r.evidence_id]
     kinds = [r.kind for r in results]

@@ -62,9 +62,7 @@ def build_postmortem_export_package(
         if pm is None:
             raise LookupError(f"postmortem not found for incident {incident_id}")
         if str(pm[1]) != "FINAL":
-            raise ValueError(
-                f"postmortem export requires FINAL status (got {pm[1]})"
-            )
+            raise ValueError(f"postmortem export requires FINAL status (got {pm[1]})")
 
         cur.execute(
             """

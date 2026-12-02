@@ -115,9 +115,7 @@ def test_openapi_includes_slack_interactions(client: TestClient) -> None:
 
 
 @pytest.mark.skipif(not _db_available(), reason="Postgres / migration 0016 not reachable")
-def test_valid_interaction_persisted_before_200(
-    client: TestClient, slack_secret: str
-) -> None:
+def test_valid_interaction_persisted_before_200(client: TestClient, slack_secret: str) -> None:
     trigger = f"trig-{os.urandom(8).hex()}"
     payload = {
         "type": "block_actions",

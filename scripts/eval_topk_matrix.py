@@ -54,7 +54,9 @@ CANDIDATE_GLOSSARY: dict[str, str] = {
     "bad_deploy": "Recent deploy to the failing service caused the regression.",
     "dependency_timeout": "Upstream/dependency latency or timeouts are the lasting cause.",
     "db_exhaustion": "Datastore / inventory capacity exhausted (inflight or 503 saturation).",
-    "memory_leak": "Memory allocation is growing over time on a service (trend, not a one-shot MB reading).",
+    "memory_leak": (
+        "Memory allocation is growing over time on a service (trend, not a one-shot MB reading)."
+    ),
     "cpu_exhaustion": "CPU burn / compute saturation on a service.",
     "queue_backlog": "Message/queue delay is the primary bottleneck.",
     "bad_config": "Auth/session or config misconfiguration (e.g. elevated 401s).",
@@ -186,8 +188,7 @@ def apply_dotenv_for_llm() -> None:
     provider = (os.environ.get("LLM_PROVIDER") or "").strip().lower()
     if provider in {"", "fake", "test", "none"}:
         raise RuntimeError(
-            "LLM_PROVIDER must be gemini for live top-k runs; "
-            "set LLM_PROVIDER=gemini in .env"
+            "LLM_PROVIDER must be gemini for live top-k runs; set LLM_PROVIDER=gemini in .env"
         )
 
 
@@ -199,7 +200,10 @@ def assert_snapshot_leak_free(snapshot: dict[str, Any], prompt_text: str) -> Non
             raise AssertionError(f"GT/leak marker {marker!r} present in prompt material")
 
 
-def build_sanitized_snapshot(definition: Any, catalog: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
+def build_sanitized_snapshot(
+    definition: Any,
+    catalog: dict[str, list[dict[str, Any]]],
+) -> dict[str, Any]:
     """Telemetry-style snapshot: symptoms + observed effects. No GT fields."""
     injector = definition.injector_id
     plan = catalog.get(injector) or []
@@ -253,6 +257,7 @@ def score_topk(
 ) -> dict[str, Any]:
     """Offline top-k hit against the true scenario catalog key."""
     normalized = [str(x).strip() for x in ranked if str(x).strip()]
+
     # Allow hyphen/underscore swaps from the model.
     def _norm(s: str) -> str:
         return s.strip().lower().replace("-", "_").replace(" ", "_")
@@ -363,9 +368,7 @@ def run_one(
             break
         if validated.status == "succeeded" and validated.parsed is not None:
             parsed: RankResponse = validated.parsed  # type: ignore[assignment]
-            filtered, perm_err = normalize_closed_ranking(
-                list(parsed.ranked_causes), candidates
-            )
+            filtered, perm_err = normalize_closed_ranking(list(parsed.ranked_causes), candidates)
             if filtered is not None:
                 last_err = None
                 rationale = (parsed.rationale or "")[:500]
@@ -380,11 +383,10 @@ def run_one(
         err = validated.error_summary or validated.status
         last_err = err
         transient = validated.status == "timeout" or any(
-            token in (err or "").lower()
-            for token in ("503", "429", "high demand", "quota", "rate")
+            token in (err or "").lower() for token in ("503", "429", "high demand", "quota", "rate")
         )
         if validated.status in {"timeout", "failed"} and transient and attempt < max_attempts:
-            time.sleep(min(15, 2 ** attempt))
+            time.sleep(min(15, 2**attempt))
             continue
         break
     if validated is None or filtered is None:
@@ -462,8 +464,7 @@ def render_md(payload: dict[str, Any]) -> str:
             f"- Ranked the true root cause in the top **{payload['k']}** for "
             f"**{totals['topk_hits']}** of **{totals['scenarios']}** injected faults "
             f"(`LLM_PROVIDER={payload['llm_provider']}`, closed-set hypothesis ranking).",
-            "- Do **not** conflate with R1 dual-stage GroundTruth pins "
-            "(`docs/eval-results.md`).",
+            "- Do **not** conflate with R1 dual-stage GroundTruth pins (`docs/eval-results.md`).",
             "",
             "## Regenerate",
             "",

@@ -6,6 +6,7 @@ Hits are marked non-authoritative and must never be cited as Evidence (EV-…).
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 from uuid import UUID
@@ -137,7 +138,9 @@ def retrieve_historical_assist(
     return hits
 
 
-def historical_searcher_for_broker(conn: Connection):
+def historical_searcher_for_broker(
+    conn: Connection,
+) -> Callable[[dict[str, Any]], dict[str, Any]]:
     """Adapter for ``AiToolBroker(historical_searcher=…)`` — suggestions only."""
 
     def _search(args: dict[str, Any]) -> dict[str, Any]:

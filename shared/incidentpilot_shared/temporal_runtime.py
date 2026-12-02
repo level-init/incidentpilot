@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import os
 from collections.abc import Sequence
+from typing import Any
 
 from temporalio import activity
 from temporalio.client import Client
@@ -15,11 +16,7 @@ from incidentpilot_shared.temporal_queues import TaskQueue
 
 def temporal_address() -> str:
     # Helm historically emitted TEMPORAL_HOST; runtime + Compose use TEMPORAL_ADDRESS.
-    return (
-        os.environ.get("TEMPORAL_ADDRESS")
-        or os.environ.get("TEMPORAL_HOST")
-        or "localhost:7233"
-    )
+    return os.environ.get("TEMPORAL_ADDRESS") or os.environ.get("TEMPORAL_HOST") or "localhost:7233"
 
 
 def temporal_namespace() -> str:
@@ -81,7 +78,7 @@ async def connect_temporal(
     key = api_key if api_key is not None else temporal_api_key()
     use_tls = temporal_tls_enabled(address=target, api_key=key) if tls is None else tls
 
-    kwargs: dict = {
+    kwargs: dict[str, Any] = {
         "namespace": ns,
     }
     if use_tls:

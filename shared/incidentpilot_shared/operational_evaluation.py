@@ -46,9 +46,7 @@ class OperationalEvaluationView:
     idempotent_hit: bool = False
 
 
-def _row_to_view(
-    row: dict[str, Any], *, idempotent_hit: bool = False
-) -> OperationalEvaluationView:
+def _row_to_view(row: dict[str, Any], *, idempotent_hit: bool = False) -> OperationalEvaluationView:
     return OperationalEvaluationView(
         id=UUID(str(row["id"])),
         scenario_run_id=UUID(str(row["scenario_run_id"])),
@@ -60,9 +58,7 @@ def _row_to_view(
             else None
         ),
         ground_truth_id=(
-            UUID(str(row["ground_truth_id"]))
-            if row.get("ground_truth_id") is not None
-            else None
+            UUID(str(row["ground_truth_id"])) if row.get("ground_truth_id") is not None else None
         ),
         ground_truth_version=(
             int(row["ground_truth_version"])
@@ -111,9 +107,7 @@ def get_operational_evaluation_for_run(
     return _row_to_view(dict(row), idempotent_hit=True) if row else None
 
 
-def collect_incident_score_input(
-    conn: Connection, *, incident_id: UUID
-) -> IncidentScoreInput:
+def collect_incident_score_input(conn: Connection, *, incident_id: UUID) -> IncidentScoreInput:
     """Build N5 IncidentScoreInput from domain SoR (evaluator SELECT)."""
     with conn.cursor(row_factory=dict_row) as cur:
         cur.execute(
@@ -185,9 +179,7 @@ def collect_incident_score_input(
         )
         sev_row = cur.fetchone()
         severity = (
-            str(sev_row["severity"])
-            if sev_row and sev_row.get("severity") is not None
-            else None
+            str(sev_row["severity"]) if sev_row and sev_row.get("severity") is not None else None
         )
 
     return IncidentScoreInput(
@@ -213,9 +205,7 @@ def pin_operational_evaluation(
 
     Later AI/domain mutations cannot change the pin (immutable table).
     """
-    existing = get_operational_evaluation_for_run(
-        conn, scenario_run_id=scenario_run_id
-    )
+    existing = get_operational_evaluation_for_run(conn, scenario_run_id=scenario_run_id)
     if existing is not None:
         return existing
 
@@ -232,9 +222,7 @@ def pin_operational_evaluation(
         if inc is None:
             raise OperationalEvalError(f"incident not found: {incident_id}")
         if str(inc["state"]) != "RESOLVED":
-            raise OperationalEvalError(
-                f"operational pin requires RESOLVED (got {inc['state']})"
-            )
+            raise OperationalEvalError(f"operational pin requires RESOLVED (got {inc['state']})")
         revision = int(inc["incident_revision"])
 
         cur.execute(
@@ -250,9 +238,7 @@ def pin_operational_evaluation(
         if run is None:
             raise OperationalEvalError(f"scenario_run not found: {scenario_run_id}")
         if str(run["status"]) == "FAILED":
-            raise OperationalEvalError(
-                "cannot pin operational eval on FAILED ScenarioRun"
-            )
+            raise OperationalEvalError("cannot pin operational eval on FAILED ScenarioRun")
         scenario_key = str(run["scenario_key"])
         manifest_id = run.get("environment_manifest_id")
 
@@ -369,9 +355,7 @@ def pin_operational_evaluation(
 
     # Race: another pin won — return that row.
     if inserted is None:
-        again = get_operational_evaluation_for_run(
-            conn, scenario_run_id=scenario_run_id
-        )
+        again = get_operational_evaluation_for_run(conn, scenario_run_id=scenario_run_id)
         if again is None:
             raise OperationalEvalError("operational pin race lost and row missing")
         return again

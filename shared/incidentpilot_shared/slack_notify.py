@@ -64,9 +64,7 @@ def incident_ui_url(public_id: str, *, base: str | None = None) -> str:
     return f"{root.rstrip('/')}/incidents/{public_id}"
 
 
-def get_slack_incident_thread(
-    conn: Connection, *, incident_id: UUID
-) -> tuple[str, str] | None:
+def get_slack_incident_thread(conn: Connection, *, incident_id: UUID) -> tuple[str, str] | None:
     """Return ``(channel, thread_ts)`` for the incident root, if any."""
     with conn.cursor() as cur:
         cur.execute(
@@ -279,7 +277,7 @@ def enqueue_slack_lifecycle_thread(
                 conn,
                 incident_id=incident_id,
                 channel=channel,
-                template=kind,  # type: ignore[arg-type]
+                template=kind,
                 public_id=public_id,
                 title=title,
                 state=state_map[kind],

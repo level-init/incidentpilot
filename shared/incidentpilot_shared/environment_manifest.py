@@ -114,15 +114,15 @@ def insert_environment_manifest(
                 Json(data.get("extras") or {}),
             ),
         )
-        mid = UUID(str(cur.fetchone()[0]))
+        row = cur.fetchone()
+        assert row is not None
+        mid = UUID(str(row[0]))
     if commit:
         conn.commit()
     return mid
 
 
-def get_environment_manifest(
-    conn: Connection, *, manifest_id: UUID
-) -> EnvironmentManifestView:
+def get_environment_manifest(conn: Connection, *, manifest_id: UUID) -> EnvironmentManifestView:
     with conn.cursor(row_factory=dict_row) as cur:
         cur.execute(
             """

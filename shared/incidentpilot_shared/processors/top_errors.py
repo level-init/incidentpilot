@@ -56,8 +56,7 @@ def top_errors(
 
     top = counts.most_common(limit)
     groups = [
-        {"pattern": pattern, "count": count, "sample": samples[pattern]}
-        for pattern, count in top
+        {"pattern": pattern, "count": count, "sample": samples[pattern]} for pattern, count in top
     ]
     summary = f"top_errors: {len(groups)} patterns (top count={groups[0]['count']})"
     return TopErrorsResult(

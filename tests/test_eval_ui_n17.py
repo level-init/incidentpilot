@@ -52,9 +52,9 @@ def test_eval_routes_and_labels_exist() -> None:
     shell = _read("components", "AppShell.tsx")
     banner = _read("components", "EvalSnapshotBanner.tsx")
 
-    assert 'requireEval' in runs_page
-    assert 'requireEval' in detail
-    assert 'requireEval' in gt
+    assert "requireEval" in runs_page
+    assert "requireEval" in detail
+    assert "requireEval" in gt
     assert "classifyScenarioRun" in runs_page
     assert "INVALID RUN" in labels
     assert "SCORED MISS" in labels

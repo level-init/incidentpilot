@@ -183,7 +183,8 @@ def _render_md(payload: dict[str, Any]) -> str:
         f"- Model: `{payload['llm']['provider']}` / `{payload['llm']['model']}`",
         f"- Temperature: `{payload['llm']['temperature']}`",
         f"- Prompt version: `{payload['llm']['prompt_version']}`",
-        f"- Repeats per fault: **{payload['repeats']}** (planned **{payload['repeats'] * 8}** Gemini calls)",
+        f"- Repeats per fault: **{payload['repeats']}** "
+        f"(planned **{payload['repeats'] * 8}** Gemini calls)",
         f"- Rule baseline: `{rule['rules_version']}` (frozen; not tuned on LLM output)",
         "",
         "## Overall",
@@ -201,7 +202,8 @@ def _render_md(payload: dict[str, Any]) -> str:
         f"({rule['overall']['top3_hits']}/{rule['overall']['succeeded']}) | "
         f"{rule['overall']['succeeded']} |",
         f"| Random (analytic) | {rnd['top1_analytic']:.1%} | {rnd['topk_analytic']:.1%} | — |",
-        f"| Random (MC {int(rnd['trials'])}) | {rnd['top1_rate']:.1%} | {rnd['topk_rate']:.1%} | — |",
+        f"| Random (MC {int(rnd['trials'])}) | {rnd['top1_rate']:.1%} | "
+        f"{rnd['topk_rate']:.1%} | — |",
         "",
         "## Per fault (Gemini, k/10 style)",
         "",
@@ -281,10 +283,15 @@ def _change_suggestion(true: str, ranked: list[str], rationale: str) -> str:
             "(trend vs spike) and discourage cascade guesses when only one "
             "service shows a resource signal."
         )
-    if ranked and ranked[0] in {"cascading_failure", "dependency_timeout"} and true_n not in {
-        "cascading_failure",
-        "dependency_timeout",
-    }:
+    if (
+        ranked
+        and ranked[0] in {"cascading_failure", "dependency_timeout"}
+        and true_n
+        not in {
+            "cascading_failure",
+            "dependency_timeout",
+        }
+    ):
         return (
             "Tighten prompt: prefer single-service resource/error signatures "
             "over multi-service cascade stories when symptoms are local."
@@ -339,21 +346,11 @@ def main() -> int:
         rule_runs.append(row)
         rule_per[name] = row
 
-    rule_overall_runs = [
-        {
-            "status": "succeeded",
-            "rank": r["rank"],
-            "hit_top3": r["top3"],
-        }
-        for r in rule_runs
-    ]
     # Expand rule baseline to 80 "cases" = same ranking repeated 10× (deterministic).
     rule_expanded: list[dict[str, Any]] = []
     for r in rule_runs:
         for _ in range(repeats):
-            rule_expanded.append(
-                {"status": "succeeded", "rank": r["rank"], "hit_top3": r["top3"]}
-            )
+            rule_expanded.append({"status": "succeeded", "rank": r["rank"], "hit_top3": r["top3"]})
     rule_overall = _aggregate_runs(rule_expanded)
 
     # --- Gemini repeats ---
@@ -381,8 +378,7 @@ def main() -> int:
         os.environ["LLM_PROVIDER"] = os.environ.get("LLM_PROVIDER") or "gemini"
         provider = resolve_llm_provider()
         print(
-            f"==> Gemini repeats={repeats} model={os.environ.get('LLM_MODEL')} "
-            f"temp={temperature}",
+            f"==> Gemini repeats={repeats} model={os.environ.get('LLM_MODEL')} temp={temperature}",
             flush=True,
         )
 
@@ -431,8 +427,7 @@ def main() -> int:
             }
             gemini_by_fault[name].append(entry)
             print(
-                f"      status={entry['status']} hit3={entry['hit_top3']} "
-                f"rank={entry['rank']}",
+                f"      status={entry['status']} hit3={entry['hit_top3']} rank={entry['rank']}",
                 flush=True,
             )
             # Checkpoint runs so ONLY=/resume can continue after interrupts.
@@ -600,14 +595,17 @@ def main() -> int:
             "runs": det_runs,
             "distinct_rankings": distinct,
             "mode_top1": mode_top1,
-            **{k: det_stats[k] for k in (
-                "succeeded",
-                "failed",
-                "top1_hits",
-                "top3_hits",
-                "top1_rate",
-                "top3_rate",
-            )},
+            **{
+                k: det_stats[k]
+                for k in (
+                    "succeeded",
+                    "failed",
+                    "top1_hits",
+                    "top3_hits",
+                    "top1_rate",
+                    "top3_rate",
+                )
+            },
         },
         "failure_notes": failure_notes,
     }

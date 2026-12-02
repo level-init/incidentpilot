@@ -64,9 +64,7 @@ def verify_slack_request(
             detail="Slack request timestamp outside allowed skew",
         )
 
-    expected = compute_slack_signature(
-        secret=secret, timestamp=timestamp, raw_body=raw_body
-    )
+    expected = compute_slack_signature(secret=secret, timestamp=timestamp, raw_body=raw_body)
     if not hmac.compare_digest(expected, signature.strip()):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
