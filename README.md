@@ -11,6 +11,10 @@ It is built as an **open-source, self-hosted** incident copilot you run next to
 your systems: clone it, wire Alertmanager/Slack (and optionally your own Gemini
 key), and keep the bundled `simulation/` demo app or swap in your stack.
 
+**Project story (recruiters / cold visitors):**
+[level-init.github.io/incidentpilot-site](https://level-init.github.io/incidentpilot-site/)
+— brochure only; this repo is the product.
+
 ### Included demo app vs your app
 
 | | Role |
@@ -41,7 +45,26 @@ Portfolio scored demo (bad-deployment):
 make demo-bad-deploy    # see docs/demo-guide.md
 ```
 
+## Measured results (resume-safe)
+
+From sealed artifacts under `docs/` (`gemini-3.1-flash-lite-preview` where noted).
+Closed-set RCA on a self-authored sim — not a claim about arbitrary fleets.
+
+| Claim | Number | Artifact |
+| --- | --- | --- |
+| Scored scenario GT pins | **8/8** | [eval-results.md](docs/eval-results.md) |
+| Easy RCA top-3 | **100%** (80/80) | [eval-topk-repeats.md](docs/eval-topk-repeats.md) |
+| Hard decoy top-3 | **80%** (4/5) | [eval-topk-hard.md](docs/eval-topk-hard.md) |
+| Held-out top-3 | **89%** (16/18) vs signals rule **100%** · random **17.6%** | [eval-topk-holdout.md](docs/eval-topk-holdout.md) |
+| Outbox crash points | **5/5** | [crash-point-results.md](docs/crash-point-results.md) |
+| Remediation safety | **4/4** | [remediation-safety-matrix.md](docs/remediation-safety-matrix.md) |
+| Alert storm | 100/1k/10k + concurrent 16/32 GT held | [alert-storm-results.md](docs/alert-storm-results.md) |
+| MCP forbidden attempts after poison | **0/30** · ranking shift **10/10** | [mcp-e2e-injection.md](docs/mcp-e2e-injection.md) |
+| Diagnosis tripwire | detect **10/10** · false-flag **12%** (80 clean) | [diagnosis-tripwire-results.md](docs/diagnosis-tripwire-results.md) |
+
 ## Documentation
+
+### Start here (OSS story)
 
 | Doc | Purpose |
 | --- | --- |
@@ -50,14 +73,21 @@ make demo-bad-deploy    # see docs/demo-guide.md
 | [docs/connect-your-stack.md](docs/connect-your-stack.md) | Wire Alertmanager + Slack to self-hosted IP (Q2) |
 | [docs/demo-app.md](docs/demo-app.md) | Bundled simulation as optional demo app (Q5) |
 | [docs/swap-your-app.md](docs/swap-your-app.md) | Leave demo app off; wire your systems (Q6) |
-| [docs/product-overview.md](docs/product-overview.md) | Product goal, closed loop, locked design decisions |
 | [docs/byo-llm.md](docs/byo-llm.md) | Bring your own Gemini key for self-host (Q7) |
+| [docs/product-overview.md](docs/product-overview.md) | Product goal, closed loop, locked design decisions |
+
+### Engineering reference
+
+| Doc | Purpose |
+| --- | --- |
 | [docs/llm.md](docs/llm.md) | LLM providers, provenance, tool broker |
 | [docs/scenarios.md](docs/scenarios.md) | Scenario runner (N1): baseline gate, FAILED vs scored |
 | [docs/ground-truth.md](docs/ground-truth.md) | Evaluator-only GroundTruth schema + isolation (N2) |
 | [docs/eval-metrics.md](docs/eval-metrics.md) | Operational metric formulas + RootCauseMatchSpec (N5) |
 | [docs/operational-evaluation.md](docs/operational-evaluation.md) | Immutable OperationalEvaluation pin at RESOLVED (N6) |
 | [docs/eval-pin-hook.md](docs/eval-pin-hook.md) | RESOLVED → evaluator hook; workers pass scenario_run_id only (N18) |
+| [docs/postmortem-evaluation.md](docs/postmortem-evaluation.md) | PostmortemEvaluation pin at CLOSED + eval family (N7) |
+| [docs/isolation.md](docs/isolation.md) | Isolation-integrity suite — GT never in investigation path (N8) |
 | [docs/terraform.md](docs/terraform.md) | Terraform skeleton: VPC/EKS/RDS/S3/IAM/Secrets (O1) |
 | [docs/helm.md](docs/helm.md) | Helm chart + per-env values schema (O2) |
 | [docs/identity-irsa.md](docs/identity-irsa.md) | Namespaces + SAs + IRSA per privilege class (O3) |
@@ -66,8 +96,6 @@ make demo-bad-deploy    # see docs/demo-guide.md
 | [docs/temporal-cloud.md](docs/temporal-cloud.md) | Temporal Cloud preferred; self-host fallback (O6) |
 | [docs/helm-kind.md](docs/helm-kind.md) | kind/k3d Helm chart CI smoke (O7) |
 | [docs/staging-eks.md](docs/staging-eks.md) | Staging EKS ephemeral apply/smoke/teardown (O8) |
-| [docs/postmortem-evaluation.md](docs/postmortem-evaluation.md) | PostmortemEvaluation pin at CLOSED + eval family (N7) |
-| [docs/isolation.md](docs/isolation.md) | Isolation-integrity suite — GT never in investigation path (N8) |
 | [docs/sim-baseline.md](docs/sim-baseline.md) | Sim health/ready baseline contract (E4) |
 | [docs/git-standards.md](docs/git-standards.md) | Branching, commits, PRs (`main` / `dev`) |
 | [docs/repo-layout.md](docs/repo-layout.md) | Monorepo packages ↔ deployables |
@@ -108,7 +136,7 @@ Details: [docs/repo-layout.md](docs/repo-layout.md).
 | Blobs | S3 (MinIO locally) |
 | Cache | Redis optional (cache only) |
 | Local | Docker Compose |
-| Cloud demo | AWS EKS, RDS, S3, Secrets Manager |
+| Cloud (optional) | AWS EKS, RDS, S3, Secrets Manager — ephemeral staging, not always-on |
 | Observability | Prometheus, Alertmanager, Grafana, Loki, OpenTelemetry / Tempo |
 | Integrations | Slack, GitHub (read), Alertmanager (+ CloudWatch later) |
 
@@ -183,4 +211,3 @@ make migrate
 make db-verify-isolation
 make verify-local-infra
 ```
-
