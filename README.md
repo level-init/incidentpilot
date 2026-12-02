@@ -11,7 +11,7 @@ It is built as an **open-source, self-hosted** incident copilot you run next to
 your systems: clone it, wire Alertmanager/Slack (and optionally your own Gemini
 key), and keep the bundled `simulation/` demo app or swap in your stack.
 
-**Project story (recruiters / cold visitors):**
+**Project story :**
 [level-init.github.io/incidentpilot-site](https://level-init.github.io/incidentpilot-site/)
 — brochure only; this repo is the product.
 
