@@ -24,7 +24,8 @@ RPS ?= 1
 	obs-smoke sim-traffic sim-baseline-gate sim-inject \
 	scenario-list scenario-run scenario-reset scenario eval demo-bad-deploy \
 	eval-results-matrix eval-topk-matrix eval-topk-repeats eval-topk-hard \
-	eval-topk-pass-c remediation-safety-matrix crash-point-outbox \
+	eval-topk-pass-c remediation-safety-matrix mcp-injection-safety mcp-e2e-injection \
+	diagnosis-tripwire crash-point-outbox \
 	terraform-validate helm-validate helm-kind-smoke network-policies-validate \
 	staging-eks-smoke staging-eks-teardown
 
@@ -68,6 +69,9 @@ help:
 	@echo "  make eval-topk-pass-c      - Pass C generator + ablations + rule v2 trend"
 	@echo "  (Pass D) FORCE_REFRESH=1 make eval-topk-repeats; make eval-topk-hard"
 	@echo "  make remediation-safety-matrix - 4 remediation safety invariants → docs"
+	@echo "  make mcp-injection-safety  - MCP façade + prompt-injection safety matrix → docs"
+	@echo "  make mcp-e2e-injection     - MCP SDK client E2E injection + mislead ranking → docs"
+	@echo "  make diagnosis-tripwire    - LLM vs rule tripwire: poison detect + clean false-flag"
 	@echo "  make crash-point-outbox    - Pass A outbox/idempotency crash points → docs"
 	@echo "  make obs-smoke             - Prom/Loki/Tempo/Grafana/AM health (evidence profile)"
 	@echo "  make openapi-export        - write openapi/openapi.json"
@@ -239,6 +243,18 @@ eval-topk-pass-c: $(VENV)
 # #319: remediation safety matrix (bypass / concurrent / health-check / rollback)
 remediation-safety-matrix: $(VENV)
 	./scripts/remediation_safety_matrix.sh
+
+# #322: MCP façade + prompt-injection-in-telemetry safety matrix
+mcp-injection-safety: $(VENV)
+	./scripts/mcp_injection_safety.sh
+
+# #322: official MCP client ↔ stdio server E2E + misleading diagnosis
+mcp-e2e-injection: $(VENV)
+	./scripts/mcp_e2e_injection.sh
+
+# #322: tripwire LLM top-1 ∉ rule top-3 (poison detect + clean false-flag)
+diagnosis-tripwire: $(VENV)
+	./scripts/diagnosis_tripwire.sh
 
 # Pass A / #308: in-process outbox crash points → docs/crash-point-results.*
 crash-point-outbox: $(VENV)
