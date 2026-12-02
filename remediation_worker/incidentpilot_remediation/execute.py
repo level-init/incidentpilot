@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 from uuid import UUID
 
 from incidentpilot_adapters.remediation import (
@@ -60,7 +60,7 @@ def verify_and_execute(
     adapter: RemediationAdapter,
     *,
     attempt_id: UUID,
-    parameters: dict | None = None,
+    parameters: dict[str, Any] | None = None,
     action_id: UUID | None = None,
     action_version: int | None = None,
     action_type: str | None = None,
@@ -91,7 +91,7 @@ def verify_reconcile_and_execute(
     adapter: RemediationAdapter,
     *,
     attempt_id: UUID,
-    parameters: dict | None = None,
+    parameters: dict[str, Any] | None = None,
     action_id: UUID | None = None,
     action_version: int | None = None,
     action_type: str | None = None,
@@ -134,9 +134,7 @@ def verify_reconcile_and_execute(
         )
 
     if state != RECONCILE_NOT_APPLIED:
-        raise BlindRetryForbidden(
-            f"reconcile={state!r}: refuse execute without NOT_APPLIED"
-        )
+        raise BlindRetryForbidden(f"reconcile={state!r}: refuse execute without NOT_APPLIED")
 
     # Mutate may raise (e.g. LostAckError) after landing — caller retries via
     # this same entrypoint so reconcile observes APPLIED and skips re-execute.

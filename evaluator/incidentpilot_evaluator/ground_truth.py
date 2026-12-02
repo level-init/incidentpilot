@@ -38,9 +38,7 @@ def get_evaluator_conn() -> Iterator[psycopg.Connection]:
         yield conn
 
 
-def get_ground_truth(
-    conn: psycopg.Connection, *, scenario_key: str
-) -> dict[str, Any] | None:
+def get_ground_truth(conn: psycopg.Connection, *, scenario_key: str) -> dict[str, Any] | None:
     with conn.cursor(row_factory=dict_row) as cur:
         cur.execute(
             """

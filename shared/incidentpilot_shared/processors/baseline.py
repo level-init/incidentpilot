@@ -62,8 +62,7 @@ def baseline_compare(
 
     breached = [c for c in comparisons if c["breached"]]
     summary = (
-        f"baseline_compare: {len(breached)}/{len(comparisons)} series breached "
-        f"×{threshold_ratio:g}"
+        f"baseline_compare: {len(breached)}/{len(comparisons)} series breached ×{threshold_ratio:g}"
     )
     return BaselineCompareResult(
         quality_rule_id=RULE_BASELINE_COMPARE,

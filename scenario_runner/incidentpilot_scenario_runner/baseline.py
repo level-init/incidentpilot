@@ -18,7 +18,7 @@ def run_baseline_gate() -> BaselineGateResult:
     """Probe sim /healthz + gateway /readyz. Does not inject faults."""
     # Import from simulation package (PYTHONPATH includes simulation/).
     try:
-        from traffic.generator import check_all_healthz
+        from traffic.generator import check_all_healthz  # type: ignore[import-not-found]
     except ImportError as exc:
         return BaselineGateResult(
             ok=False,

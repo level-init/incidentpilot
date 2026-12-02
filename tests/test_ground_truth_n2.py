@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 import sys
 from pathlib import Path
 
@@ -21,8 +20,8 @@ psycopg = pytest.importorskip("psycopg")
 
 from incidentpilot_evaluator.ground_truth import (  # noqa: E402
     app_database_url,
-    get_ground_truth,
     get_evaluator_conn,
+    get_ground_truth,
     list_ground_truth,
     probe_select_denied,
     runner_database_url,

@@ -56,8 +56,7 @@ def build_ai_invocation_artifact_package(
         "schema": ARTIFACT_SCHEMA,
         "invocation_id": str(invocation_id),
         "purpose": result.purpose or (request.purpose if request else ""),
-        "prompt_version": result.prompt_version
-        or (request.prompt_version if request else None),
+        "prompt_version": result.prompt_version or (request.prompt_version if request else None),
         "provider": result.provider,
         "model": result.model,
         "status": result.status,

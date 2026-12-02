@@ -26,9 +26,7 @@ HOLDOUT_GLOSSARY: dict[str, str] = {
         "Service mostly returns success but with severe latency / partial "
         "degradation; error_rate alone looks healthy."
     ),
-    "dual_cause": (
-        "Two independent faults are both real and concurrent; neither is a decoy."
-    ),
+    "dual_cause": ("Two independent faults are both real and concurrent; neither is a decoy."),
     "misleading_deploy": (
         "A deploy exists on a service that is not the primary failing origin; "
         "the lasting cause is elsewhere."

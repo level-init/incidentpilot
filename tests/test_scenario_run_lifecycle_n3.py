@@ -69,9 +69,7 @@ def _db_available() -> bool:
 def _insert_run(*, status: str) -> uuid.UUID:
     with psycopg.connect(_runner_dsn()) as conn:
         with conn.cursor() as cur:
-            cur.execute(
-                "SELECT id FROM scenarios.scenario WHERE key = 'bad_deploy'"
-            )
+            cur.execute("SELECT id FROM scenarios.scenario WHERE key = 'bad_deploy'")
             sid = cur.fetchone()[0]
             cur.execute(
                 """

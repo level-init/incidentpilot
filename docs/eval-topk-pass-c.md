@@ -31,7 +31,7 @@ Analytic top-1 `12.5%` · top-3 `37.5%` (k=3 / 8).
 
 Skipped (`SKIP_GEMINI=1`). Re-run with `SKIP_GEMINI=0` for a subset ranking.
 
-## Resume-safe wording
+## Measured results
 
 - Pass C generator (`scenario_generator.v1`): on **40** seeded variants, rule v2 top-3 **100%** vs frozen v1 **88%** (full ablation).
 - Memory-leak cohort: v2 top-3 **100%** vs v1 **0%** after adding alloc trend signals.

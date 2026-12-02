@@ -74,11 +74,7 @@ def test_staging_renders_split_without_oidc_on_webhooks() -> None:
         capture_output=True,
         text=True,
     )
-    ingresses = [
-        d
-        for d in _load_yaml_docs(proc.stdout)
-        if d.get("kind") == "Ingress"
-    ]
+    ingresses = [d for d in _load_yaml_docs(proc.stdout) if d.get("kind") == "Ingress"]
     by_class = {
         (i.get("metadata") or {}).get("labels", {}).get("incidentpilot.io/ingress-class"): i
         for i in ingresses

@@ -17,15 +17,33 @@ jobs:
       - name: Post to Discord
         env:
           WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          EVENT_NAME: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          ACTOR: ${{ github.actor }}
+          REF_NAME: ${{ github.ref_name }}
+          PR_BASE: ${{ github.event.pull_request.base.ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_MERGED_BY: ${{ github.event.pull_request.merged_by.login }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          COMMIT_URL: ${{ github.event.head_commit.url }}
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            TITLE="PR merged into \`${{ github.event.pull_request.base.ref }}\`"
-            BODY="**${{ github.repository }}**\n[${{ github.event.pull_request.title }}](${{ github.event.pull_request.html_url }})\nby ${{ github.event.pull_request.merged_by.login }}"
-          else
-            TITLE="Push to \`${{ github.ref_name }}\`"
-            BODY="**${{ github.repository }}**\n[${{ github.event.head_commit.message }}](${{ github.event.head_commit.url }})\nby ${{ github.actor }}"
+          set -euo pipefail
+          if [ -z "${WEBHOOK_URL:-}" ]; then
+            echo "DISCORD_WEBHOOK_URL unset — skipping notify"
+            exit 0
           fi
 
-          curl -H "Content-Type: application/json" \
-            -d "{\"content\": \"**${TITLE}**\\n${BODY}\"}" \
-            "$WEBHOOK_URL"
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            TITLE="PR merged into \`${PR_BASE}\`"
+            BODY=$(printf '%s\n[%s](%s)\nby %s' "**${REPO}**" "$PR_TITLE" "$PR_URL" "$PR_MERGED_BY")
+          else
+            TITLE="Push to \`${REF_NAME}\`"
+            # First line of commit only — avoid multiline JSON breakage.
+            COMMIT_ONE=$(printf '%s' "$COMMIT_MSG" | head -n 1)
+            BODY=$(printf '%s\n[%s](%s)\nby %s' "**${REPO}**" "$COMMIT_ONE" "$COMMIT_URL" "$ACTOR")
+          fi
+
+          PAYLOAD=$(jq -n --arg title "$TITLE" --arg body "$BODY" \
+            '{content: ($title + "\n" + $body)}')
+          curl -fsS -H "Content-Type: application/json" -d "$PAYLOAD" "$WEBHOOK_URL"

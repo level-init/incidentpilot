@@ -25,7 +25,7 @@ Gemini closed-set ranking of injected-fault scenario keys from sanitized telemet
 | `bad-config` | `bad_config` | 1 | pass | succeeded |
 | `cascading-failure` | `cascading_failure` | 3 | pass | succeeded |
 
-## Resume-safe wording
+## Measured results
 
 - Ranked the true root cause in the top **3** for **7** of **8** injected faults (`LLM_PROVIDER=gemini`, closed-set hypothesis ranking).
 - Do **not** conflate with R1 dual-stage GroundTruth pins (`docs/eval-results.md`).

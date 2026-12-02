@@ -19,6 +19,12 @@ for p in (
 ):
     sys.path.insert(0, str(p))
 
+from incidentpilot_scenario_runner.baseline import BaselineGateResult  # noqa: E402
+from incidentpilot_scenario_runner.db import (  # noqa: E402
+    get_runner_conn,
+    mark_fault_injected,
+)
+from incidentpilot_scenario_runner.runner import run_scenario  # noqa: E402
 from incidentpilot_shared.domain.commands import (  # noqa: E402
     record_validation_result_command,
     route_validation_outcome_command,
@@ -29,12 +35,6 @@ from incidentpilot_shared.eval_pin_hook import (  # noqa: E402
     link_scenario_run_incident,
     request_operational_evaluation_hook,
 )
-from incidentpilot_scenario_runner.baseline import BaselineGateResult  # noqa: E402
-from incidentpilot_scenario_runner.db import (  # noqa: E402
-    get_runner_conn,
-    mark_fault_injected,
-)
-from incidentpilot_scenario_runner.runner import run_scenario  # noqa: E402
 
 psycopg = pytest.importorskip("psycopg")
 
@@ -87,9 +87,7 @@ def test_assert_eval_pin_payload_rejects_gt_fields() -> None:
 
 
 def test_hook_module_does_not_import_ground_truth() -> None:
-    text = (ROOT / "shared/incidentpilot_shared/eval_pin_hook.py").read_text(
-        encoding="utf-8"
-    )
+    text = (ROOT / "shared/incidentpilot_shared/eval_pin_hook.py").read_text(encoding="utf-8")
     assert "ground_truth" not in text
     assert "pin_operational_evaluation" not in text
     assert "answer_payload" not in text
@@ -108,9 +106,7 @@ def _seed_linked_validating_incident() -> tuple[uuid.UUID, uuid.UUID, uuid.UUID]
     """FAULT_INJECTED run linked to VALIDATING incident + ValidationResult path."""
     outcome = run_scenario(
         "bad_deploy",
-        baseline_fn=lambda: BaselineGateResult(
-            ok=True, payload={"n18": True}, detail="n18-mock"
-        ),
+        baseline_fn=lambda: BaselineGateResult(ok=True, payload={"n18": True}, detail="n18-mock"),
         inject=False,
     )
     with get_runner_conn() as conn:
@@ -280,8 +276,6 @@ def test_hook_noop_without_linked_run() -> None:
                 (f"INC-N18N-{uuid.uuid4().hex[:8]}",),
             )
             incident_id = uuid.UUID(str(cur.fetchone()[0]))
-        result = request_operational_evaluation_hook(
-            conn, incident_id=incident_id, commit=True
-        )
+        result = request_operational_evaluation_hook(conn, incident_id=incident_id, commit=True)
     assert result.enqueued is False
     assert result.reason == "no_linked_scenario_run"

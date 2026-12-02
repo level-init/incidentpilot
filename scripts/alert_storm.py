@@ -127,9 +127,7 @@ def _plan(
                     {
                         "fingerprint": fp,
                         "labels": labels,
-                        "annotations": {
-                            "summary": f"storm {service} fp={i} delivery={d}"
-                        },
+                        "annotations": {"summary": f"storm {service} fp={i} delivery={d}"},
                         "raw_payload": {"delivery": d, "fp": fp},
                     }
                 )
@@ -155,16 +153,8 @@ def _finalize_batch(
     errors: list[str],
 ) -> dict[str, Any]:
     sorted_lat = sorted(latencies_ms)
-    splits = {
-        svc: sorted(incs)
-        for svc, incs in service_to_incidents.items()
-        if len(incs) != 1
-    }
-    merges = {
-        iid: sorted(svcs)
-        for iid, svcs in incident_to_services.items()
-        if len(svcs) != 1
-    }
+    splits = {svc: sorted(incs) for svc, incs in service_to_incidents.items() if len(incs) != 1}
+    merges = {iid: sorted(svcs) for iid, svcs in incident_to_services.items() if len(svcs) != 1}
     gt_ok = (
         len(incident_ids) == expected_incidents
         and inserted == expected_inserted
@@ -693,9 +683,7 @@ def _llm_under_storm(
         "inflight_peak": inflight_peak,
         "by_source": by_source,
         "by_reason": by_reason,
-        "fallback_rate": by_source.get("rule_fallback", 0) / n_incidents
-        if n_incidents
-        else 0.0,
+        "fallback_rate": by_source.get("rule_fallback", 0) / n_incidents if n_incidents else 0.0,
         "latency_ms": {
             "p50": _percentile(latencies, 50),
             "p95": _percentile(latencies, 95),
@@ -746,8 +734,7 @@ def render_md(payload: dict[str, Any]) -> str:
         f"- Host: `{setup['host']}` ({setup['platform']}, Python {setup['python']})",
         f"- DB: {setup['database']}",
         f"- Sequential ingest: {setup['sequential_ingest']}",
-        f"- Concurrent ingest workers tested: "
-        f"**{setup['concurrent_ingest_workers_tested']}**",
+        f"- Concurrent ingest workers tested: **{setup['concurrent_ingest_workers_tested']}**",
         f"- Temporal workflow start: {setup['temporal_workflow_start']}",
         f"- Remedia check: **{setup['remediation_approve_concurrency']}** "
         "concurrent approvers → single apply",
@@ -764,8 +751,7 @@ def render_md(payload: dict[str, Any]) -> str:
         "",
         "## Scale curve (sequential, workers=1)",
         "",
-        "| Raw | GT incidents | Observed | GT ok | "
-        "Wall (s) | Alerts/s | p50 ms | p95 ms |",
+        "| Raw | GT incidents | Observed | GT ok | Wall (s) | Alerts/s | p50 ms | p95 ms |",
         "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for row in curve:
@@ -791,8 +777,7 @@ def render_md(payload: dict[str, Any]) -> str:
         f"Same primary shape (**{primary['raw_alerts']}** raw), shuffled across "
         "workers — stresses fingerprint upsert + service correlation locks.",
         "",
-        "| Workers | GT ok | Incidents | Splits | Errors | "
-        "Wall (s) | Alerts/s | p50 ms | p95 ms |",
+        "| Workers | GT ok | Incidents | Splits | Errors | Wall (s) | Alerts/s | p50 ms | p95 ms |",
         "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for row in conc:
@@ -937,8 +922,7 @@ def main() -> int:
             run_id=f"{run_id}-s{raw}",
         )
         print(
-            f"==> sequential raw={raw} services={n_services} "
-            f"gt={expected_incidents}",
+            f"==> sequential raw={raw} services={n_services} gt={expected_incidents}",
             flush=True,
         )
         row = _run_batch(
@@ -1001,8 +985,7 @@ def main() -> int:
     print(f"==> timeline append bench on {victim}", flush=True)
     timeline = _timeline_append_bench(victim, n=TIMELINE_BENCH_N)
     print(
-        f"    p50={timeline['latency_ms']['p50']:.2f}ms "
-        f"p95={timeline['latency_ms']['p95']:.2f}ms",
+        f"    p50={timeline['latency_ms']['p50']:.2f}ms p95={timeline['latency_ms']['p95']:.2f}ms",
         flush=True,
     )
 
@@ -1073,9 +1056,7 @@ def main() -> int:
                 "correlate_alert_command takes pg_advisory_xact_lock on fingerprint "
                 "and service keys, re-reads attachment, then match/create."
             ),
-            "pinned_by": (
-                "tests/test_alert_storm.py::test_storm_concurrent_ingest_ground_truth"
-            ),
+            "pinned_by": ("tests/test_alert_storm.py::test_storm_concurrent_ingest_ground_truth"),
         },
     }
 

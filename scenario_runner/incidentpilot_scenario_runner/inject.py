@@ -16,12 +16,19 @@ def _ensure_sim_path() -> None:
         sys.path.insert(0, sim)
 
 
-def activate_injector(injector_id: str) -> dict[str, Any]:
+def _load_sim_fault_modules() -> tuple[Any, Any, Any]:
+    """Import simulation fault helpers (path set at runtime)."""
     _ensure_sim_path()
-    from common.faults import control_base_url  # type: ignore[import-untyped]
-    from faults.catalog import CATALOG, activation_plan  # type: ignore[import-untyped]
+    from common.faults import control_base_url  # type: ignore[import-not-found]
+    from faults.catalog import CATALOG, activation_plan  # type: ignore[import-not-found]
 
-    if injector_id not in CATALOG:
+    return control_base_url, CATALOG, activation_plan
+
+
+def activate_injector(injector_id: str) -> dict[str, Any]:
+    control_base_url, catalog, activation_plan = _load_sim_fault_modules()
+
+    if injector_id not in catalog:
         raise KeyError(f"unknown injector: {injector_id}")
 
     plan = activation_plan(injector_id)
@@ -37,8 +44,7 @@ def activate_injector(injector_id: str) -> dict[str, Any]:
 
 
 def reset_injectors() -> dict[str, Any]:
-    _ensure_sim_path()
-    from common.faults import control_base_url  # type: ignore[import-untyped]
+    control_base_url, _catalog, _activation_plan = _load_sim_fault_modules()
 
     targets = (
         "gateway",

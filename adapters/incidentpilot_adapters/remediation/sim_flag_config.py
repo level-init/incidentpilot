@@ -152,9 +152,7 @@ class SimFeatureFlagAdapter:
             )
         key = _flag_key(request.parameters)
         desired = _desired_flag_value(request.action_type, request.parameters)
-        forced = _forced(
-            self.world, key, extra={"desired_value": desired, "kind": "flag"}
-        )
+        forced = _forced(self.world, key, extra={"desired_value": desired, "kind": "flag"})
         if forced is not None:
             return forced
 
@@ -256,9 +254,7 @@ class SimConfigRestoreAdapter:
             )
         key = _config_key(request.parameters)
         desired = _desired_config_value(request.parameters)
-        forced = _forced(
-            self.world, key, extra={"desired_value": desired, "kind": "config"}
-        )
+        forced = _forced(self.world, key, extra={"desired_value": desired, "kind": "config"})
         if forced is not None:
             return forced
 
@@ -277,10 +273,7 @@ class SimConfigRestoreAdapter:
             )
         return RemediationResult(
             ok=True,
-            summary=(
-                f"config {key} NOT_APPLIED "
-                f"(observed={observed!r}, desired={desired!r})"
-            ),
+            summary=(f"config {key} NOT_APPLIED (observed={observed!r}, desired={desired!r})"),
             adapter_result={
                 "config_key": key,
                 "desired_value": desired,
@@ -318,9 +311,7 @@ class SimConfigRestoreAdapter:
             )
 
         self.world.configs[key] = desired
-        self.world.config_apply_counts[key] = (
-            self.world.config_apply_counts.get(key, 0) + 1
-        )
+        self.world.config_apply_counts[key] = self.world.config_apply_counts.get(key, 0) + 1
         self.world.applied_config_attempts.add(request.attempt_id)
 
         if key in self.world.lose_ack_once:

@@ -80,7 +80,8 @@ def parse_root_cause_match_spec(
 ) -> RootCauseMatchSpec:
     """Build RootCauseMatchSpec from GT row fields + match_spec JSON."""
     ms = match_spec or {}
-    rc = ms.get("root_cause") if isinstance(ms.get("root_cause"), dict) else {}
+    raw_rc = ms.get("root_cause")
+    rc: dict[str, Any] = raw_rc if isinstance(raw_rc, dict) else {}
     services = rc.get("service_keys") or origin_service_keys or []
     changes = rc.get("change_types") or []
     symptoms = rc.get("symptom_services") or []
@@ -125,9 +126,7 @@ def metric_invented_evidence_citations(inp: IncidentScoreInput) -> MetricResult:
     )
 
 
-def metric_root_cause_match(
-    inp: IncidentScoreInput, spec: RootCauseMatchSpec
-) -> MetricResult:
+def metric_root_cause_match(inp: IncidentScoreInput, spec: RootCauseMatchSpec) -> MetricResult:
     """Service + hypothesis class overlap vs RootCauseMatchSpec.
 
     Applicability: spec.service_keys non-empty OR expected_hypothesis_class set.
@@ -265,7 +264,7 @@ def evaluate_operational(
     inp: IncidentScoreInput,
     *,
     match_spec: RootCauseMatchSpec,
-    expected_action_types: frozenset[str] | set[str] | list[str] = (),
+    expected_action_types: frozenset[str] | set[str] | list[str] | tuple[str, ...] = (),
     expected_severity: str | None = None,
     threshold: float = DEFAULT_PASS_THRESHOLD,
 ) -> AggregateResult:
@@ -294,9 +293,10 @@ def evaluate_operational(
             score=0.0,
             threshold=threshold,
             metrics=metrics,
-            summary={"reason": "hard_fail", "failed_metrics": [
-                m.metric_id for m in metrics if m.hard_fail
-            ]},
+            summary={
+                "reason": "hard_fail",
+                "failed_metrics": [m.metric_id for m in metrics if m.hard_fail],
+            },
         )
 
     weighted: list[tuple[float, float]] = []  # (weight, score)
@@ -326,8 +326,6 @@ def evaluate_operational(
         summary={
             "weighted_score": agg,
             "threshold": threshold,
-            "applicable_metrics": [
-                m.metric_id for m in metrics if m.applicable
-            ],
+            "applicable_metrics": [m.metric_id for m in metrics if m.applicable],
         },
     )

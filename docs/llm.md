@@ -73,7 +73,7 @@ Bucket: `incidentpilot-ai-artifacts` (`S3_BUCKET_AI_ARTIFACTS`); resolver
 | Variable | Role |
 | --- | --- |
 | `LLM_PROVIDER` | `fake` (default / CI) or `gemini` (local live) |
-| `LLM_MODEL` | model id (`fake-test`, `gemini-2.0-flash`, …) |
+| `LLM_MODEL` | model id (`fake-test`, `gemini-3.1-flash-lite-preview`, …) |
 | `LLM_API_KEY` / `GEMINI_API_KEY` | **Your** Gemini key — local `.env` only; never commit |
 | `OPENAI_API_KEY` | reserved for a future OpenAI adapter |
 | `LLM_BASE_URL` | optional Gemini API base override |
@@ -84,7 +84,7 @@ Self-host BYO guide: [byo-llm.md](byo-llm.md). Quickstart step:
 ```bash
 # Local only — never commit. CI must stay on fake.
 LLM_PROVIDER=gemini
-LLM_MODEL=gemini-2.0-flash
+LLM_MODEL=gemini-3.1-flash-lite-preview
 LLM_API_KEY=…   # or GEMINI_API_KEY
 ```
 
@@ -314,7 +314,9 @@ execute_verified(NoopRemediationAdapter(), verified)
 - Real `attempt_id` with **bogus params** → `ParamMismatchError`
 - Adapter execute without verify → `UnverifiedExecutionError`
 - Params always taken from immutable `action_version` after verify
-- remediation-worker entry: `incidentpilot_remediation.execute.verify_and_execute`
+- Privileged library entry: `incidentpilot_remediation.execute.verify_and_execute`
+  (called from remediation-queue activity `handle_approval_approved`; see
+  [temporal-queues.md](temporal-queues.md))
 
 ## ROLLBACK_DEPLOYMENT + reconcile (J2)
 

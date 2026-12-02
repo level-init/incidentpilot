@@ -348,9 +348,7 @@ def main() -> int:
         flush=True,
     )
 
-    rnd = repeats.random_topk_rate(
-        n_candidates=len(candidates), k=3, trials=100_000, seed=42
-    )
+    rnd = repeats.random_topk_rate(n_candidates=len(candidates), k=3, trials=100_000, seed=42)
     rnd["top1_analytic"] = 1.0 / len(candidates)
     rnd["topk_analytic"] = 3.0 / len(candidates)
 

@@ -16,14 +16,19 @@ build/
 !.env.example
 !web/.env.example
 
-# IDE / OS
+# IDE / OS / agent tooling
 .idea/
 .vscode/
+.claude/
+.cursor/
 *.swp
 .DS_Store
+*.log
 
 # Coverage
 .coverage
+coverage.xml
+coverage/
 htmlcov/
 
 # Local scenario scored-run cache (N9)

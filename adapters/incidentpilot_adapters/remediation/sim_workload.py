@@ -161,9 +161,7 @@ class SimRestartAdapter:
 
         gen = self.world.generations.get(workload, 0) + 1
         self.world.generations[workload] = gen
-        self.world.restart_counts[workload] = (
-            self.world.restart_counts.get(workload, 0) + 1
-        )
+        self.world.restart_counts[workload] = self.world.restart_counts.get(workload, 0) + 1
         self.world.applied_restart_attempts.add(request.attempt_id)
 
         if workload in self.world.lose_ack_once:
@@ -206,9 +204,7 @@ class SimScaleAdapter:
             )
         workload = _workload(request.parameters, action="SCALE_WORKLOAD")
         desired = _desired_replicas(request.parameters)
-        forced = _forced_state(
-            self.world, workload, desired={"desired_replicas": desired}
-        )
+        forced = _forced_state(self.world, workload, desired={"desired_replicas": desired})
         if forced is not None:
             return forced
 
@@ -227,10 +223,7 @@ class SimScaleAdapter:
             )
         return RemediationResult(
             ok=True,
-            summary=(
-                f"{workload} NOT_APPLIED "
-                f"(observed={observed!r}, desired={desired!r})"
-            ),
+            summary=(f"{workload} NOT_APPLIED (observed={observed!r}, desired={desired!r})"),
             adapter_result={
                 "workload": workload,
                 "desired_replicas": desired,

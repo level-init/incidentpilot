@@ -61,9 +61,10 @@ def test_snapshot_and_prompt_leak_free(topk):
     sys.path.insert(0, str(ROOT / "scenario_runner"))
     sys.path.insert(0, str(ROOT / "simulation"))
     from faults.catalog import CATALOG
-    from incidentpilot_scenario_runner.definitions import resolve_scenario_name
-
-    from incidentpilot_scenario_runner.definitions import load_all_definitions
+    from incidentpilot_scenario_runner.definitions import (
+        load_all_definitions,
+        resolve_scenario_name,
+    )
 
     definition = resolve_scenario_name("bad-deployment")
     snap = topk.build_sanitized_snapshot(definition, CATALOG)

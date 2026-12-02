@@ -30,6 +30,16 @@ def _as_dict(value: object) -> dict[str, Any]:
     return {}
 
 
+def _as_int(value: object) -> int:
+    if isinstance(value, bool):
+        raise TypeError("bool is not a valid int source")
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str):
+        return int(value)
+    return int(str(value))
+
+
 def _attempt_out(row: dict[str, object]) -> RemediationAttemptOut:
     adapter = _as_dict(row.get("adapter_result"))
     recon = adapter.get("reconciliation_state")
@@ -38,8 +48,8 @@ def _attempt_out(row: dict[str, object]) -> RemediationAttemptOut:
     unsafe = state == "UNKNOWN" or recon_s in _UNSAFE_RECONCILE
     return RemediationAttemptOut(
         id=row["id"],  # type: ignore[arg-type]
-        action_version=int(row["action_version"]),  # type: ignore[arg-type]
-        attempt_number=int(row["attempt_number"]),  # type: ignore[arg-type]
+        action_version=_as_int(row["action_version"]),
+        attempt_number=_as_int(row["attempt_number"]),
         state=state,
         error_summary=None if row["error_summary"] is None else str(row["error_summary"]),
         reconciliation_state=recon_s,
@@ -120,18 +130,18 @@ def list_remediation(
         approval = None
         if row["approval_id"] is not None:
             approval = RemediationApprovalOut(
-                id=row["approval_id"],  # type: ignore[arg-type]
-                action_version=int(row["approval_version"]),  # type: ignore[arg-type]
+                id=row["approval_id"],
+                action_version=_as_int(row["approval_version"]),
                 status=str(row["approval_status"]),
                 decided_by=(None if row["decided_by"] is None else str(row["decided_by"])),
             )
         reversible = bool(row["is_reversible"])
         cards.append(
             RemediationActionOut(
-                action_id=row["action_id"],  # type: ignore[arg-type]
+                action_id=row["action_id"],
                 action_type=str(row["action_type"]),
                 status=str(row["status"]),
-                current_version=int(row["current_version"]),  # type: ignore[arg-type]
+                current_version=_as_int(row["current_version"]),
                 is_reversible=reversible,
                 risk="reversible" if reversible else "irreversible",
                 parameters=_as_dict(row.get("parameters")),

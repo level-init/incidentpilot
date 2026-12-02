@@ -22,6 +22,7 @@ with workflow.unsafe.imports_passed_through():
     from incidentpilot_shared.approval_signals import ApprovalDecisionSignal
     from incidentpilot_shared.collect_job import EvidenceUpdated
     from incidentpilot_shared.incident_workflow import IncidentWorkflowInput
+    from incidentpilot_shared.temporal_queues import TaskQueue
     from incidentpilot_worker.activities.incident_transitions import (
         STALE_REVISION_ERROR_TYPE,
     )
@@ -102,9 +103,7 @@ class IncidentWorkflow:
             return
         self._seen_approval_decision_ids.add(decision.decision_id)
         if decision.status not in {"APPROVED", "REJECTED"}:
-            workflow.logger.warning(
-                "ignoring approval_decision with status=%s", decision.status
-            )
+            workflow.logger.warning("ignoring approval_decision with status=%s", decision.status)
             return
         # First decisive signal wins; later duplicates ignored above.
         if self._approval_outcome is None:
@@ -228,24 +227,16 @@ class IncidentWorkflow:
                 investigation_deadline_seconds=float(
                     raw.get("investigation_deadline_seconds", 4 * 3600)
                 ),
-                approval_timeout_seconds=float(
-                    raw.get("approval_timeout_seconds", 30 * 60)
-                ),
-                validation_window_seconds=float(
-                    raw.get("validation_window_seconds", 15 * 60)
-                ),
+                approval_timeout_seconds=float(raw.get("approval_timeout_seconds", 30 * 60)),
+                validation_window_seconds=float(raw.get("validation_window_seconds", 15 * 60)),
             )
         # Duck-typed (e.g. SimpleNamespace from converter).
         return WorkflowTimerConfig(
             investigation_deadline_seconds=float(
                 getattr(raw, "investigation_deadline_seconds", 4 * 3600)
             ),
-            approval_timeout_seconds=float(
-                getattr(raw, "approval_timeout_seconds", 30 * 60)
-            ),
-            validation_window_seconds=float(
-                getattr(raw, "validation_window_seconds", 15 * 60)
-            ),
+            approval_timeout_seconds=float(getattr(raw, "approval_timeout_seconds", 30 * 60)),
+            validation_window_seconds=float(getattr(raw, "validation_window_seconds", 15 * 60)),
         )
 
     async def _wait_approval_or_timeout(self, timeout: timedelta) -> str:
@@ -318,8 +309,8 @@ class IncidentWorkflow:
             )
         self._remediation_executed = False
 
-    async def _on_approval_approved(self, incident_id: str) -> None:
-        """J10: policy-gated execute after APPROVED (Level-2 harness path)."""
+    async def _on_approval_approved(self, incident_id: str, *, remediation_task_queue: str) -> None:
+        """J10: policy-gated execute after APPROVED (remediation queue)."""
         decision = self._last_approval_decision
         if decision is None:
             raise ApplicationError(
@@ -336,6 +327,7 @@ class IncidentWorkflow:
                 "approval_id": decision.approval_id,
             },
             result_type=dict[str, Any],
+            task_queue=remediation_task_queue,
             start_to_close_timeout=timedelta(seconds=120),
             retry_policy=RetryPolicy(
                 initial_interval=timedelta(milliseconds=200),
@@ -361,9 +353,7 @@ class IncidentWorkflow:
             TIMER_VALIDATION_WINDOW,
         )
 
-    async def _on_validation_window(
-        self, incident_id: str, execution_attempt_id: str
-    ) -> None:
+    async def _on_validation_window(self, incident_id: str, execution_attempt_id: str) -> None:
         result = await workflow.execute_activity(
             "handle_validation_window",
             {"incident_id": incident_id, "execution_attempt_id": execution_attempt_id},
@@ -377,9 +367,7 @@ class IncidentWorkflow:
         )
         self._validation_outcome = str(result.get("outcome") or "")
         self._validation_result_id = (
-            str(result["validation_result_id"])
-            if result.get("validation_result_id")
-            else None
+            str(result["validation_result_id"]) if result.get("validation_result_id") else None
         )
 
     @workflow.run
@@ -442,9 +430,7 @@ class IncidentWorkflow:
                 if timer_config is not None
                 else 30 * 60.0
             )
-            outcome = await self._wait_approval_or_timeout(
-                timedelta(seconds=timeout_seconds)
-            )
+            outcome = await self._wait_approval_or_timeout(timedelta(seconds=timeout_seconds))
             self._approval_wait_result = outcome
             if outcome == "TIMEOUT":
                 await self._on_approval_timeout(input.incident_id)
@@ -452,8 +438,9 @@ class IncidentWorkflow:
                 # I6: reject → replan (DIAGNOSED); never execute.
                 await self._on_approval_rejected(input.incident_id)
             elif outcome == "APPROVED" and input.execute_on_approval:
-                # J10: reserve → MITIGATING → verify/execute (BLOCK never adapts).
-                await self._on_approval_approved(input.incident_id)
+                # J10: reserve → MITIGATING → verify/execute on remediation queue.
+                rem_q = input.remediation_task_queue or str(TaskQueue.REMEDIATION)
+                await self._on_approval_approved(input.incident_id, remediation_task_queue=rem_q)
 
         if input.wait_for_validation:
             if not input.execution_attempt_id:
@@ -468,9 +455,7 @@ class IncidentWorkflow:
                 else 15 * 60.0
             )
             await self._wait_validation_window(timedelta(seconds=timeout_seconds))
-            await self._on_validation_window(
-                input.incident_id, str(input.execution_attempt_id)
-            )
+            await self._on_validation_window(input.incident_id, str(input.execution_attempt_id))
 
         final = await self._load(input.incident_id)
         return str(final["state"])

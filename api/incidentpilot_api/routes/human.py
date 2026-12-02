@@ -48,9 +48,7 @@ def create_human_observation(
     incident_id: UUID,
     body: HumanObservationCreate,
     principal: Annotated[Principal, Depends(get_principal)],
-    conn: Annotated[
-        Connection, Depends(get_conn_with_permission(Permission.OBSERVATION_WRITE))
-    ],
+    conn: Annotated[Connection, Depends(get_conn_with_permission(Permission.OBSERVATION_WRITE))],
 ) -> EvidenceOut:
     """HUMAN_OBSERVATION evidence — actor_id from session only (K5).
 
@@ -99,9 +97,7 @@ def decide_approval(
     approval_id: UUID,
     body: ApprovalDecideBody,
     principal: Annotated[Principal, Depends(get_principal)],
-    conn: Annotated[
-        Connection, Depends(get_conn_with_permission(Permission.APPROVAL_DECIDE))
-    ],
+    conn: Annotated[Connection, Depends(get_conn_with_permission(Permission.APPROVAL_DECIDE))],
 ) -> ApprovalOut:
     """Approval decision — session actor; gated by RBAC + PolicyDecision."""
     if body.status not in {"APPROVED", "REJECTED"}:

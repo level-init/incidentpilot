@@ -62,6 +62,7 @@ def can_i(
                 return True
     return False
 
+
 K8S = REPO / "deploy" / "k8s"
 REMEDIATION = K8S / "remediation"
 APPROVED_NS = frozenset(

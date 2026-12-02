@@ -65,9 +65,7 @@ def _incident_id_for_run(conn: psycopg.Connection, *, scenario_run_id: UUID) -> 
 def deliver_eval_pin(message: OutboxMessage) -> dict[str, Any]:
     """Pin OperationalEvaluation for one outbox message (idempotent)."""
     if message.event_type != EVAL_OPERATIONAL_PIN_EVENT:
-        raise ValueError(
-            f"expected {EVAL_OPERATIONAL_PIN_EVENT}, got {message.event_type!r}"
-        )
+        raise ValueError(f"expected {EVAL_OPERATIONAL_PIN_EVENT}, got {message.event_type!r}")
     scenario_run_id = assert_eval_pin_payload(dict(message.payload or {}))
     with connect_evaluator() as conn:
         incident_id = _incident_id_for_run(conn, scenario_run_id=scenario_run_id)
@@ -133,17 +131,13 @@ def pin_once(
                 exc,
             )
             with connect_evaluator() as conn:
-                mark_outbox_retry(
-                    conn, message.id, error=str(exc), delay_seconds=5.0
-                )
+                mark_outbox_retry(conn, message.id, error=str(exc), delay_seconds=5.0)
                 conn.commit()
             continue
         except Exception as exc:
             logger.exception("eval pin error message_id=%s", message.id)
             with connect_evaluator() as conn:
-                mark_outbox_retry(
-                    conn, message.id, error=str(exc), delay_seconds=10.0
-                )
+                mark_outbox_retry(conn, message.id, error=str(exc), delay_seconds=10.0)
                 conn.commit()
             continue
 

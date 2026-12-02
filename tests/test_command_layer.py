@@ -55,9 +55,7 @@ def test_api_and_worker_share_same_command_callables() -> None:
     assert worker_commands.append_evidence_command is shared_commands.append_evidence_command
     assert api_commands.decide_approval_command is shared_commands.decide_approval_command
     assert api_commands.create_approval_command is shared_commands.create_approval_command
-    assert worker_commands.consume_approval_command is (
-        shared_commands.consume_approval_command
-    )
+    assert worker_commands.consume_approval_command is (shared_commands.consume_approval_command)
     assert worker_commands.reserve_execution_attempt_command is (
         shared_commands.reserve_execution_attempt_command
     )
@@ -67,15 +65,9 @@ def test_api_and_worker_share_same_command_callables() -> None:
     assert worker_commands.record_ai_invocation_command is (
         shared_commands.record_ai_invocation_command
     )
-    assert api_commands.propose_hypothesis_command is (
-        shared_commands.propose_hypothesis_command
-    )
-    assert worker_commands.rank_hypotheses_command is (
-        shared_commands.rank_hypotheses_command
-    )
-    assert api_commands.diagnose_incident_command is (
-        shared_commands.diagnose_incident_command
-    )
+    assert api_commands.propose_hypothesis_command is (shared_commands.propose_hypothesis_command)
+    assert worker_commands.rank_hypotheses_command is (shared_commands.rank_hypotheses_command)
+    assert api_commands.diagnose_incident_command is (shared_commands.diagnose_incident_command)
 
 
 def test_adapters_have_no_domain_sql() -> None:

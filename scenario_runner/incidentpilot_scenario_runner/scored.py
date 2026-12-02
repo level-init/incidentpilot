@@ -127,7 +127,6 @@ def _drive_level2_path(
     """
     from incidentpilot_shared.approval_harness import harness_actor_id
     from incidentpilot_shared.domain.commands import (
-        _ensure_service_id,
         create_incident_command,
         create_runbook_command,
         create_runbook_version_command,
@@ -138,6 +137,7 @@ def _drive_level2_path(
         publish_runbook_version_command,
         upsert_change_command,
     )
+    from incidentpilot_shared.domain.commands._helpers import _ensure_service_id
 
     service = definition.origin_service
     action_type = definition.primary_action_type

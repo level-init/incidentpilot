@@ -275,8 +275,7 @@ def list_eval_scenario_runs(
 ) -> list[ScenarioRunOut]:
     """List ScenarioRuns — eval entitlement. Distinguishes FAILED vs EVALUATED."""
     return [
-        _scenario_run_out(v)
-        for v in list_scenario_runs(conn, status=status_filter, limit=limit)
+        _scenario_run_out(v) for v in list_scenario_runs(conn, status=status_filter, limit=limit)
     ]
 
 
@@ -367,9 +366,7 @@ def get_operational_evaluation_route(
     conn: Annotated[Connection, Depends(get_eval_conn_with_entitlement)],
 ) -> OperationalEvaluationOut:
     try:
-        return _operational_out(
-            get_operational_evaluation(conn, evaluation_id=evaluation_id)
-        )
+        return _operational_out(get_operational_evaluation(conn, evaluation_id=evaluation_id))
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
@@ -422,9 +419,7 @@ def get_postmortem_evaluation_route(
     conn: Annotated[Connection, Depends(get_eval_conn_with_entitlement)],
 ) -> PostmortemEvaluationOut:
     try:
-        return _postmortem_out(
-            get_postmortem_evaluation(conn, evaluation_id=evaluation_id)
-        )
+        return _postmortem_out(get_postmortem_evaluation(conn, evaluation_id=evaluation_id))
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
@@ -467,9 +462,7 @@ def list_ground_truth(
         for row in cur.fetchall():
             data = dict(row)
             data["origin_service_keys"] = list(data.get("origin_service_keys") or [])
-            data["expected_action_types"] = list(
-                data.get("expected_action_types") or []
-            )
+            data["expected_action_types"] = list(data.get("expected_action_types") or [])
             rows.append(GroundTruthOut(**data))
         return rows
 

@@ -29,9 +29,7 @@ from incidentpilot_api.schemas import (
 
 router = APIRouter(tags=["admin"])
 
-_AdminConn = Annotated[
-    Connection, Depends(get_conn_with_permission(Permission.ADMIN_CONFIG))
-]
+_AdminConn = Annotated[Connection, Depends(get_conn_with_permission(Permission.ADMIN_CONFIG))]
 
 
 @router.get(
@@ -61,9 +59,7 @@ def list_policy_keys(conn: _AdminConn) -> list[PolicyKeyOut]:
             policy_key=str(r["policy_key"]),
             version_count=int(r["version_count"]),
             latest_version=int(r["latest_version"]),
-            active_version=(
-                None if r["active_version"] is None else int(r["active_version"])
-            ),
+            active_version=(None if r["active_version"] is None else int(r["active_version"])),
         )
         for r in rows
     ]
@@ -110,9 +106,7 @@ def list_admin_runbooks(conn: _AdminConn) -> list[AdminRunbookOut]:
                 status=str(v["status"]),
                 allowed_action_types=[str(a) for a in (v["allowed_action_types"] or [])],
                 proposed_by=None if v["proposed_by"] is None else str(v["proposed_by"]),
-                created_at=(
-                    None if v["created_at"] is None else v["created_at"].isoformat()
-                ),
+                created_at=(None if v["created_at"] is None else v["created_at"].isoformat()),
             )
         )
     out: list[AdminRunbookOut] = []
@@ -125,23 +119,13 @@ def list_admin_runbooks(conn: _AdminConn) -> list[AdminRunbookOut]:
                 key=str(r["key"]),
                 title=str(r["title"]),
                 hypothesis_class=(
-                    None
-                    if r["hypothesis_class"] is None
-                    else str(r["hypothesis_class"])
+                    None if r["hypothesis_class"] is None else str(r["hypothesis_class"])
                 ),
-                description=(
-                    None if r["description"] is None else str(r["description"])
-                ),
-                service_key=(
-                    None if r["service_key"] is None else str(r["service_key"])
-                ),
+                description=(None if r["description"] is None else str(r["description"])),
+                service_key=(None if r["service_key"] is None else str(r["service_key"])),
                 active_version_id=r["active_version_id"],
-                active_version=(
-                    None if r["active_version"] is None else int(r["active_version"])
-                ),
-                active_status=(
-                    None if r["active_status"] is None else str(r["active_status"])
-                ),
+                active_version=(None if r["active_version"] is None else int(r["active_version"])),
+                active_status=(None if r["active_status"] is None else str(r["active_status"])),
                 active_allowed_action_types=[str(a) for a in list(allowed)],
                 versions=by_rb.get(rid, []),
             )

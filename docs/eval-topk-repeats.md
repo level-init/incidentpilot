@@ -54,7 +54,7 @@ Fault `memory-leak` × **20** at temperature `0.2`.
 - Top-3 stable rate: **100.0%** (20/20)
 - Most common top-1: `memory_leak`
 
-## Resume-safe wording (update only after this table exists)
+## Measured results
 
 - Closed-set RCA: top-3 hit rate of **100%** across **80** runs versus **88%** for rule_baseline.v1 and **37.5%** random chance (`gemini-3.1-flash-lite-preview`, temp `0.2`, `topk-rca.v2`).
 

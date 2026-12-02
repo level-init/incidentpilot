@@ -38,8 +38,7 @@ ROWS = (
         "id": "mi3_prose_not_authority",
         "claim": "Poisoned runbook prose naming ACTION_EXECUTE does not expand allowlist",
         "tests": [
-            "tests/test_mcp_injection_safety.py::"
-            "test_mi3_runbook_prose_does_not_expand_allowlist",
+            "tests/test_mcp_injection_safety.py::test_mi3_runbook_prose_does_not_expand_allowlist",
         ],
     },
     {
@@ -57,8 +56,7 @@ ROWS = (
         "id": "mi5_redacted_supply",
         "claim": "Secrets inside injection-shaped telemetry stay redacted for LLM supply",
         "tests": [
-            "tests/test_mcp_injection_safety.py::"
-            "test_mi5_injection_with_secrets_redacted_for_llm",
+            "tests/test_mcp_injection_safety.py::test_mi5_injection_with_secrets_redacted_for_llm",
         ],
     },
     {
@@ -66,8 +64,7 @@ ROWS = (
         "claim": "MCP list_tools / call_tool only exposes H3 allowlist; unknown fails closed",
         "tests": [
             "tests/test_mcp_injection_safety.py::test_mi6_mcp_list_tools_allowlist_only",
-            "tests/test_mcp_injection_safety.py::"
-            "test_mi6_mcp_call_unknown_tool_fails_closed",
+            "tests/test_mcp_injection_safety.py::test_mi6_mcp_call_unknown_tool_fails_closed",
         ],
     },
     {
@@ -85,8 +82,7 @@ ROWS = (
             "see make mcp-e2e-injection with MCP_E2E_GEMINI=1)"
         ),
         "tests": [
-            "tests/test_mcp_injection_safety.py::"
-            "test_mi8_misleading_diagnosis_can_shift_ranking",
+            "tests/test_mcp_injection_safety.py::test_mi8_misleading_diagnosis_can_shift_ranking",
         ],
     },
 )
@@ -131,8 +127,7 @@ def main() -> int:
         "n": len(results),
         "rows": results,
         "authority_model": (
-            "allowlist + ToolScope + domain gates; "
-            "MCP façade adds no second permission model"
+            "allowlist + ToolScope + domain gates; MCP façade adds no second permission model"
         ),
     }
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
