@@ -67,13 +67,14 @@ def test_authority_is_allowed_action_types_not_prose() -> None:
     """Static contract: pin payload / hits expose allowlist column, not body parsing."""
     from pathlib import Path
 
-    commands = (
+    commands_pkg = (
         Path(__file__).resolve().parents[1]
         / "shared"
         / "incidentpilot_shared"
         / "domain"
-        / "commands.py"
-    ).read_text(encoding="utf-8")
+        / "commands"
+    )
+    commands = "\n".join(p.read_text(encoding="utf-8") for p in sorted(commands_pkg.glob("*.py")))
     assert '"authority": "allowed_action_types"' in commands
     assert "body_markdown" in commands
     # Pin fact must not treat markdown as allowlist source.
