@@ -1024,7 +1024,40 @@ def decide_approval_command(
             (status, decided_by, str(approval_id)),
         )
         if cur.fetchone() is None:
-            raise LookupError(f"no PENDING approval for action {action_id} v{action_version}")
+            # Lost concurrent decide race — treat same-status winner as safe no-op.
+            cur.execute(
+                """
+                SELECT status, decided_by FROM domain.approval WHERE id = %s
+                """,
+                (str(approval_id),),
+            )
+            raced = cur.fetchone()
+            if raced is not None and str(raced[0]) == status:
+                cur.execute(
+                    "SELECT status FROM domain.action WHERE id = %s",
+                    (str(action_id),),
+                )
+                action_row = cur.fetchone()
+                action_status_now = (
+                    str(action_row[0]) if action_row is not None else "UNKNOWN"
+                )
+                if commit:
+                    conn.commit()
+                return ApprovalDecisionResult(
+                    approval_id=approval_id,
+                    status=status,
+                    action_id=action_id,
+                    action_version=action_version,
+                    action_status=action_status_now,
+                    decided_by=(
+                        None if raced[1] is None else str(raced[1])
+                    )
+                    or decided_by,
+                    noop=True,
+                )
+            raise LookupError(
+                f"no PENDING approval for action {action_id} v{action_version}"
+            )
         cur.execute(
             """
             UPDATE domain.action
@@ -2572,6 +2605,10 @@ def correlate_alert_command(
     """Attach alert to an open incident by fingerprint/time/service, or create one.
 
     Topology/change data is intentionally unused — correlation must work without it.
+
+    Concurrent ingest (same fingerprint or same ``labels.service``) is serialized
+    with transaction-scoped advisory locks so two workers cannot each create an
+    incident for the same storm/service (alert-storm #321 found this race).
     """
     labels = labels or {}
     annotations = annotations or {}
@@ -2586,6 +2623,29 @@ def correlate_alert_command(
         if row is None:
             raise LookupError(f"alert {alert_id} not found")
         if row[0] is not None:
+            return CorrelateAlertResult(
+                alert_id=alert_id,
+                incident_id=UUID(str(row[0])),
+                created_incident=False,
+                matched_by="existing",
+            )
+        # Serialize correlators for this fingerprint (and service, if present).
+        cur.execute(
+            "SELECT pg_advisory_xact_lock(hashtext(%s))",
+            (f"alert-corr-fp:{fingerprint}",),
+        )
+        if service_key:
+            cur.execute(
+                "SELECT pg_advisory_xact_lock(hashtext(%s))",
+                (f"alert-corr-svc:{service_key}",),
+            )
+        # Re-read after lock — another worker may have attached already.
+        cur.execute(
+            "SELECT incident_id FROM domain.alert WHERE id = %s",
+            (str(alert_id),),
+        )
+        row = cur.fetchone()
+        if row is not None and row[0] is not None:
             return CorrelateAlertResult(
                 alert_id=alert_id,
                 incident_id=UUID(str(row[0])),

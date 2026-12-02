@@ -206,12 +206,14 @@ def test_correlation_without_topology_tables(client: TestClient, am_token: str) 
 def test_correlate_command_matched_by_service() -> None:
     with psycopg.connect(_db_url()) as conn:
         uid = uuid.uuid4().hex[:8]
+        # Unique service avoids matching leftover open incidents from other suites.
+        service = f"corr-svc-{uid}"
         a = upsert_alert_command(
             conn,
             fingerprint=f"am:f4-cmd-a-{uid}",
             source="alertmanager",
             status="firing",
-            labels={"alertname": "A", "service": "checkout", "uid": uid},
+            labels={"alertname": "A", "service": service, "uid": uid},
             annotations={"summary": "a"},
             commit=False,
         )
@@ -219,7 +221,7 @@ def test_correlate_command_matched_by_service() -> None:
             conn,
             alert_id=a.alert_id,
             fingerprint=a.fingerprint,
-            labels={"alertname": "A", "service": "checkout", "uid": uid},
+            labels={"alertname": "A", "service": service, "uid": uid},
             annotations={"summary": "a"},
             commit=False,
         )
@@ -228,7 +230,7 @@ def test_correlate_command_matched_by_service() -> None:
             fingerprint=f"am:f4-cmd-b-{uid}",
             source="alertmanager",
             status="firing",
-            labels={"alertname": "B", "service": "checkout", "uid": uid},
+            labels={"alertname": "B", "service": service, "uid": uid},
             annotations={"summary": "b"},
             commit=False,
         )
@@ -236,7 +238,7 @@ def test_correlate_command_matched_by_service() -> None:
             conn,
             alert_id=b.alert_id,
             fingerprint=b.fingerprint,
-            labels={"alertname": "B", "service": "checkout", "uid": uid},
+            labels={"alertname": "B", "service": service, "uid": uid},
             annotations={"summary": "b"},
             commit=False,
         )
