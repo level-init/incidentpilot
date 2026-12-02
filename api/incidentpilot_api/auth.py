@@ -92,10 +92,14 @@ FORBIDDEN_CLIENT_IDENTITY_FIELDS = frozenset(
 
 
 def auth_mode() -> AuthMode:
-    mode = os.environ.get("AUTH_MODE", "stub").lower()
-    if mode not in {"stub", "oidc"}:
-        return "stub"
-    return mode  # type: ignore[return-value]
+    """Return configured auth mode. Unknown values fail fast (no stub fallback)."""
+    raw = os.environ.get("AUTH_MODE", "stub").strip().lower()
+    if raw not in {"stub", "oidc"}:
+        raise RuntimeError(
+            f"invalid AUTH_MODE={raw!r}; expected 'stub' or 'oidc' "
+            "(unknown values no longer fall back to stub)"
+        )
+    return raw  # type: ignore[return-value]
 
 
 def _resolve_stub(token: str) -> Principal:
