@@ -265,7 +265,7 @@ def main() -> int:
         )
     lines += [
         "",
-        "## Resume-safe wording",
+        "## Measured results",
         "",
         f"- Scored **{totals['both_passed']}/{totals['scenarios']}** injected-fault "
         "ScenarioRuns (operational + postmortem GroundTruth pins, Level-2 harness, "

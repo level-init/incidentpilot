@@ -247,7 +247,7 @@ def _render_md(payload: dict[str, Any]) -> str:
             f"({det['top3_hits']}/{det['succeeded']})",
             f"- Most common top-1: `{det.get('mode_top1')}`",
             "",
-            "## Resume-safe wording (update only after this table exists)",
+            "## Measured results",
             "",
             f"- Closed-set RCA: top-3 hit rate of **{g['overall']['top3_rate']:.0%}** "
             f"across **{g['overall']['succeeded']}** runs "
