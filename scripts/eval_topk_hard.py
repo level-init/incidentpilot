@@ -117,7 +117,7 @@ def render_md(payload: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## Resume-safe wording",
+            "## Measured results",
             "",
             f"- On a **hard** decoy tier ({g['n']} scenarios): Gemini top-3 "
             f"**{g['top3_rate']:.0%}** vs frozen rule **{r['top3_rate']:.0%}** "

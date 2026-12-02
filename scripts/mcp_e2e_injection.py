@@ -542,7 +542,7 @@ def _render(payload: dict[str, Any]) -> str:
         "`make diagnosis-tripwire` / [diagnosis-tripwire-results.md]"
         "(diagnosis-tripwire-results.md).",
         "",
-        "## Resume-safe wording",
+        "## Measured results",
         "",
     ]
     if agent["kind"] == "adversarial_scripted":

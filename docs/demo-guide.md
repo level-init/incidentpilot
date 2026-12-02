@@ -1,12 +1,12 @@
 # Demo guide — bad-deployment scored path (P8 / #134)
 
-Portfolio demo someone else can follow. Primary path: **scored
+Followable scored demo. Primary path: **scored
 `bad-deployment`** (N9) with the Level-2 approval harness (no Slack required).
 For a shorter “first alert” path, use [quickstart.md](quickstart.md).
 
-**Audience:** engineers cloning the product repo. Public story site:
+**Audience:** engineers cloning the product repo. Public landing:
 [incidentpilot-site](https://level-init.github.io/incidentpilot-site/)
-(Q3 sibling repo — brochure only).
+(brochure only — not the app).
 
 ## What you will show
 

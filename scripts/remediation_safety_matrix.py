@@ -115,7 +115,7 @@ def main() -> int:
     lines.extend(
         [
             "",
-            "## Resume-safe wording",
+            "## Measured results",
             "",
             "- Policy-gated remediations: approval cannot bypass BLOCK; "
             "REQUIRE_APPROVAL gates execution until approved.",

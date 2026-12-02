@@ -863,7 +863,7 @@ def render_md(payload: dict[str, Any]) -> str:
         "it exercises queueing, backpressure, and rule fallback without "
         "API spend. Real provider quotas may differ.",
         "",
-        "## Resume-safe wording",
+        "## Measured results",
         "",
         f"- Alert storm **{', '.join(str(r['raw_alerts']) for r in curve)}** "
         f"sequential on one Postgres (GT incidents held, no split/merge); "
