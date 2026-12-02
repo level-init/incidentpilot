@@ -18,6 +18,10 @@ HTTP: `Authorization: Bearer <token>` only. Identity headers like `X-Actor` are
 
 ## Local stub (`AUTH_MODE=stub`, default)
 
+**Local / kind only.** Never expose stub auth on a shared network. Helm base and
+staging/demo charts use stub until OIDC is implemented. Unknown `AUTH_MODE`
+values **fail fast** (no silent stub fallback).
+
 | Bearer token | `actor_id` | ops role | `eval_entitled` |
 | --- | --- | --- | --- |
 | `local-dev` | `user_local_dev` | responder | no |
@@ -77,8 +81,9 @@ GroundTruth / answer-key APIs use `principal.eval_entitled`, **not** ops role.
 | Responder / Admin (ops only) | **403** |
 | Evaluator stub (`local-dev-evaluator`) | **200** (uses `ip_evaluator` DB role) |
 
-Ops Admin does **not** imply eval access. DB isolation (`ip_app` denied on
-`eval.ground_truth`) remains the second line of defense.
+Ops Admin does **not** imply eval access. DB isolation (`ip_app` / `ip_runner`
+denied on `eval.ground_truth`) remains the second line of defense — see
+[ground-truth.md](ground-truth.md) (N2).
 
 ## Swap stub → OIDC (`AUTH_MODE=oidc`)
 
@@ -90,3 +95,10 @@ Ops Admin does **not** imply eval access. DB isolation (`ip_app` denied on
    `principal.actor_id` from `get_principal()`.
 
 Until OIDC is wired, leave `AUTH_MODE=stub` for local Compose.
+Tracked as unfinished: [unfinished-surfaces.md](unfinished-surfaces.md).
+
+## Edge vs app auth (O5)
+
+Kubernetes **user** Ingress may gate UI/API with oauth2-proxy / OIDC
+annotations. The **webhooks** Ingress must not — Alertmanager and Slack use
+provider secrets at the app layer. See [ingress.md](ingress.md).

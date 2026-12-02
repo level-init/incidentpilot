@@ -180,10 +180,7 @@ async def test_validation_window_recovers(incident_bundle: tuple[uuid.UUID, uuid
             assert result == "RESOLVED"
             assert await handle.query(IncidentWorkflow.validation_outcome) == "RECOVERED"
             assert (
-                await handle.query(
-                    IncidentWorkflow.timer_fire_count, TIMER_VALIDATION_WINDOW
-                )
-                == 1
+                await handle.query(IncidentWorkflow.timer_fire_count, TIMER_VALIDATION_WINDOW) == 1
             )
 
     with psycopg.connect(_dsn()) as conn, conn.cursor() as cur:
@@ -238,9 +235,7 @@ async def test_validation_window_survives_worker_kill() -> None:
                 assert result == "RESOLVED"
                 assert await handle.query(IncidentWorkflow.validation_outcome) == "RECOVERED"
                 assert (
-                    await handle.query(
-                        IncidentWorkflow.timer_fire_count, TIMER_VALIDATION_WINDOW
-                    )
+                    await handle.query(IncidentWorkflow.timer_fire_count, TIMER_VALIDATION_WINDOW)
                     == 1
                 )
             finally:

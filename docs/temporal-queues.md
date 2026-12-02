@@ -1,18 +1,27 @@
-# Temporal task queues (D1 / Freeze-9)
+# Temporal task queues
 
 Queue topology isolates **privilege classes**. Agents remain capability roles
-inside workers — not twelve microservices. Workflow/activity business logic is
-out of scope for D1 (see D2+).
+inside workers — not twelve microservices.
 
 ## Queues
 
-| Queue name | Constant | Consumer process (Freeze-9) | Privilege class |
+| Queue name | Constant | Consumer process | Privilege class |
 | --- | --- | --- | --- |
-| `incidentpilot-general` | `TaskQueue.GENERAL` | `incidentpilot-worker` | orchestration (no rollback keys, no GT) |
+| `incidentpilot-general` | `TaskQueue.GENERAL` | `incidentpilot-worker` | orchestration (no GT, no privileged execute) |
 | `incidentpilot-evidence` | `TaskQueue.EVIDENCE` | `evidence-worker` | collector / deterministic processors |
-| `incidentpilot-remediation` | `TaskQueue.REMEDIATION` | `remediation-worker` | privileged execute / reconcile + ACTION_RESULT Evidence (J1–J6) |
+| `incidentpilot-remediation` | `TaskQueue.REMEDIATION` | `remediation-worker` | privileged execute / reconcile + ACTION_RESULT Evidence |
 
 Source of truth: `shared/incidentpilot_shared/temporal_queues.py`.
+
+### Remediation execute
+
+- **Library:** `incidentpilot_remediation.execute.verify_reconcile_and_execute`
+  (J1–J6 verify → reconcile → adapter → ACTION_RESULT).
+- **Runtime:** `IncidentWorkflow` schedules activity `handle_approval_approved`
+  on the **remediation** task queue (override via
+  `IncidentWorkflowInput.remediation_task_queue` for tests).
+- **Consumer:** `python -m incidentpilot_remediation` registers that activity
+  (`incidentpilot_remediation.activities`).
 
 ## Local entrypoints
 
@@ -23,6 +32,9 @@ Source of truth: `shared/incidentpilot_shared/temporal_queues.py`.
 | `remediation-worker` | `python -m incidentpilot_remediation` | `incidentpilot-remediation` |
 
 Temporal address defaults to `TEMPORAL_ADDRESS` (`localhost:7233` in Compose).
+Staging / production-demo prefer **Temporal Cloud** (TLS + API key) —
+[temporal-cloud.md](temporal-cloud.md) (O6). Self-host remains the local
+fallback.
 
 ## Smoke
 
@@ -119,8 +131,9 @@ Timers use `workflow.sleep` and survive worker kill/restart; each name fires
 for signal `approval_decision` (`ApprovalDecisionSignal`).
 
 - **APPROVED** — wait ends; with `execute_on_approval=True` (J10) runs
-  `handle_approval_approved`: reserve attempt → `MITIGATING` → sim rollback execute.
-  `BLOCK` never calls the adapter.
+  remediation-queue activity `handle_approval_approved`: reserve attempt →
+  `MITIGATING` → `verify_reconcile_and_execute` (sim rollback). `BLOCK` never
+  calls the adapter.
 - **REJECTED** — wait ends; replan only (never execute).
 - **TIMEOUT** — `handle_approval_timeout` expires PENDING approvals, cancels awaiting
   actions, transitions `AWAITING_APPROVAL → DIAGNOSED` (replan).

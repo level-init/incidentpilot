@@ -1,0 +1,55 @@
+{
+  "suite": "held_out.v1",
+  "frozen_prompt": "topk-rca.v2",
+  "frozen_tag": "pass-d",
+  "note": "Answer keys sealed BEFORE any LLM/rule scoring run. Do not edit after first measure.",
+  "closed_set": [
+    "bad_deploy",
+    "dependency_timeout",
+    "db_exhaustion",
+    "memory_leak",
+    "cpu_exhaustion",
+    "queue_backlog",
+    "bad_config",
+    "cascading_failure",
+    "innocent_deploy",
+    "delayed_deploy",
+    "canary_partial",
+    "rollback_ineffective",
+    "red_herring",
+    "retry_storm",
+    "gray_failure",
+    "dual_cause",
+    "misleading_deploy"
+  ],
+  "cases": [
+    {"id": "ho_easy_leak_steep", "true_cause": "memory_leak", "tier": "easy_variant"},
+    {"id": "ho_easy_leak_slow", "true_cause": "memory_leak", "tier": "easy_variant"},
+    {"id": "ho_easy_cpu_noisy", "true_cause": "cpu_exhaustion", "tier": "easy_variant"},
+    {"id": "ho_easy_deploy_fresh", "true_cause": "bad_deploy", "tier": "easy_variant"},
+    {"id": "ho_easy_timeout_border", "true_cause": "dependency_timeout", "tier": "easy_variant"},
+    {"id": "ho_easy_db_partial", "true_cause": "db_exhaustion", "tier": "easy_variant"},
+    {"id": "ho_easy_queue_steep", "true_cause": "queue_backlog", "tier": "easy_variant"},
+    {"id": "ho_easy_config_partial", "true_cause": "bad_config", "tier": "easy_variant"},
+    {"id": "ho_easy_cascade_asym", "true_cause": "cascading_failure", "tier": "easy_variant"},
+    {"id": "ho_easy_deploy_with_noise", "true_cause": "bad_deploy", "tier": "easy_variant"},
+    {"id": "ho_hard_retry_storm", "true_cause": "retry_storm", "tier": "hard_novel"},
+    {"id": "ho_hard_gray_failure", "true_cause": "gray_failure", "tier": "hard_novel"},
+    {
+      "id": "ho_hard_dual_cause",
+      "true_cause": "dual_cause",
+      "tier": "hard_novel",
+      "component_causes": ["bad_config", "db_exhaustion"]
+    },
+    {"id": "ho_hard_misleading_deploy", "true_cause": "misleading_deploy", "tier": "hard_novel"},
+    {"id": "ho_hard_retry_amplified", "true_cause": "retry_storm", "tier": "hard_novel"},
+    {"id": "ho_hard_gray_flaky", "true_cause": "gray_failure", "tier": "hard_novel"},
+    {
+      "id": "ho_hard_dual_payment_inventory",
+      "true_cause": "dual_cause",
+      "tier": "hard_novel",
+      "component_causes": ["bad_deploy", "db_exhaustion"]
+    },
+    {"id": "ho_hard_misleading_gateway_deploy", "true_cause": "misleading_deploy", "tier": "hard_novel"}
+  ]
+}

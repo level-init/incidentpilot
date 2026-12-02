@@ -1,0 +1,300 @@
+{
+  "generated_at": "2026-12-01T20:30:02Z",
+  "git_sha": "66e8251",
+  "tier": "hard",
+  "candidates": [
+    "bad_config",
+    "bad_deploy",
+    "canary_partial",
+    "cascading_failure",
+    "cpu_exhaustion",
+    "db_exhaustion",
+    "delayed_deploy",
+    "dependency_timeout",
+    "innocent_deploy",
+    "memory_leak",
+    "queue_backlog",
+    "red_herring",
+    "rollback_ineffective"
+  ],
+  "easy_keys": [
+    "bad_deploy",
+    "dependency_timeout",
+    "db_exhaustion",
+    "memory_leak",
+    "cpu_exhaustion",
+    "queue_backlog",
+    "bad_config",
+    "cascading_failure"
+  ],
+  "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite-preview",
+    "temperature": 0.2,
+    "prompt_version": "topk-rca.v2"
+  },
+  "random_baseline": {
+    "trials": 100000.0,
+    "top1_rate": 0.07691,
+    "topk_rate": 0.22973,
+    "top1_analytic": 0.07692307692307693,
+    "topk_analytic": 0.23076923076923078
+  },
+  "rule_baseline": {
+    "rules_version": "rule_baseline.v1",
+    "n": 5,
+    "top1_hits": 0,
+    "top3_hits": 0,
+    "top1_rate": 0.0,
+    "top3_rate": 0.0
+  },
+  "gemini": {
+    "n": 5,
+    "top1_hits": 4,
+    "top3_hits": 4,
+    "top1_rate": 0.8,
+    "top3_rate": 0.8
+  },
+  "rows": [
+    {
+      "name": "innocent-deploy",
+      "true_cause": "innocent_deploy",
+      "gemini": {
+        "status": "succeeded",
+        "ranked_causes": [
+          "db_exhaustion",
+          "cascading_failure",
+          "bad_deploy",
+          "dependency_timeout",
+          "canary_partial",
+          "delayed_deploy",
+          "memory_leak",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_config",
+          "innocent_deploy",
+          "red_herring",
+          "rollback_ineffective"
+        ],
+        "rank": 11,
+        "hit3": false,
+        "hit1": false,
+        "rationale": "The inventory service is reporting 503 errors with zero inflight capacity, indicating database or resource exhaustion. This is causing a cascading failure across the commerce stack (checkout, payment, gateway). The payment service's recent deployment is a likely trigger for the increased load or misconfiguration that exhausted the inventory service's resources.",
+        "error": null,
+        "model": "gemini-3.1-flash-lite-preview"
+      },
+      "rule": {
+        "ranked_causes": [
+          "cascading_failure",
+          "db_exhaustion",
+          "dependency_timeout",
+          "bad_deploy",
+          "cpu_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "bad_config",
+          "canary_partial",
+          "delayed_deploy",
+          "innocent_deploy",
+          "red_herring",
+          "rollback_ineffective"
+        ],
+        "rank": 11,
+        "hit3": false,
+        "hit1": false
+      }
+    },
+    {
+      "name": "delayed-deploy",
+      "true_cause": "delayed_deploy",
+      "gemini": {
+        "status": "succeeded",
+        "ranked_causes": [
+          "delayed_deploy",
+          "dependency_timeout",
+          "bad_deploy",
+          "cascading_failure",
+          "bad_config",
+          "canary_partial",
+          "cpu_exhaustion",
+          "db_exhaustion",
+          "innocent_deploy",
+          "memory_leak",
+          "queue_backlog",
+          "red_herring",
+          "rollback_ineffective"
+        ],
+        "rank": 1,
+        "hit3": true,
+        "hit1": true,
+        "rationale": "The payment service shows a gradual error ramp following a warm-up period after a deployment 180 minutes ago, which is the classic signature of a delayed_deploy. The error detail 'upstream processing error' suggests the payment service is struggling with a dependency, making dependency_timeout the secondary concern. Other causes are less likely given the specific correlation between the deployment timing and the observed signal behavior.",
+        "error": null,
+        "model": "gemini-3.1-flash-lite-preview"
+      },
+      "rule": {
+        "ranked_causes": [
+          "bad_deploy",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "bad_config",
+          "canary_partial",
+          "delayed_deploy",
+          "innocent_deploy",
+          "red_herring",
+          "rollback_ineffective"
+        ],
+        "rank": 10,
+        "hit3": false,
+        "hit1": false
+      }
+    },
+    {
+      "name": "canary-partial",
+      "true_cause": "canary_partial",
+      "gemini": {
+        "status": "succeeded",
+        "ranked_causes": [
+          "canary_partial",
+          "bad_deploy",
+          "cascading_failure",
+          "dependency_timeout",
+          "bad_config",
+          "cpu_exhaustion",
+          "db_exhaustion",
+          "delayed_deploy",
+          "innocent_deploy",
+          "memory_leak",
+          "queue_backlog",
+          "red_herring",
+          "rollback_ineffective"
+        ],
+        "rank": 1,
+        "hit3": true,
+        "hit1": true,
+        "rationale": "The payment service shows a 10% canary deployment and a 0.18 error rate, which aligns perfectly with the canary_partial hypothesis. bad_deploy is the next most likely as the deployment is recent. cascading_failure and dependency_timeout are plausible given the gateway service is also symptomatic, but the canary deployment on the payment service is the most direct evidence.",
+        "error": null,
+        "model": "gemini-3.1-flash-lite-preview"
+      },
+      "rule": {
+        "ranked_causes": [
+          "bad_deploy",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "bad_config",
+          "canary_partial",
+          "delayed_deploy",
+          "innocent_deploy",
+          "red_herring",
+          "rollback_ineffective"
+        ],
+        "rank": 9,
+        "hit3": false,
+        "hit1": false
+      }
+    },
+    {
+      "name": "rollback-ineffective",
+      "true_cause": "rollback_ineffective",
+      "gemini": {
+        "status": "succeeded",
+        "ranked_causes": [
+          "rollback_ineffective",
+          "dependency_timeout",
+          "cascading_failure",
+          "bad_deploy",
+          "innocent_deploy",
+          "delayed_deploy",
+          "bad_config",
+          "canary_partial",
+          "cpu_exhaustion",
+          "db_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "red_herring"
+        ],
+        "rank": 1,
+        "hit3": true,
+        "hit1": true,
+        "rationale": "The payment service shows persistent 500 errors and high latency (12s) despite a completed rollback, indicating that the root cause is not the recent deployment itself but rather an underlying dependency issue or a failure that persists post-rollback. 'rollback_ineffective' and 'dependency_timeout' are the most likely explanations given the 'upstream processing error' detail and the lack of improvement after the rollback.",
+        "error": null,
+        "model": "gemini-3.1-flash-lite-preview"
+      },
+      "rule": {
+        "ranked_causes": [
+          "dependency_timeout",
+          "cascading_failure",
+          "bad_deploy",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "bad_config",
+          "canary_partial",
+          "delayed_deploy",
+          "innocent_deploy",
+          "red_herring",
+          "rollback_ineffective"
+        ],
+        "rank": 13,
+        "hit3": false,
+        "hit1": false
+      }
+    },
+    {
+      "name": "red-herring",
+      "true_cause": "red_herring",
+      "gemini": {
+        "status": "succeeded",
+        "ranked_causes": [
+          "red_herring",
+          "bad_config",
+          "queue_backlog",
+          "cascading_failure",
+          "dependency_timeout",
+          "bad_deploy",
+          "innocent_deploy",
+          "delayed_deploy",
+          "canary_partial",
+          "cpu_exhaustion",
+          "db_exhaustion",
+          "memory_leak",
+          "rollback_ineffective"
+        ],
+        "rank": 1,
+        "hit3": true,
+        "hit1": true,
+        "rationale": "The notification service is triggering a page-severity alert, but the primary symptom services are auth and gateway. The auth service is reporting 401 errors, which are likely the true root cause, making the notification alert a red herring. The 401 errors suggest a bad_config issue (auth/session misconfiguration). Other causes are ranked lower as there is no evidence of deployments, memory leaks, or resource exhaustion.",
+        "error": null,
+        "model": "gemini-3.1-flash-lite-preview"
+      },
+      "rule": {
+        "ranked_causes": [
+          "cascading_failure",
+          "bad_config",
+          "dependency_timeout",
+          "bad_deploy",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "canary_partial",
+          "delayed_deploy",
+          "innocent_deploy",
+          "red_herring",
+          "rollback_ineffective"
+        ],
+        "rank": 12,
+        "hit3": false,
+        "hit1": false
+      }
+    }
+  ]
+}

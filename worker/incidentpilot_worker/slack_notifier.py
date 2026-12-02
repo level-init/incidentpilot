@@ -72,12 +72,7 @@ def deliver_slack_notify(
         thread_ts=str(thread_ts) if thread_ts else None,
     )
 
-    if (
-        template == "brief"
-        and incident_id is not None
-        and result.ts
-        and not thread_ts
-    ):
+    if template == "brief" and incident_id is not None and result.ts and not thread_ts:
         with connect() as conn:
             upsert_slack_incident_thread(
                 conn,

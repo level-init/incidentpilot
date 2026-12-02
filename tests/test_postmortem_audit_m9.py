@@ -199,6 +199,5 @@ def test_viewer_reads_postmortem_and_audit_responder_writes(
 
     for headers in (VIEWER, RESPONDER):
         assert (
-            client.get(f"/ai-invocations/{inv_id}/provenance", headers=headers).status_code
-            == 403
+            client.get(f"/ai-invocations/{inv_id}/provenance", headers=headers).status_code == 403
         )

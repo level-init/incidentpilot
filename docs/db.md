@@ -8,8 +8,8 @@ PostgreSQL is the system of record. GroundTruth lives in schema `eval` and is
 | Schema | Purpose |
 | --- | --- |
 | `domain` | IncidentPilot SoR (entity tables in Epic B) |
-| `scenarios` | Scenario definitions / run metadata (runner) |
-| `eval` | GroundTruth + evaluation pins (evaluator) |
+| `scenarios` | Scenario definitions / run metadata (runner) — N1: `scenario`, `scenario_run` |
+| `eval` | GroundTruth + evaluation pins (evaluator) — N2: full `ground_truth` |
 
 Temporal uses separate databases `temporal` / `temporal_visibility` (Compose init).
 
@@ -99,6 +99,16 @@ Migrations are recorded in `public.schema_migrations`.
 | `domain.slack_incident_thread` | Slack root `thread_ts` per incident (K4 lifecycle replies) |
 | `domain.ai_invocation` | AI provenance (H2) + optional `artifact_uri` S3 package (L3; [llm.md](llm.md)) |
 | `domain.postmortem` | DRAFT/FINAL; `corrective_actions` JSON array ([postmortem.md](postmortem.md) L4+) |
+
+Eval / scenarios (Epic N):
+
+| Table | Notes |
+| --- | --- |
+| `scenarios.scenario` / `scenario_run` | Runner catalog + runs (N1); lifecycle N3 |
+| `scenarios.environment_manifest` | Pinned local/test execution identity (N4; cloud fields O10) |
+| `eval.ground_truth` | Evaluator-only answer keys ([ground-truth.md](ground-truth.md) N2) |
+| `eval.operational_evaluation` | Immutable RESOLVED pin ([operational-evaluation.md](operational-evaluation.md) N6) |
+| `eval.postmortem_evaluation` | Immutable CLOSED pin linked to operational ([postmortem-evaluation.md](postmortem-evaluation.md) N7) |
 
 ## Incident transitions (B5)
 

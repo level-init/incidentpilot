@@ -318,9 +318,7 @@ async def map_slack_interaction_to_approval(
             decided_by=actor,
         )
         try:
-            handle = temporal_client.get_workflow_handle(
-                incident_workflow_id(row["incident_id"])
-            )
+            handle = temporal_client.get_workflow_handle(incident_workflow_id(row["incident_id"]))
             await handle.signal("approval_decision", signal)
             signaled = True
         except Exception:  # noqa: BLE001 — outbox dispatcher is fallback

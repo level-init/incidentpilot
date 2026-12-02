@@ -1,0 +1,12 @@
+IncidentPilot chart rendered for environment={{ .Values.global.environment }}.
+
+Components:
+  api={{ .Values.api.enabled }} worker={{ .Values.worker.enabled }}
+  evidence={{ .Values.evidenceWorker.enabled }} remediation={{ .Values.remediation.enabled }}
+  web={{ .Values.web.enabled }} evaluator={{ .Values.evaluator.enabled }}
+  scenarioRunner={{ .Values.scenarioRunner.enabled }}
+
+ServiceAccounts: O3 / IRSA. Ingress split (user OIDC vs webhooks): O5.
+  ingress.enabled={{ .Values.ingress.enabled }}
+  user={{ .Values.ingress.user.enabled }} webhooks={{ .Values.ingress.webhooks.enabled }}
+Validate: make helm-validate; docs/ingress.md

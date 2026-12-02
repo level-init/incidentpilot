@@ -21,7 +21,7 @@ When a production-like alert fires, the system:
 10. Writes an evidence-grounded postmortem  
 11. Can be **scored** against isolated ground truth in controlled scenarios  
 
-It is a portfolio-grade, production-style demo—not a chatbot that guesses root cause.
+It is a production-style reference system—not a chatbot that guesses root cause.
 
 ## Closed-loop lifecycle
 

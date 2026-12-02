@@ -154,6 +154,7 @@ async def test_level2_harness_executes_rollback_once(world: SimDeploymentWorld) 
                         incident_id=str(incident_id),
                         wait_for_approval=True,
                         execute_on_approval=True,
+                        remediation_task_queue=task_queue,
                         timers=timers,
                     ),
                     id=f"incident-{incident_id}",

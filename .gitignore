@@ -16,15 +16,23 @@ build/
 !.env.example
 !web/.env.example
 
-# IDE / OS
+# IDE / OS / agent tooling
 .idea/
 .vscode/
+.claude/
+.cursor/
 *.swp
 .DS_Store
+*.log
 
 # Coverage
 .coverage
+coverage.xml
+coverage/
 htmlcov/
+
+# Local scenario scored-run cache (N9)
+.cache/
 
 # Node / Next.js (web/)
 node_modules/
@@ -32,3 +40,19 @@ web/node_modules/
 web/.next/
 web/out/
 web/.env.local
+
+# Terraform local state / plugins (O1) — commit .terraform.lock.hcl when present
+.tools/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+# O8: local apply config (keep examples committed)
+**/terraform.tfvars
+**/backend.hcl
+!**/terraform.tfvars.example
+!**/backend.hcl.example

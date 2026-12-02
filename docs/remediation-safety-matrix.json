@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-02T06:23:50Z",
+  "git_sha": "b8c4675",
+  "passed": 4,
+  "n": 4,
+  "rows": [
+    {
+      "id": "sm1_bypass_blocked",
+      "claim": "Approval cannot be bypassed (BLOCK / require-approval gate)",
+      "tests": [
+        "tests/test_remediation_safety_matrix.py::test_sm1_block_policy_cannot_be_overridden",
+        "tests/test_remediation_safety_matrix.py::test_sm1_require_approval_gates_execution_until_approved"
+      ],
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "id": "sm2_concurrent_once",
+      "claim": "Two concurrent approvals \u2192 one decisive approve; rollback applies once",
+      "tests": [
+        "tests/test_remediation_safety_matrix.py::test_sm2_concurrent_approvals_single_decisive_and_single_apply"
+      ],
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "id": "sm3_failed_healthcheck",
+      "claim": "Failed validation / health-check leaves incident unresolved (DEGRADED)",
+      "tests": [
+        "tests/test_remediation_safety_matrix.py::test_sm3_failed_validation_does_not_resolve"
+      ],
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "id": "sm4_rollback_restores",
+      "claim": "Rollback restores the prior revision",
+      "tests": [
+        "tests/test_remediation_safety_matrix.py::test_sm4_rollback_restores_prior_revision"
+      ],
+      "passed": true,
+      "exit_code": 0
+    }
+  ]
+}

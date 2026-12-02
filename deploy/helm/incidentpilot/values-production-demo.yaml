@@ -1,0 +1,120 @@
+# production-demo promote target (O2 / O9). Same chart; digests pinned later.
+global:
+  environment: production-demo
+  imageRegistry: ghcr.io/level-init
+  imagePullPolicy: IfNotPresent
+
+namespace:
+  create: false
+  name: incidentpilot-system
+
+evalNamespace:
+  create: false
+  name: incidentpilot-eval
+
+serviceAccounts:
+  create: true
+
+irsa:
+  enabled: true
+  roleArns:
+    api: ""
+    worker: ""
+    evidence: ""
+    remediation: ""
+    evaluator: ""
+    runner: ""
+    web: ""
+
+api:
+  replicaCount: 2
+  image:
+    tag: "production-demo"
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+  env:
+    # OIDC not wired yet — stub only for local/demo charts. See docs/auth.md.
+    AUTH_MODE: stub
+    CORS_ORIGINS: "https://demo.incidentpilot.example"
+
+worker:
+  replicaCount: 2
+  image:
+    tag: "production-demo"
+
+evidenceWorker:
+  replicaCount: 2
+  image:
+    tag: "production-demo"
+
+remediation:
+  replicaCount: 2
+  image:
+    tag: "production-demo"
+
+web:
+  replicaCount: 2
+  image:
+    tag: "production-demo"
+  env:
+    NEXT_PUBLIC_API_BASE_URL: "https://api.demo.incidentpilot.example"
+
+evaluator:
+  enabled: true
+  replicaCount: 1
+  image:
+    tag: "production-demo"
+
+scenarioRunner:
+  enabled: false
+
+config:
+  databaseSecretName: incidentpilot-db
+  temporalHost: REPLACE_ME.tmprl.cloud:7233
+  # O6: Temporal Cloud preferred for production-demo.
+  temporal:
+    hosting: cloud
+    address: REPLACE_ME.tmprl.cloud:7233
+    namespace: REPLACE_ME
+    tls: true
+    apiKeySecretName: incidentpilot-temporal-cloud
+    apiKeySecretKey: api_key
+  s3Endpoint: ""
+  logLevel: info
+
+ingress:
+  enabled: true
+  className: nginx
+  user:
+    enabled: true
+    annotations:
+      nginx.ingress.kubernetes.io/auth-url: "http://oauth2-proxy.auth.svc.cluster.local/oauth2/auth"
+      nginx.ingress.kubernetes.io/auth-signin: "https://demo.incidentpilot.example/oauth2/start?rd=$scheme://$host$escaped_request_uri"
+    hosts:
+      - host: demo.incidentpilot.example
+        paths:
+          - path: /
+            pathType: Prefix
+            service: incidentpilot-web
+            port: 3000
+      - host: api.demo.incidentpilot.example
+        paths:
+          - path: /
+            pathType: Prefix
+            service: incidentpilot-api
+            port: 8000
+  webhooks:
+    enabled: true
+    annotations: {}
+    hosts:
+      - host: hooks.demo.incidentpilot.example
+        paths:
+          - path: /webhooks
+            pathType: Prefix
+            service: incidentpilot-api
+            port: 8000

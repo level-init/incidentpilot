@@ -25,7 +25,7 @@ pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient  # noqa: E402
 
 from incidentpilot_api.app import app  # noqa: E402
-from incidentpilot_api.auth import resolve_bearer_token  # noqa: E402
+from incidentpilot_api.auth import auth_mode, resolve_bearer_token  # noqa: E402
 
 psycopg = pytest.importorskip("psycopg")
 
@@ -53,6 +53,12 @@ def test_stub_token_binds_actor_id() -> None:
     principal = resolve_bearer_token("local-dev")
     assert principal.actor_id == "user_local_dev"
     assert principal.auth_mode == "stub"
+
+
+def test_unknown_auth_mode_fails_fast(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AUTH_MODE", "not-a-mode")
+    with pytest.raises(RuntimeError, match="invalid AUTH_MODE"):
+        auth_mode()
 
 
 def test_spoofed_actor_id_in_body_rejected(client: TestClient) -> None:

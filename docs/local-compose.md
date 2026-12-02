@@ -4,13 +4,18 @@ Profiles match the product overview environments for shared local DX.
 
 | Profile | What starts |
 | --- | --- |
-| `core` | Postgres, Temporal (+ UI), Silo/S3 (+ bucket bootstrap) |
+| `core` | Postgres, Temporal (+ UI), Silo/S3 (+ bucket bootstrap) — **IncidentPilot infra** |
 | `redis` | Optional cache-only Redis (never authoritative) |
 | `evidence` | Prometheus, Loki, Tempo, Grafana, Alertmanager, Promtail (E3) |
-| `simulation` | Demo microservices (gateway/auth/checkout/payment/inventory/notification) |
+| `simulation` | **Demo app only** — sample microservices (not required for IP itself) |
 | `full` | core + redis + evidence + simulation |
 
+Demo app vs product: [demo-app.md](demo-app.md).
+
 ## Quick start
+
+For **first incident** (API + webhook), prefer the timed guide:
+[quickstart.md](quickstart.md).
 
 ```bash
 cp .env.example .env   # optional overrides; do not commit .env
@@ -109,7 +114,7 @@ make obs-smoke
 Configs live under `deploy/compose/observability/`. Grafana ships a provisioned
 **Simulation traffic** dashboard (`uid=sim-traffic`) for request/error/latency rates.
 
-Task queue names and Freeze-9 consumer mapping: [temporal-queues.md](temporal-queues.md).
+Task queue names and privilege mapping: [temporal-queues.md](temporal-queues.md).
 
 ## Secrets
 

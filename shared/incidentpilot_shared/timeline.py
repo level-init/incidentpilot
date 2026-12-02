@@ -77,9 +77,7 @@ def append_timeline_event(
         )
 
 
-def list_timeline_event_types(
-    conn: Connection, *, incident_id: UUID
-) -> list[str]:
+def list_timeline_event_types(conn: Connection, *, incident_id: UUID) -> list[str]:
     """Return event_type values in chronological order (oldest first)."""
     with conn.cursor() as cur:
         cur.execute(

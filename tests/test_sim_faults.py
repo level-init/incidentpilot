@@ -71,8 +71,8 @@ def _clean_faults() -> None:
     reset_faults()
 
 
-def test_catalog_has_eight_injectors() -> None:
-    assert set(CATALOG) == {
+def test_catalog_has_easy_and_hard_injectors() -> None:
+    easy = {
         "bad_deploy",
         "dependency_timeout",
         "db_exhaustion",
@@ -82,6 +82,16 @@ def test_catalog_has_eight_injectors() -> None:
         "bad_config",
         "cascading_failure",
     }
+    hard = {
+        "innocent_deploy",
+        "delayed_deploy",
+        "canary_partial",
+        "rollback_ineffective",
+        "red_herring",
+    }
+    assert easy.issubset(set(CATALOG))
+    assert hard.issubset(set(CATALOG))
+    assert set(CATALOG) == easy | hard
 
 
 @pytest.mark.parametrize("name", SERVICES)

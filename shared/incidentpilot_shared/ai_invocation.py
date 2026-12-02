@@ -212,14 +212,10 @@ def get_ai_invocation_provenance(
         latency_ms,
     ) = row
     req_meta = (
-        request_metadata
-        if isinstance(request_metadata, dict)
-        else dict(request_metadata or {})
+        request_metadata if isinstance(request_metadata, dict) else dict(request_metadata or {})
     )
     resp_meta = (
-        response_metadata
-        if isinstance(response_metadata, dict)
-        else dict(response_metadata or {})
+        response_metadata if isinstance(response_metadata, dict) else dict(response_metadata or {})
     )
     raw_ids = req_meta.get("input_evidence_ids") or []
     if not isinstance(raw_ids, list):
@@ -232,9 +228,7 @@ def get_ai_invocation_provenance(
         model=str(model),
         status=str(status),
         prompt_version=(
-            str(req_meta["prompt_version"])
-            if req_meta.get("prompt_version") is not None
-            else None
+            str(req_meta["prompt_version"]) if req_meta.get("prompt_version") is not None else None
         ),
         input_evidence_ids=tuple(str(x) for x in raw_ids),
         artifact_uri=str(artifact_uri) if artifact_uri else None,

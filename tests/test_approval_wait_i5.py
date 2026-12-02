@@ -150,8 +150,7 @@ async def test_timeout_does_not_execute_remediation(incident_id: uuid.UUID) -> N
             assert await handle.query(IncidentWorkflow.approval_wait_result) == "TIMEOUT"
             assert await handle.query(IncidentWorkflow.remediation_executed) is False
             assert (
-                await handle.query(IncidentWorkflow.timer_fire_count, TIMER_APPROVAL_TIMEOUT)
-                == 1
+                await handle.query(IncidentWorkflow.timer_fire_count, TIMER_APPROVAL_TIMEOUT) == 1
             )
 
     with psycopg.connect(_dsn()) as conn, conn.cursor() as cur:
@@ -229,8 +228,7 @@ async def test_approve_signal_unblocks_without_execute(incident_id: uuid.UUID) -
             assert await handle.query(IncidentWorkflow.approval_wait_result) == "APPROVED"
             assert await handle.query(IncidentWorkflow.remediation_executed) is False
             assert (
-                await handle.query(IncidentWorkflow.timer_fire_count, TIMER_APPROVAL_TIMEOUT)
-                == 0
+                await handle.query(IncidentWorkflow.timer_fire_count, TIMER_APPROVAL_TIMEOUT) == 0
             )
 
 

@@ -218,9 +218,7 @@ def test_disable_flag_verify_reconcile_path(conn: object) -> None:
 @pytest.mark.skipif(not _db_available(), reason="Postgres not reachable")
 def test_restore_config_lost_ack_no_double_apply(conn: object) -> None:
     params = {"key": "pool_size", "service": "inventory", "value": 20}
-    proposed, attempt = _approved_attempt(
-        conn, action_type="RESTORE_CONFIG", parameters=params
-    )
+    proposed, attempt = _approved_attempt(conn, action_type="RESTORE_CONFIG", parameters=params)
     world = SimFlagConfigWorld()
     world.seed_bad_config_faults()
     world.lose_ack_once.add("inventory:pool_size")

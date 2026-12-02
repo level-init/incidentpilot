@@ -57,9 +57,7 @@ def _desired_weights(params: dict[str, Any]) -> dict[str, int]:
         return _canonical_weights(params["weights"])
     target = params.get("target") or params.get("to") or params.get("destination")
     if not target:
-        raise ValueError(
-            "REROUTE_TRAFFIC requires parameters.weights or parameters.target"
-        )
+        raise ValueError("REROUTE_TRAFFIC requires parameters.weights or parameters.target")
     percent = int(params.get("percent", params.get("weight_percent", 100)))
     if percent < 0 or percent > 100:
         raise ValueError("REROUTE_TRAFFIC percent must be 0..100")
@@ -291,9 +289,7 @@ class SimRerouteTrafficAdapter:
                 reconciliation_state=RECONCILE_UNKNOWN,
             )
 
-        if service in self.world.force_partial or _partial_progress(
-            observed, desired, baseline
-        ):
+        if service in self.world.force_partial or _partial_progress(observed, desired, baseline):
             return RemediationResult(
                 ok=False,
                 summary=f"{service}: PARTIAL traffic shift — no blind full retry",
@@ -345,9 +341,7 @@ class SimRerouteTrafficAdapter:
             )
 
         self.world.routes[service] = dict(desired)
-        self.world.reroute_counts[service] = (
-            self.world.reroute_counts.get(service, 0) + 1
-        )
+        self.world.reroute_counts[service] = self.world.reroute_counts.get(service, 0) + 1
         self.world.applied_reroute_attempts.add(request.attempt_id)
         # Clear forced partial once a full apply lands.
         self.world.force_partial.discard(service)

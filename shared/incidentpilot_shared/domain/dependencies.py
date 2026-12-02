@@ -30,9 +30,7 @@ class ServiceNode:
     criticality: str
 
 
-def list_services(
-    conn: Connection, *, environment: str = "local"
-) -> list[ServiceNode]:
+def list_services(conn: Connection, *, environment: str = "local") -> list[ServiceNode]:
     with conn.cursor(row_factory=dict_row) as cur:
         cur.execute(
             """
@@ -56,9 +54,7 @@ def list_services(
     ]
 
 
-def list_dependency_edges(
-    conn: Connection, *, environment: str = "local"
-) -> list[DependencyEdge]:
+def list_dependency_edges(conn: Connection, *, environment: str = "local") -> list[DependencyEdge]:
     with conn.cursor(row_factory=dict_row) as cur:
         cur.execute(
             """

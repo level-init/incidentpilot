@@ -1,0 +1,2432 @@
+{
+  "generated_at": "2026-12-01T20:29:32Z",
+  "git_sha": "66e8251",
+  "repeats": 10,
+  "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite-preview",
+    "temperature": 0.2,
+    "prompt_version": "topk-rca.v2"
+  },
+  "random_baseline": {
+    "trials": 100000.0,
+    "top1_rate": 0.12471,
+    "topk_rate": 0.37555,
+    "top1_analytic": 0.125,
+    "topk_analytic": 0.375
+  },
+  "rule_baseline": {
+    "rules_version": "rule_baseline.v1",
+    "rules_spec": "rule_baseline.v1 \u2014 frozen before Gemini repeat runs.\n\nInputs (sanitized snapshot only):\n  observed_service_signals[].service + signals\n    {error_rate, latency_ms, alloc_mb, cpu_burn_ms, queue_delay_ms,\n     max_inflight, error_status}\n  change_events[].type\n\nRules:\n1. Per-service loudness = max(\n     error_rate or 0,\n     min(latency_ms, 30000)/30000 if latency_ms else 0,\n     1.0 if alloc_mb else 0,\n     1.0 if cpu_burn_ms else 0,\n     1.0 if queue_delay_ms else 0,\n     1.0 if max_inflight is not None else 0,\n     1.0 if error_status == 401 else 0,\n   )\n2. Loudest service wins. Ties: higher error_rate, then higher latency_ms,\n   then service name ascending.\n3. Map loudest service \u2192 primary fault key:\n     auth         \u2192 bad_config\n     notification \u2192 queue_backlog\n     inventory    \u2192 db_exhaustion\n     checkout     \u2192 cpu_exhaustion   # deliberately ignores alloc_mb vs cpu\n     gateway      \u2192 cascading_failure\n     payment      \u2192 dependency_timeout if payment latency_ms >= 10000\n                    else bad_deploy if any DEPLOYMENT change_event\n                    else bad_deploy\n4. If two or more services have loudness > 0.2, place cascading_failure\n   first (unless the primary from rule 3 is already cascading_failure).\n5. Append remaining candidates in this fixed pad order (skip duplicates):\n     cascading_failure, dependency_timeout, bad_deploy, db_exhaustion,\n     cpu_exhaustion, memory_leak, queue_backlog, bad_config",
+    "per_fault": {
+      "bad-deployment": {
+        "top1": true,
+        "top3": true,
+        "rank": 1,
+        "ranked_causes": [
+          "bad_deploy",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "bad_config"
+        ]
+      },
+      "dependency-timeout": {
+        "top1": true,
+        "top3": true,
+        "rank": 1,
+        "ranked_causes": [
+          "dependency_timeout",
+          "cascading_failure",
+          "bad_deploy",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "bad_config"
+        ]
+      },
+      "db-exhaustion": {
+        "top1": true,
+        "top3": true,
+        "rank": 1,
+        "ranked_causes": [
+          "db_exhaustion",
+          "cascading_failure",
+          "dependency_timeout",
+          "bad_deploy",
+          "cpu_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "bad_config"
+        ]
+      },
+      "memory-leak": {
+        "top1": false,
+        "top3": false,
+        "rank": 6,
+        "ranked_causes": [
+          "cpu_exhaustion",
+          "cascading_failure",
+          "dependency_timeout",
+          "bad_deploy",
+          "db_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "bad_config"
+        ]
+      },
+      "cpu-exhaustion": {
+        "top1": true,
+        "top3": true,
+        "rank": 1,
+        "ranked_causes": [
+          "cpu_exhaustion",
+          "cascading_failure",
+          "dependency_timeout",
+          "bad_deploy",
+          "db_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "bad_config"
+        ]
+      },
+      "queue-backlog": {
+        "top1": true,
+        "top3": true,
+        "rank": 1,
+        "ranked_causes": [
+          "queue_backlog",
+          "cascading_failure",
+          "dependency_timeout",
+          "bad_deploy",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "memory_leak",
+          "bad_config"
+        ]
+      },
+      "bad-config": {
+        "top1": true,
+        "top3": true,
+        "rank": 1,
+        "ranked_causes": [
+          "bad_config",
+          "cascading_failure",
+          "dependency_timeout",
+          "bad_deploy",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "memory_leak",
+          "queue_backlog"
+        ]
+      },
+      "cascading-failure": {
+        "top1": true,
+        "top3": true,
+        "rank": 1,
+        "ranked_causes": [
+          "cascading_failure",
+          "db_exhaustion",
+          "dependency_timeout",
+          "bad_deploy",
+          "cpu_exhaustion",
+          "memory_leak",
+          "queue_backlog",
+          "bad_config"
+        ]
+      }
+    },
+    "overall": {
+      "runs": 80,
+      "succeeded": 80,
+      "failed": 0,
+      "top1_hits": 70,
+      "top3_hits": 70,
+      "top1_rate": 0.875,
+      "top3_rate": 0.875,
+      "top1_of_planned": "70/80",
+      "top3_of_planned": "70/80"
+    },
+    "note": "Deterministic ranking per fault, scored as if repeated 10\u00d7 for an 80-case comparison against Gemini."
+  },
+  "gemini": {
+    "per_fault": {
+      "bad-deployment": {
+        "runs": 10,
+        "succeeded": 10,
+        "failed": 0,
+        "top1_hits": 10,
+        "top3_hits": 10,
+        "top1_rate": 1.0,
+        "top3_rate": 1.0,
+        "top1_of_planned": "10/10",
+        "top3_of_planned": "10/10"
+      },
+      "dependency-timeout": {
+        "runs": 10,
+        "succeeded": 10,
+        "failed": 0,
+        "top1_hits": 10,
+        "top3_hits": 10,
+        "top1_rate": 1.0,
+        "top3_rate": 1.0,
+        "top1_of_planned": "10/10",
+        "top3_of_planned": "10/10"
+      },
+      "db-exhaustion": {
+        "runs": 10,
+        "succeeded": 10,
+        "failed": 0,
+        "top1_hits": 10,
+        "top3_hits": 10,
+        "top1_rate": 1.0,
+        "top3_rate": 1.0,
+        "top1_of_planned": "10/10",
+        "top3_of_planned": "10/10"
+      },
+      "memory-leak": {
+        "runs": 10,
+        "succeeded": 10,
+        "failed": 0,
+        "top1_hits": 10,
+        "top3_hits": 10,
+        "top1_rate": 1.0,
+        "top3_rate": 1.0,
+        "top1_of_planned": "10/10",
+        "top3_of_planned": "10/10"
+      },
+      "cpu-exhaustion": {
+        "runs": 10,
+        "succeeded": 10,
+        "failed": 0,
+        "top1_hits": 2,
+        "top3_hits": 10,
+        "top1_rate": 0.2,
+        "top3_rate": 1.0,
+        "top1_of_planned": "2/10",
+        "top3_of_planned": "10/10"
+      },
+      "queue-backlog": {
+        "runs": 10,
+        "succeeded": 10,
+        "failed": 0,
+        "top1_hits": 10,
+        "top3_hits": 10,
+        "top1_rate": 1.0,
+        "top3_rate": 1.0,
+        "top1_of_planned": "10/10",
+        "top3_of_planned": "10/10"
+      },
+      "bad-config": {
+        "runs": 10,
+        "succeeded": 10,
+        "failed": 0,
+        "top1_hits": 10,
+        "top3_hits": 10,
+        "top1_rate": 1.0,
+        "top3_rate": 1.0,
+        "top1_of_planned": "10/10",
+        "top3_of_planned": "10/10"
+      },
+      "cascading-failure": {
+        "runs": 10,
+        "succeeded": 10,
+        "failed": 0,
+        "top1_hits": 10,
+        "top3_hits": 10,
+        "top1_rate": 1.0,
+        "top3_rate": 1.0,
+        "top1_of_planned": "10/10",
+        "top3_of_planned": "10/10"
+      }
+    },
+    "overall": {
+      "runs": 80,
+      "succeeded": 80,
+      "failed": 0,
+      "top1_hits": 72,
+      "top3_hits": 80,
+      "top1_rate": 0.9,
+      "top3_rate": 1.0,
+      "top1_of_planned": "72/80",
+      "top3_of_planned": "80/80"
+    },
+    "runs": {
+      "bad-deployment": [
+        {
+          "repeat": 1,
+          "status": "succeeded",
+          "true_cause": "bad_deploy",
+          "ranked_causes": [
+            "bad_deploy",
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service shows a high error rate (0.85) with an 'upstream processing error' status, and a deployment occurred on the payment service 20 minutes ago. This strongly suggests the recent deploy is the primary cause. Dependency timeout is ranked second as it is a common consequence of upstream processing errors. Other causes are ranked lower as there is no specific evidence of resource exhaustion or configuration issues.",
+          "latency_ms": 6770,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 2,
+          "status": "succeeded",
+          "true_cause": "bad_deploy",
+          "ranked_causes": [
+            "bad_deploy",
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service shows a high error rate (85%) with 'upstream processing error' status 500, coinciding exactly with a deployment 20 minutes ago. bad_deploy is the primary suspect. dependency_timeout is ranked second as the error message suggests an upstream failure. cascading_failure is plausible given the gateway is also symptomatic. Other causes lack supporting telemetry in the snapshot.",
+          "latency_ms": 1412,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 3,
+          "status": "succeeded",
+          "true_cause": "bad_deploy",
+          "ranked_causes": [
+            "bad_deploy",
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service shows a high error rate (0.85) with an 'upstream processing error' status, coinciding with a deployment to the payment service 20 minutes ago. This strongly suggests the recent deployment is the primary cause. Dependency timeout is ranked second as the error message implies an issue with an upstream dependency, which could be a side effect of the bad deployment. Other causes are less likely given the specific timing of the deployment.",
+          "latency_ms": 955,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 4,
+          "status": "succeeded",
+          "true_cause": "bad_deploy",
+          "ranked_causes": [
+            "bad_deploy",
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service shows a high error rate (0.85) with an 'upstream processing error' status, and a deployment occurred on the payment service 20 minutes ago. This strongly suggests the recent deployment is the root cause. Dependency timeout is ranked second as it is a common consequence of upstream processing errors. Other causes are ranked lower as they lack specific supporting evidence in the snapshot.",
+          "latency_ms": 1006,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 5,
+          "status": "succeeded",
+          "true_cause": "bad_deploy",
+          "ranked_causes": [
+            "bad_deploy",
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service shows a high error rate (85%) with an 'upstream processing error' status, which directly correlates with the recent deployment to the payment service 20 minutes ago. This makes bad_deploy the primary suspect. dependency_timeout is ranked second as the error message suggests the failure originates from an upstream dependency. Other causes are ranked lower as they lack specific evidence in the provided signals.",
+          "latency_ms": 1032,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 6,
+          "status": "succeeded",
+          "true_cause": "bad_deploy",
+          "ranked_causes": [
+            "bad_deploy",
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service shows a high error rate (85%) with an 'upstream processing error' status, which directly correlates with the recent deployment to the payment service 20 minutes ago. This makes bad_deploy the most likely cause. dependency_timeout is ranked second as the error message suggests an issue with an upstream dependency. Other causes are ranked lower as there is no specific evidence of resource exhaustion or configuration issues.",
+          "latency_ms": 934,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 7,
+          "status": "succeeded",
+          "true_cause": "bad_deploy",
+          "ranked_causes": [
+            "bad_deploy",
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service shows a high error rate (0.85) with an 'upstream processing error' status, and a deployment occurred on the payment service 20 minutes ago. This strongly suggests the recent deployment introduced the regression. Dependency timeout is ranked second as the error detail implies the payment service is failing due to an upstream dependency, which could be a direct consequence of the bad deployment. Other causes are less likely given the specific service-level deployment event.",
+          "latency_ms": 1109,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 8,
+          "status": "succeeded",
+          "true_cause": "bad_deploy",
+          "ranked_causes": [
+            "bad_deploy",
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service shows a high error rate (85%) with an 'upstream processing error' status, which directly correlates with the recent deployment to the payment service 20 minutes ago. This makes bad_deploy the most likely cause. dependency_timeout is ranked second as the error message suggests an issue with an upstream dependency. Other causes are less likely given the specific error signal and the clear temporal link to the deployment.",
+          "latency_ms": 1099,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 9,
+          "status": "succeeded",
+          "true_cause": "bad_deploy",
+          "ranked_causes": [
+            "bad_deploy",
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service shows a high error rate (85%) with an 'upstream processing error' status, which directly correlates with the recent deployment to the payment service 20 minutes ago. This makes bad_deploy the most likely cause. dependency_timeout is ranked second as the error message suggests an issue with an upstream dependency. Other causes like memory_leak or cpu_exhaustion lack supporting telemetry, and bad_config is less likely given the specific upstream error message.",
+          "latency_ms": 997,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 10,
+          "status": "succeeded",
+          "true_cause": "bad_deploy",
+          "ranked_causes": [
+            "bad_deploy",
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service shows a high error rate (0.85) with an 'upstream processing error' status, coinciding exactly with a deployment to the payment service 20 minutes ago. This makes bad_deploy the primary suspect. dependency_timeout is ranked second as the error message explicitly points to upstream issues. cascading_failure is plausible given the gateway is also symptomatic. Other causes lack supporting evidence in the provided signals.",
+          "latency_ms": 1039,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        }
+      ],
+      "dependency-timeout": [
+        {
+          "repeat": 1,
+          "status": "succeeded",
+          "true_cause": "dependency_timeout",
+          "ranked_causes": [
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service is exhibiting extreme latency (12s), which is a classic symptom of a dependency timeout or downstream bottleneck. Given that both the payment and gateway services are affected, a cascading failure originating from a dependency is the most probable cause. There are no change events to support a bad_deploy, and without specific memory or CPU metrics, those are ranked lower as secondary possibilities.",
+          "latency_ms": 1147,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 2,
+          "status": "succeeded",
+          "true_cause": "dependency_timeout",
+          "ranked_causes": [
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service is exhibiting extreme latency (12s), which is a classic symptom of a dependency timeout or downstream bottleneck propagating to the gateway. Since there are no change events, bad_deploy and bad_config are ranked lowest. Cascading failure is likely given the symptom services include both payment and gateway, but dependency_timeout is the most direct explanation for the latency observed in the payment service.",
+          "latency_ms": 1013,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 3,
+          "status": "succeeded",
+          "true_cause": "dependency_timeout",
+          "ranked_causes": [
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service is experiencing extreme latency (12s), which is a classic symptom of a dependency timeout or downstream bottleneck. Given the symptom spans both gateway and payment, a cascading failure originating from a dependency timeout is the most likely root cause. No change events were provided, making bad_deploy and bad_config less likely, and there is no specific evidence for memory leaks or queue backlogs.",
+          "latency_ms": 1175,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 4,
+          "status": "succeeded",
+          "true_cause": "dependency_timeout",
+          "ranked_causes": [
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service is exhibiting extreme latency (12s), which is a classic indicator of a dependency timeout or downstream bottleneck affecting the gateway. Cascading failure is the next most likely scenario given the symptom services include both payment and gateway. Other causes like bad_deploy or bad_config are ranked lower due to the lack of evidence in the change_events or specific error codes provided.",
+          "latency_ms": 1183,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 5,
+          "status": "succeeded",
+          "true_cause": "dependency_timeout",
+          "ranked_causes": [
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "bad_deploy",
+            "memory_leak",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service shows extreme latency (12s), which is a classic indicator of a dependency timeout or downstream bottleneck affecting the gateway. Cascading failure is the next most likely scenario given the symptom services include both payment and gateway. Other causes like bad_deploy or memory_leak lack supporting evidence in the change_events or signal trends.",
+          "latency_ms": 986,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 6,
+          "status": "succeeded",
+          "true_cause": "dependency_timeout",
+          "ranked_causes": [
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service is exhibiting extreme latency (12s), which is a classic symptom of a dependency timeout or downstream bottleneck. Given the symptom spans both gateway and payment, a cascading failure originating from a dependency timeout is the most likely scenario. Other causes like bad_deploy or bad_config are less likely as there are no recorded change events, and memory/CPU/queue metrics were not explicitly flagged as trending.",
+          "latency_ms": 1116,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 7,
+          "status": "succeeded",
+          "true_cause": "dependency_timeout",
+          "ranked_causes": [
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service is exhibiting extreme latency (12s), which is a classic indicator of a dependency timeout or downstream bottleneck affecting the gateway. Cascading failure is the next most likely scenario given the symptom services include both payment and gateway. Without evidence of recent deployments, configuration changes, or specific resource metrics (memory/CPU/DB), these are ranked lower based on the lack of supporting telemetry.",
+          "latency_ms": 1336,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 8,
+          "status": "succeeded",
+          "true_cause": "dependency_timeout",
+          "ranked_causes": [
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service is exhibiting extreme latency (12,000ms), which is a classic symptom of a dependency timeout or downstream bottleneck affecting the commerce stack. Given the failure spans both 'payment' and 'gateway', a cascading failure is highly probable. There are no change events or specific memory/CPU trends provided to support bad_deploy, memory_leak, or cpu_exhaustion, making them less likely than systemic dependency issues.",
+          "latency_ms": 1101,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 9,
+          "status": "succeeded",
+          "true_cause": "dependency_timeout",
+          "ranked_causes": [
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service is exhibiting extreme latency (12000ms), which is a classic symptom of a dependency timeout or downstream bottleneck affecting the gateway. Given the lack of recent change events, bad_deploy and bad_config are unlikely. Cascading failure is a strong secondary candidate as the latency propagates between the gateway and payment services. Other resource-based exhaustion metrics are ranked lower due to lack of specific signal data.",
+          "latency_ms": 1440,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 10,
+          "status": "succeeded",
+          "true_cause": "dependency_timeout",
+          "ranked_causes": [
+            "dependency_timeout",
+            "cascading_failure",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The payment service is exhibiting extreme latency (12s), which is a classic indicator of a downstream dependency timeout or bottleneck. Given that both the payment and gateway services are affected, a cascading failure originating from a dependency timeout is the most probable cause. There are no change events or memory trends provided to support bad_deploy or memory_leak, and the symptoms align more closely with synchronous blocking behavior than with configuration errors.",
+          "latency_ms": 1082,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        }
+      ],
+      "db-exhaustion": [
+        {
+          "repeat": 1,
+          "status": "succeeded",
+          "true_cause": "db_exhaustion",
+          "ranked_causes": [
+            "db_exhaustion",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The inventory service is returning 503 'resource unavailable' errors, which is a classic indicator of datastore exhaustion or capacity limits. Since checkout depends on inventory, this failure is propagating, causing a cascading failure across the commerce stack. Other causes like memory leaks or bad configs lack supporting evidence in the signals provided.",
+          "latency_ms": 954,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 2,
+          "status": "succeeded",
+          "true_cause": "db_exhaustion",
+          "ranked_causes": [
+            "db_exhaustion",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The inventory service is returning 503 errors with 'resource unavailable', which is a classic indicator of database or resource exhaustion. Since checkout depends on inventory, this failure is likely cascading. Other causes like memory leaks or bad configs lack supporting telemetry signals.",
+          "latency_ms": 929,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 3,
+          "status": "succeeded",
+          "true_cause": "db_exhaustion",
+          "ranked_causes": [
+            "db_exhaustion",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The inventory service is returning 503 'resource unavailable' errors, which is a classic indicator of database or resource exhaustion. Since checkout depends on inventory, this failure is likely cascading through the commerce stack. Other causes like memory leaks or config issues lack supporting telemetry signals.",
+          "latency_ms": 50604,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 4,
+          "status": "succeeded",
+          "true_cause": "db_exhaustion",
+          "ranked_causes": [
+            "db_exhaustion",
+            "cascading_failure",
+            "dependency_timeout",
+            "queue_backlog",
+            "cpu_exhaustion",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The inventory service is returning 503 errors with 'resource unavailable', which is a classic indicator of database or resource pool exhaustion. Since checkout depends on inventory, the failure in inventory is causing a cascading failure across the commerce stack. Other causes like bad_deploy or bad_config are less likely given the lack of change events and the specific nature of the 503 resource error.",
+          "latency_ms": 1066,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 5,
+          "status": "succeeded",
+          "true_cause": "db_exhaustion",
+          "ranked_causes": [
+            "db_exhaustion",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The inventory service is returning 503 'resource unavailable' errors, which is a classic indicator of database or resource exhaustion. Since checkout depends on inventory, this failure is propagating, causing a cascading failure across the commerce stack. Other causes like memory leaks or bad configs lack supporting evidence in the signals provided.",
+          "latency_ms": 926,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 6,
+          "status": "succeeded",
+          "true_cause": "db_exhaustion",
+          "ranked_causes": [
+            "db_exhaustion",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The inventory service is returning 503 'resource unavailable' errors, which is a classic indicator of database or resource exhaustion. Since checkout depends on inventory, this failure is propagating, causing a cascading failure across the commerce stack. Other causes like memory leaks or bad configs lack supporting evidence in the signals provided.",
+          "latency_ms": 876,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 7,
+          "status": "succeeded",
+          "true_cause": "db_exhaustion",
+          "ranked_causes": [
+            "db_exhaustion",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "bad_config",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The inventory service is returning 503 'resource unavailable' errors, which is a classic indicator of database or resource exhaustion. Since checkout depends on inventory, this failure is propagating, causing a cascading failure across the commerce stack. Other causes like memory leaks or queue backlogs lack supporting signal data, and there are no change events to support a bad_deploy.",
+          "latency_ms": 1048,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 8,
+          "status": "succeeded",
+          "true_cause": "db_exhaustion",
+          "ranked_causes": [
+            "db_exhaustion",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The inventory service is returning 503 'resource unavailable' errors with zero inflight requests, which is a classic indicator of database exhaustion or connection pool saturation. This failure in the inventory service is causing a cascading failure in the checkout service, which depends on it. Other causes like memory leaks or CPU exhaustion lack supporting signal trends, and there are no change events to support a bad_deploy.",
+          "latency_ms": 1106,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 9,
+          "status": "succeeded",
+          "true_cause": "db_exhaustion",
+          "ranked_causes": [
+            "db_exhaustion",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The inventory service is returning 503 errors with 'resource unavailable', which is a classic indicator of database or resource exhaustion. Since checkout depends on inventory, this failure is likely cascading. Other causes lack supporting evidence in the telemetry snapshot.",
+          "latency_ms": 892,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 10,
+          "status": "succeeded",
+          "true_cause": "db_exhaustion",
+          "ranked_causes": [
+            "db_exhaustion",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The inventory service is returning 503 'resource unavailable' errors with zero inflight requests, which is a classic indicator of database exhaustion or connection pool saturation. This failure in the inventory service is causing a cascading failure in the checkout service, which depends on it. Other causes like memory leaks or CPU exhaustion are less likely given the specific 503 error status, and there are no change events to support a bad_deploy.",
+          "latency_ms": 1317,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        }
+      ],
+      "memory-leak": [
+        {
+          "repeat": 1,
+          "status": "succeeded",
+          "true_cause": "memory_leak",
+          "ranked_causes": [
+            "memory_leak",
+            "cascading_failure",
+            "dependency_timeout",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway, resulting in a cascading failure. Other causes lack supporting evidence in the telemetry snapshot.",
+          "latency_ms": 930,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 2,
+          "status": "succeeded",
+          "true_cause": "memory_leak",
+          "ranked_causes": [
+            "memory_leak",
+            "cascading_failure",
+            "dependency_timeout",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the latency and errors observed in the checkout service, which then propagates to the gateway service, resulting in a cascading failure. Other causes lack supporting evidence in the provided signals.",
+          "latency_ms": 1016,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 3,
+          "status": "succeeded",
+          "true_cause": "memory_leak",
+          "ranked_causes": [
+            "memory_leak",
+            "cascading_failure",
+            "dependency_timeout",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the commerce stack, potentially triggering a cascading failure across the gateway service. Other causes lack supporting evidence in the telemetry snapshot.",
+          "latency_ms": 1255,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 4,
+          "status": "succeeded",
+          "true_cause": "memory_leak",
+          "ranked_causes": [
+            "memory_leak",
+            "cascading_failure",
+            "dependency_timeout",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway service, resulting in a cascading failure. Other causes lack supporting evidence in the telemetry snapshot.",
+          "latency_ms": 1250,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 5,
+          "status": "succeeded",
+          "true_cause": "memory_leak",
+          "ranked_causes": [
+            "memory_leak",
+            "cascading_failure",
+            "dependency_timeout",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway, resulting in a cascading failure. Other causes lack supporting evidence in the telemetry.",
+          "latency_ms": 1126,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 6,
+          "status": "succeeded",
+          "true_cause": "memory_leak",
+          "ranked_causes": [
+            "memory_leak",
+            "cascading_failure",
+            "dependency_timeout",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "queue_backlog",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway service, resulting in a cascading failure. Other causes lack supporting evidence in the telemetry snapshot.",
+          "latency_ms": 3074,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 7,
+          "status": "succeeded",
+          "true_cause": "memory_leak",
+          "ranked_causes": [
+            "memory_leak",
+            "cascading_failure",
+            "dependency_timeout",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The checkout service exhibits a clear, linear upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway service, resulting in a cascading failure. Other causes lack supporting evidence in the provided signals.",
+          "latency_ms": 944,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 8,
+          "status": "succeeded",
+          "true_cause": "memory_leak",
+          "ranked_causes": [
+            "memory_leak",
+            "cascading_failure",
+            "dependency_timeout",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway service, resulting in a cascading failure. Other causes lack supporting evidence in the telemetry snapshot.",
+          "latency_ms": 1952,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 9,
+          "status": "succeeded",
+          "true_cause": "memory_leak",
+          "ranked_causes": [
+            "memory_leak",
+            "cascading_failure",
+            "dependency_timeout",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "queue_backlog",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This leak in the checkout service is likely causing the observed latency and errors, which then propagate to the gateway service, resulting in a cascading failure. Other causes lack supporting evidence in the telemetry.",
+          "latency_ms": 969,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 10,
+          "status": "succeeded",
+          "true_cause": "memory_leak",
+          "ranked_causes": [
+            "memory_leak",
+            "cascading_failure",
+            "dependency_timeout",
+            "db_exhaustion",
+            "cpu_exhaustion",
+            "queue_backlog",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This leak in the checkout service is likely causing the observed latency and errors in the commerce stack, potentially leading to a cascading failure affecting the gateway service. Other causes lack supporting evidence in the telemetry.",
+          "latency_ms": 997,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        }
+      ],
+      "cpu-exhaustion": [
+        {
+          "repeat": 1,
+          "status": "succeeded",
+          "true_cause": "cpu_exhaustion",
+          "ranked_causes": [
+            "cascading_failure",
+            "dependency_timeout",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 3,
+          "hit_top1": false,
+          "hit_top3": true,
+          "rationale": "The incident involves multiple services (checkout and gateway) in the commerce stack, suggesting a cascading failure. The checkout service shows elevated CPU burn, which could be a symptom of a dependency timeout or resource exhaustion propagating through the stack. No change events were provided, making bad_deploy and bad_config less likely than systemic performance issues.",
+          "latency_ms": 1056,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 2,
+          "status": "succeeded",
+          "true_cause": "cpu_exhaustion",
+          "ranked_causes": [
+            "cpu_exhaustion",
+            "cascading_failure",
+            "dependency_timeout",
+            "db_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The checkout service shows significant CPU burn (400ms), which is the most direct indicator of performance degradation in the commerce stack. Given the symptom services include both checkout and gateway, a cascading failure originating from the checkout service's resource saturation is the most likely root cause. Other causes lack supporting evidence in the telemetry snapshot.",
+          "latency_ms": 1036,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 3,
+          "status": "succeeded",
+          "true_cause": "cpu_exhaustion",
+          "ranked_causes": [
+            "cascading_failure",
+            "dependency_timeout",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 3,
+          "hit_top1": false,
+          "hit_top3": true,
+          "rationale": "The incident involves multiple services (checkout and gateway) in the commerce stack, suggesting a cascading failure. The checkout service shows elevated CPU burn, which often indicates a bottleneck or dependency issue propagating through the stack. No change events were provided, making bad_deploy and bad_config less likely than systemic performance issues.",
+          "latency_ms": 922,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 4,
+          "status": "succeeded",
+          "true_cause": "cpu_exhaustion",
+          "ranked_causes": [
+            "cascading_failure",
+            "dependency_timeout",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 3,
+          "hit_top1": false,
+          "hit_top3": true,
+          "rationale": "The incident involves multiple services (checkout and gateway) in the commerce stack, suggesting a cascading failure. The checkout service shows elevated CPU burn, which is a common symptom of a service struggling under load or dependency issues. Without evidence of recent deployments or specific configuration changes, cascading failure and dependency timeouts are the most likely systemic causes.",
+          "latency_ms": 1137,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 5,
+          "status": "succeeded",
+          "true_cause": "cpu_exhaustion",
+          "ranked_causes": [
+            "cpu_exhaustion",
+            "cascading_failure",
+            "dependency_timeout",
+            "db_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The checkout service shows significant CPU burn (400ms), which is the most direct signal provided. Given the symptom services include both checkout and gateway, a cascading failure originating from the checkout service's compute saturation is the most plausible explanation. Other causes lack supporting evidence in the provided snapshot.",
+          "latency_ms": 1405,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 6,
+          "status": "succeeded",
+          "true_cause": "cpu_exhaustion",
+          "ranked_causes": [
+            "cascading_failure",
+            "dependency_timeout",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 3,
+          "hit_top1": false,
+          "hit_top3": true,
+          "rationale": "The incident affects both the gateway and checkout services, suggesting a propagation issue or dependency failure rather than a single-service configuration or deployment error. Given the lack of change events and the observed CPU burn in the checkout service, a cascading failure triggered by a dependency timeout is the most likely root cause.",
+          "latency_ms": 940,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 7,
+          "status": "succeeded",
+          "true_cause": "cpu_exhaustion",
+          "ranked_causes": [
+            "cascading_failure",
+            "dependency_timeout",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 3,
+          "hit_top1": false,
+          "hit_top3": true,
+          "rationale": "The incident involves multiple services (checkout and gateway) in the commerce stack, suggesting a cascading failure. The checkout service shows elevated CPU burn, which could be a symptom of a dependency timeout or a bottleneck propagating from upstream. No change events were provided, making bad_deploy and bad_config less likely than systemic performance issues.",
+          "latency_ms": 1023,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 8,
+          "status": "succeeded",
+          "true_cause": "cpu_exhaustion",
+          "ranked_causes": [
+            "cascading_failure",
+            "dependency_timeout",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 3,
+          "hit_top1": false,
+          "hit_top3": true,
+          "rationale": "The incident involves multiple services (checkout and gateway) in the commerce stack, suggesting a cascading failure. The checkout service shows elevated CPU burn, which is a common symptom of a service struggling under load or dependency issues. Without evidence of recent deployments or specific configuration changes, cascading failure and dependency timeouts are the most likely systemic causes.",
+          "latency_ms": 983,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 9,
+          "status": "succeeded",
+          "true_cause": "cpu_exhaustion",
+          "ranked_causes": [
+            "cascading_failure",
+            "dependency_timeout",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 3,
+          "hit_top1": false,
+          "hit_top3": true,
+          "rationale": "The incident affects both 'checkout' and 'gateway' services, suggesting a propagation issue. 'checkout' shows elevated CPU burn, which is a common symptom of a cascading failure or dependency bottleneck. No change events were provided, making 'bad_deploy' and 'bad_config' unlikely, and there is no evidence of memory or queue trends.",
+          "latency_ms": 886,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 10,
+          "status": "succeeded",
+          "true_cause": "cpu_exhaustion",
+          "ranked_causes": [
+            "cascading_failure",
+            "cpu_exhaustion",
+            "dependency_timeout",
+            "db_exhaustion",
+            "queue_backlog",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 2,
+          "hit_top1": false,
+          "hit_top3": true,
+          "rationale": "The incident affects both the gateway and checkout services, suggesting a cascading failure. The checkout service shows elevated CPU burn, which is a primary indicator of compute saturation. Other causes lack supporting evidence in the telemetry snapshot, and there are no change events to support a bad_deploy.",
+          "latency_ms": 1536,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        }
+      ],
+      "queue-backlog": [
+        {
+          "repeat": 1,
+          "status": "succeeded",
+          "true_cause": "queue_backlog",
+          "ranked_causes": [
+            "queue_backlog",
+            "dependency_timeout",
+            "cascading_failure",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The notification service shows a significant queue_delay_ms (1500ms) relative to its latency, indicating that a queue backlog is the primary bottleneck. Dependency_timeout and cascading_failure are secondary possibilities if the queue is backing up due to downstream slowness. Other causes lack supporting evidence in the telemetry snapshot.",
+          "latency_ms": 992,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 2,
+          "status": "succeeded",
+          "true_cause": "queue_backlog",
+          "ranked_causes": [
+            "queue_backlog",
+            "dependency_timeout",
+            "cascading_failure",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The notification service shows a significant queue_delay_ms (1500ms) relative to its latency, indicating that message processing backlog is the primary bottleneck. Dependency_timeout and cascading_failure are secondary possibilities if the queue is backing up due to downstream slowness. Other causes lack supporting evidence in the telemetry snapshot.",
+          "latency_ms": 1309,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 3,
+          "status": "succeeded",
+          "true_cause": "queue_backlog",
+          "ranked_causes": [
+            "queue_backlog",
+            "dependency_timeout",
+            "cascading_failure",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The notification service shows a significant queue_delay_ms (1500ms) relative to its latency, indicating that queue congestion is the primary bottleneck. Dependency_timeout and cascading_failure are secondary possibilities if the queue is backing up due to downstream slowness. No deployment or configuration changes were reported, making those causes unlikely.",
+          "latency_ms": 859,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 4,
+          "status": "succeeded",
+          "true_cause": "queue_backlog",
+          "ranked_causes": [
+            "queue_backlog",
+            "dependency_timeout",
+            "cascading_failure",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The notification service shows a significant queue_delay_ms (1500ms) relative to its latency, indicating that queue congestion is the primary bottleneck. Dependency_timeout and cascading_failure are secondary possibilities if the queue is backing up due to downstream slowness. No deployment or configuration changes were reported, making those unlikely.",
+          "latency_ms": 1525,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 5,
+          "status": "succeeded",
+          "true_cause": "queue_backlog",
+          "ranked_causes": [
+            "queue_backlog",
+            "dependency_timeout",
+            "cascading_failure",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The notification service shows a significant queue_delay_ms (1500ms) relative to its latency, indicating that the primary bottleneck is the message queue backlog. Other causes are ranked lower as there is no evidence of memory trends, recent deployments, or configuration changes in the provided snapshot.",
+          "latency_ms": 1085,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 6,
+          "status": "succeeded",
+          "true_cause": "queue_backlog",
+          "ranked_causes": [
+            "queue_backlog",
+            "dependency_timeout",
+            "cascading_failure",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The notification service shows a significant queue_delay_ms (1500ms) relative to its latency, indicating that a queue backlog is the primary bottleneck. Dependency_timeout and cascading_failure are secondary possibilities if the queue is blocked by downstream latency. Other causes lack supporting telemetry in the snapshot.",
+          "latency_ms": 925,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 7,
+          "status": "succeeded",
+          "true_cause": "queue_backlog",
+          "ranked_causes": [
+            "queue_backlog",
+            "dependency_timeout",
+            "cascading_failure",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The notification service shows a significant queue_delay_ms (1500ms) relative to its latency, indicating that a queue backlog is the primary bottleneck. Dependency_timeout and cascading_failure are secondary possibilities if the queue is backing up due to downstream slowness. Other causes lack supporting evidence in the telemetry.",
+          "latency_ms": 1014,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 8,
+          "status": "succeeded",
+          "true_cause": "queue_backlog",
+          "ranked_causes": [
+            "queue_backlog",
+            "dependency_timeout",
+            "cascading_failure",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The notification service shows a significant queue_delay_ms (1500ms) relative to its latency, indicating that message processing backlog is the primary bottleneck. Dependency_timeout and cascading_failure are secondary possibilities if the queue is backing up due to downstream slowness. No change events or memory/CPU trends were provided to support other hypotheses.",
+          "latency_ms": 956,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 9,
+          "status": "succeeded",
+          "true_cause": "queue_backlog",
+          "ranked_causes": [
+            "queue_backlog",
+            "dependency_timeout",
+            "cascading_failure",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The notification service shows a significant queue_delay_ms (1500ms) relative to its latency, indicating that a queue backlog is the primary bottleneck. Other causes are ranked lower as there is no evidence of memory trends, recent deployments, or configuration changes in the provided snapshot.",
+          "latency_ms": 946,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 10,
+          "status": "succeeded",
+          "true_cause": "queue_backlog",
+          "ranked_causes": [
+            "queue_backlog",
+            "dependency_timeout",
+            "cascading_failure",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "bad_deploy",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The notification service shows a significant queue_delay_ms (1500ms) relative to its latency, indicating that a queue backlog is the primary bottleneck. Dependency_timeout and cascading_failure are secondary possibilities if the queue is backing up due to downstream slowness. Other causes lack supporting evidence in the provided signals.",
+          "latency_ms": 1086,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        }
+      ],
+      "bad-config": [
+        {
+          "repeat": 1,
+          "status": "succeeded",
+          "true_cause": "bad_config",
+          "ranked_causes": [
+            "bad_config",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "queue_backlog"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The auth service is reporting a 100% error rate with 401 'invalid session' errors immediately following a recent configuration change. This strongly points to a bad_config as the primary cause. The gateway service is listed as a symptom service, suggesting a cascading_failure where the gateway is failing due to the auth service's inability to validate sessions. Other causes like memory leaks or queue backlogs are not supported by the provided signals.",
+          "latency_ms": 1162,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 2,
+          "status": "succeeded",
+          "true_cause": "bad_config",
+          "ranked_causes": [
+            "bad_config",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "queue_backlog"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The auth service is reporting 100% error rate with 401 'invalid session' errors immediately following a recent CONFIG_CHANGE to the auth service. This strongly points to a bad_config. The gateway service is listed as a symptom service, likely due to a cascading_failure resulting from the auth service's total failure. Other causes lack supporting telemetry.",
+          "latency_ms": 1017,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 3,
+          "status": "succeeded",
+          "true_cause": "bad_config",
+          "ranked_causes": [
+            "bad_config",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "queue_backlog"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The auth service is reporting a 100% error rate with 401 'invalid session' errors immediately following a recent config change. This strongly points to bad_config. The gateway service is also impacted, likely due to a cascading_failure resulting from the auth service's total failure. Other causes are less likely given the specific error status and the direct correlation with the config change event.",
+          "latency_ms": 13733,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 4,
+          "status": "succeeded",
+          "true_cause": "bad_config",
+          "ranked_causes": [
+            "bad_config",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "queue_backlog"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The auth service is reporting 100% error rate with 401 'invalid session' status, which directly correlates with the recent CONFIG_CHANGE on the auth service. This indicates a bad_config. The gateway service is also failing, likely due to a cascading_failure resulting from the auth service's inability to validate sessions. Other causes like memory leaks or queue backlogs are not supported by the provided signals.",
+          "latency_ms": 1178,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 5,
+          "status": "succeeded",
+          "true_cause": "bad_config",
+          "ranked_causes": [
+            "bad_config",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "queue_backlog"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The auth service is reporting a 100% error rate with 401 'invalid session' status, which directly correlates with the recent CONFIG_CHANGE on the auth service. This points to bad_config as the primary cause. The gateway service is also failing, likely due to a cascading_failure resulting from the auth service's inability to validate sessions. Other causes like memory leaks or queue backlogs are not supported by the provided signals.",
+          "latency_ms": 953,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 6,
+          "status": "succeeded",
+          "true_cause": "bad_config",
+          "ranked_causes": [
+            "bad_config",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "queue_backlog"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The auth service is reporting 100% error rate with 401 'invalid session' status, which directly correlates with the recent CONFIG_CHANGE on the auth service. This indicates a bad_config. The gateway service is also failing, likely due to a cascading_failure resulting from the auth service's inability to validate sessions. Other causes like memory leaks or CPU exhaustion are not supported by the signals provided.",
+          "latency_ms": 1144,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 7,
+          "status": "succeeded",
+          "true_cause": "bad_config",
+          "ranked_causes": [
+            "bad_config",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "queue_backlog"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The auth service is reporting a 100% error rate with 401 'invalid session' errors immediately following a recent config change. This strongly points to a bad_config as the primary cause. The gateway service is listed as a symptom service, suggesting a cascading_failure where the gateway is failing due to the auth service's inability to validate sessions. Other causes like memory leaks or queue backlogs lack supporting telemetry.",
+          "latency_ms": 1118,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 8,
+          "status": "succeeded",
+          "true_cause": "bad_config",
+          "ranked_causes": [
+            "bad_config",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "queue_backlog"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The auth service is reporting a 100% error rate with 401 'invalid session' errors immediately following a recent config change. This strongly points to a bad_config. The gateway service is also impacted, suggesting a cascading_failure as it depends on the auth service. Other causes like memory_leak or cpu_exhaustion are not supported by the signals provided, and the change event was a config change, not a code deploy.",
+          "latency_ms": 1067,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 9,
+          "status": "succeeded",
+          "true_cause": "bad_config",
+          "ranked_causes": [
+            "bad_config",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "queue_backlog"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The auth service is reporting a 100% error rate with 401 'invalid session' errors immediately following a recent configuration change. This strongly points to bad_config. The gateway service is also impacted, indicating a cascading_failure as it relies on the auth service. Other causes like memory leaks or queue backlogs are not supported by the provided signals.",
+          "latency_ms": 1139,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 10,
+          "status": "succeeded",
+          "true_cause": "bad_config",
+          "ranked_causes": [
+            "bad_config",
+            "cascading_failure",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "db_exhaustion",
+            "memory_leak",
+            "queue_backlog"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The auth service is reporting 100% error rate with 401 'invalid session' errors immediately following a recent config change. This strongly points to bad_config. The gateway service is also failing, likely due to a cascading_failure resulting from the auth service's total unavailability. Other causes are less likely as there is no evidence of resource exhaustion or unrelated deployments.",
+          "latency_ms": 1073,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        }
+      ],
+      "cascading-failure": [
+        {
+          "repeat": 1,
+          "status": "succeeded",
+          "true_cause": "cascading_failure",
+          "ranked_causes": [
+            "cascading_failure",
+            "db_exhaustion",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The incident shows a clear propagation of failures: the inventory service is returning 503 (resource unavailable), which is causing upstream processing errors and high latency in the payment service, ultimately impacting the gateway. This pattern is characteristic of a cascading failure triggered by the inventory service's inability to handle requests, likely due to db_exhaustion. Other causes like bad_deploy are possible but less specific than the observed service-to-service dependency failure ",
+          "latency_ms": 1612,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 2,
+          "status": "succeeded",
+          "true_cause": "cascading_failure",
+          "ranked_causes": [
+            "cascading_failure",
+            "dependency_timeout",
+            "db_exhaustion",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The commerce stack is experiencing a cascading failure where the payment service is failing due to upstream processing errors (dependency_timeout) and the inventory service is returning 503s (db_exhaustion). The deployment event is likely the trigger for the cascading failure across these dependent services.",
+          "latency_ms": 857,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 3,
+          "status": "succeeded",
+          "true_cause": "cascading_failure",
+          "ranked_causes": [
+            "cascading_failure",
+            "dependency_timeout",
+            "db_exhaustion",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The commerce stack is experiencing a cascading failure where the payment service is failing due to upstream processing errors and the inventory service is returning 503s (resource unavailable). This suggests a dependency chain failure where inventory exhaustion is likely causing the payment service to time out or fail, propagating up to the gateway.",
+          "latency_ms": 16979,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 4,
+          "status": "succeeded",
+          "true_cause": "cascading_failure",
+          "ranked_causes": [
+            "cascading_failure",
+            "db_exhaustion",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The commerce stack is experiencing a cascading failure where the payment service is failing due to upstream processing errors and the inventory service is returning 503s (resource unavailable), indicating db_exhaustion. The dependency_timeout is a direct consequence of these upstream failures. While a deployment occurred, there is no specific evidence linking it to the resource exhaustion observed in the inventory service, making it a lower-probability candidate than the observed cascading failu",
+          "latency_ms": 942,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 5,
+          "status": "succeeded",
+          "true_cause": "cascading_failure",
+          "ranked_causes": [
+            "cascading_failure",
+            "dependency_timeout",
+            "db_exhaustion",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The commerce stack is experiencing a cascading failure where the payment service is failing due to upstream processing errors and the inventory service is returning 503s (resource unavailable). This suggests a dependency chain failure where the payment service is timing out waiting for inventory or other upstream dependencies. While a recent deployment is noted, the 503/500 pattern across multiple services strongly points to a systemic dependency or resource exhaustion issue rather than a simple",
+          "latency_ms": 1937,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 6,
+          "status": "succeeded",
+          "true_cause": "cascading_failure",
+          "ranked_causes": [
+            "cascading_failure",
+            "dependency_timeout",
+            "db_exhaustion",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The commerce stack is experiencing a cascading failure where the payment service is failing due to upstream processing errors (dependency_timeout) and the inventory service is returning 503s (db_exhaustion). The deployment event is likely the trigger for this propagation, but the symptoms indicate a systemic failure across multiple services rather than a single isolated issue.",
+          "latency_ms": 1020,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 7,
+          "status": "succeeded",
+          "true_cause": "cascading_failure",
+          "ranked_causes": [
+            "cascading_failure",
+            "db_exhaustion",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The incident shows a clear propagation of failures: the inventory service is returning 503 (resource unavailable), which is causing upstream processing errors and high latency in the payment service, ultimately impacting the gateway. This pattern is characteristic of a cascading failure triggered by the inventory service's exhaustion. DB exhaustion is the most likely cause for the inventory service's 503 errors. While a deployment occurred, there is no specific evidence linking it to the invento",
+          "latency_ms": 1068,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 8,
+          "status": "succeeded",
+          "true_cause": "cascading_failure",
+          "ranked_causes": [
+            "cascading_failure",
+            "dependency_timeout",
+            "db_exhaustion",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The commerce stack is experiencing a cascading failure where the payment service is failing due to upstream processing errors and the inventory service is returning 503s (resource unavailable). This suggests a dependency chain failure where inventory exhaustion is likely causing the payment service to time out or fail, propagating up to the gateway.",
+          "latency_ms": 2312,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 9,
+          "status": "succeeded",
+          "true_cause": "cascading_failure",
+          "ranked_causes": [
+            "cascading_failure",
+            "db_exhaustion",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The incident shows a clear propagation of failures: the inventory service is returning 503 (resource unavailable), which is causing upstream processing errors and high latency in the payment service, ultimately impacting the gateway. This pattern is characteristic of a cascading failure triggered by inventory exhaustion (db_exhaustion). While a deployment occurred, the symptoms point to a systemic resource issue rather than a simple config or code error.",
+          "latency_ms": 1323,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        },
+        {
+          "repeat": 10,
+          "status": "succeeded",
+          "true_cause": "cascading_failure",
+          "ranked_causes": [
+            "cascading_failure",
+            "db_exhaustion",
+            "dependency_timeout",
+            "bad_deploy",
+            "cpu_exhaustion",
+            "memory_leak",
+            "queue_backlog",
+            "bad_config"
+          ],
+          "rank": 1,
+          "hit_top1": true,
+          "hit_top3": true,
+          "rationale": "The incident shows a clear propagation of failures: the inventory service is returning 503 (resource unavailable), which is causing upstream processing errors and high latency in the payment service, ultimately impacting the gateway. This pattern is characteristic of a cascading failure triggered by inventory resource exhaustion (db_exhaustion). While a deployment occurred, the symptoms point to a systemic resource issue rather than a simple configuration or code regression.",
+          "latency_ms": 1029,
+          "error": null,
+          "model": "gemini-3.1-flash-lite-preview"
+        }
+      ]
+    }
+  },
+  "determinism": {
+    "fault": "memory-leak",
+    "n": 20,
+    "runs": [
+      {
+        "repeat": 1,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway, resulting in a cascading fai",
+        "error": null
+      },
+      {
+        "repeat": 2,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service exhibits a clear, linear upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway service, resulting in a cascad",
+        "error": null
+      },
+      {
+        "repeat": 3,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway, resulting in a cascading fai",
+        "error": null
+      },
+      {
+        "repeat": 4,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway service, resulting in a casca",
+        "error": null
+      },
+      {
+        "repeat": 5,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This leak in the checkout service is likely causing the observed latency and errors in the commerce stack, potentially leading to a cascading ",
+        "error": null
+      },
+      {
+        "repeat": 6,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway, resulting in a cascading fai",
+        "error": null
+      },
+      {
+        "repeat": 7,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "cpu_exhaustion",
+          "db_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This leak in the checkout service is likely causing the observed latency and errors, which then propagate to the gateway service, resulting in",
+        "error": null
+      },
+      {
+        "repeat": 8,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "cpu_exhaustion",
+          "db_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This is likely causing the observed latency and errors in the checkout service, which then propagates to the gateway service, resulting in a c",
+        "error": null
+      },
+      {
+        "repeat": 9,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway, resulting in a cascading fai",
+        "error": null
+      },
+      {
+        "repeat": 10,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway, resulting in a cascading fai",
+        "error": null
+      },
+      {
+        "repeat": 11,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service exhibits a clear, linear memory growth trend (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway service, resulting in a cascading failure. O",
+        "error": null
+      },
+      {
+        "repeat": 12,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway service, resulting in a casca",
+        "error": null
+      },
+      {
+        "repeat": 13,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This leak in the checkout service is likely causing the observed latency and errors in the commerce stack, potentially leading to a cascading ",
+        "error": null
+      },
+      {
+        "repeat": 14,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service exhibits a clear, linear memory growth trend (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway, resulting in a cascading failure. Other cau",
+        "error": null
+      },
+      {
+        "repeat": 15,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service exhibits a clear, linear memory growth trend (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway service, resulting in a cascading failure. O",
+        "error": null
+      },
+      {
+        "repeat": 16,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway, resulting in a cascading fai",
+        "error": null
+      },
+      {
+        "repeat": 17,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "cpu_exhaustion",
+          "db_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the checkout service, which then propagates to the gateway service, resulting in a casca",
+        "error": null
+      },
+      {
+        "repeat": 18,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service exhibits a clear, linear upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the observed latency and errors in the commerce stack, potentially triggering a cascading failure across the gateway service",
+        "error": null
+      },
+      {
+        "repeat": 19,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service shows a clear, consistent upward trend in memory allocation (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. This likely causes the latency and errors in the checkout service, which then propagates to the gateway, resulting in a cascading failure. Oth",
+        "error": null
+      },
+      {
+        "repeat": 20,
+        "status": "succeeded",
+        "ranked_causes": [
+          "memory_leak",
+          "cascading_failure",
+          "dependency_timeout",
+          "db_exhaustion",
+          "cpu_exhaustion",
+          "queue_backlog",
+          "bad_deploy",
+          "bad_config"
+        ],
+        "rank": 1,
+        "hit_top1": true,
+        "hit_top3": true,
+        "rationale": "The checkout service exhibits a clear, linear memory growth trend (alloc_trend_mb_per_min: 2.0), which is a strong indicator of a memory leak. Given that checkout is a core service in the commerce stack, this leak is the most likely primary cause, potentially leading to cascading failures in the gat",
+        "error": null
+      }
+    ],
+    "distinct_rankings": 2,
+    "mode_top1": "memory_leak",
+    "succeeded": 20,
+    "failed": 0,
+    "top1_hits": 20,
+    "top3_hits": 20,
+    "top1_rate": 1.0,
+    "top3_rate": 1.0
+  },
+  "failure_notes": []
+}
