@@ -315,7 +315,7 @@ execute_verified(NoopRemediationAdapter(), verified)
 - Adapter execute without verify → `UnverifiedExecutionError`
 - Params always taken from immutable `action_version` after verify
 - Privileged library entry: `incidentpilot_remediation.execute.verify_and_execute`
-  (called today from general activity `handle_approval_approved`; see
+  (called from remediation-queue activity `handle_approval_approved`; see
   [temporal-queues.md](temporal-queues.md))
 
 ## ROLLBACK_DEPLOYMENT + reconcile (J2)

@@ -37,6 +37,8 @@ class IncidentWorkflowInput:
     wait_for_approval: bool = False
     # J10: after APPROVED, reserve → MITIGATING → verify/execute (sim).
     execute_on_approval: bool = False
+    # Queue for handle_approval_approved (default: remediation privilege class).
+    remediation_task_queue: str | None = None
     # J7: durable validation_window then deterministic ValidationResult.
     wait_for_validation: bool = False
     execution_attempt_id: str | None = None

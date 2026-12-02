@@ -160,6 +160,7 @@ async def test_harness_approve_resumes_workflow(
                         incident_id=str(incident_id),
                         wait_for_approval=True,
                         execute_on_approval=True,
+                        remediation_task_queue=task_queue,
                         timers=timers,
                     ),
                     id=f"incident-{incident_id}",
