@@ -459,7 +459,7 @@ def render_md(payload: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## Resume-safe wording",
+            "## Measured results",
             "",
             f"- Ranked the true root cause in the top **{payload['k']}** for "
             f"**{totals['topk_hits']}** of **{totals['scenarios']}** injected faults "

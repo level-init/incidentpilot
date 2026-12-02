@@ -206,7 +206,7 @@ def render_md(payload: dict[str, Any]) -> str:
 
     lines.extend(
         [
-            "## Resume-safe wording",
+            "## Measured results",
             "",
             f"- Pass C generator (`{payload['generator_version']}`): on "
             f"**{payload['n_variants']}** seeded variants, rule v2 top-3 "

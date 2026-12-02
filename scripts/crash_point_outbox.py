@@ -563,7 +563,7 @@ def render_md(payload: dict[str, Any]) -> str:
         lines.append("")
     lines.extend(
         [
-            "## Resume-safe wording",
+            "## Measured results",
             "",
             f"- Verified transactional outbox + idempotency across "
             f"**{totals['held']}** crash points "

@@ -331,7 +331,7 @@ def _render(payload: dict[str, Any]) -> str:
         "",
         payload["honest_limit"],
         "",
-        "## Resume-safe wording",
+        "## Measured results",
         "",
         f"- After planted text corrupted Gemini rankings in 10/10 MCP E2E runs, "
         f"added a tripwire (LLM top-1 outside `rule_baseline.v1` top-3). "
