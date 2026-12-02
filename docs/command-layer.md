@@ -7,7 +7,7 @@ transitions, and outbox rules cannot be bypassed.
 
 | Deployable | Module |
 | --- | --- |
-| Shared implementation | `incidentpilot_shared.domain.commands` |
+| Shared implementation | `incidentpilot_shared.domain.commands` (package: `incidents` / `evidence` / `remediation` / `ai`) |
 | API | `incidentpilot_api.commands` (re-export) |
 | Worker | `incidentpilot_worker.commands` (re-export) |
 

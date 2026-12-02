@@ -11,7 +11,7 @@ documenting over deleting tested APIs.
 | GitHub webhooks | **Reserved** | product overview / integrations | Read-side GitHub usage may exist; inbound GitHub webhook ingress is not shipped. |
 | `propose_hypothesis_command` / `rank_hypotheses_command` | **Library + tests** | [command-layer.md](command-layer.md), [llm.md](llm.md) | Used by AI broker / eval harnesses. **Not** exposed as dedicated public API routes (YAGNI). |
 | Deterministic processors runner | **Library + tests** | [evidence.md](evidence.md) (`baseline_compare.v1`, `top_errors.v1`) | Callable from evidence path / tests; not a standalone scheduled worker product surface. |
-| Remediation Temporal queue execute | **Partial** | [temporal-queues.md](temporal-queues.md) | Execute library is real; approval-path activity historically ran on the **general** queue. Target: remediation-queue worker owns execute. |
+| Remediation Temporal queue execute | **Shipped** | [temporal-queues.md](temporal-queues.md) | `handle_approval_approved` runs on `incidentpilot-remediation`. |
 
 ## Policy for contributors
 

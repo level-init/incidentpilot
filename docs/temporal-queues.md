@@ -7,22 +7,21 @@ inside workers — not twelve microservices.
 
 | Queue name | Constant | Consumer process | Privilege class |
 | --- | --- | --- | --- |
-| `incidentpilot-general` | `TaskQueue.GENERAL` | `incidentpilot-worker` | orchestration + approval-path execute today (no GT) |
+| `incidentpilot-general` | `TaskQueue.GENERAL` | `incidentpilot-worker` | orchestration (no GT, no privileged execute) |
 | `incidentpilot-evidence` | `TaskQueue.EVIDENCE` | `evidence-worker` | collector / deterministic processors |
-| `incidentpilot-remediation` | `TaskQueue.REMEDIATION` | `remediation-worker` | intended privileged execute / reconcile + ACTION_RESULT Evidence |
+| `incidentpilot-remediation` | `TaskQueue.REMEDIATION` | `remediation-worker` | privileged execute / reconcile + ACTION_RESULT Evidence |
 
 Source of truth: `shared/incidentpilot_shared/temporal_queues.py`.
 
-### Remediation execute (current vs intended)
+### Remediation execute
 
 - **Library:** `incidentpilot_remediation.execute.verify_reconcile_and_execute`
   (J1–J6 verify → reconcile → adapter → ACTION_RESULT).
-- **Today:** Level-2 / harness approval execute runs as general-queue activity
-  `handle_approval_approved` (`worker/.../approved_remediation.py`), which
-  imports that library. The remediation-worker process currently smoke-subscribes
-  with `queue_subscribe_ping` only.
-- **Intended:** schedule execute activities on `incidentpilot-remediation` so
-  privileged credentials stay off the general worker.
+- **Runtime:** `IncidentWorkflow` schedules activity `handle_approval_approved`
+  on the **remediation** task queue (override via
+  `IncidentWorkflowInput.remediation_task_queue` for tests).
+- **Consumer:** `python -m incidentpilot_remediation` registers that activity
+  (`incidentpilot_remediation.activities`).
 
 ## Local entrypoints
 
@@ -132,9 +131,9 @@ Timers use `workflow.sleep` and survive worker kill/restart; each name fires
 for signal `approval_decision` (`ApprovalDecisionSignal`).
 
 - **APPROVED** — wait ends; with `execute_on_approval=True` (J10) runs
-  general activity `handle_approval_approved`: reserve attempt → `MITIGATING` →
-  `verify_reconcile_and_execute` (sim rollback). `BLOCK` never calls the adapter.
-  (Target: same activity on the remediation queue — see section above.)
+  remediation-queue activity `handle_approval_approved`: reserve attempt →
+  `MITIGATING` → `verify_reconcile_and_execute` (sim rollback). `BLOCK` never
+  calls the adapter.
 - **REJECTED** — wait ends; replan only (never execute).
 - **TIMEOUT** — `handle_approval_timeout` expires PENDING approvals, cancels awaiting
   actions, transitions `AWAITING_APPROVAL → DIAGNOSED` (replan).

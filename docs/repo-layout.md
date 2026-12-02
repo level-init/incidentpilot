@@ -9,7 +9,7 @@ boundaries (control plane must not import `evaluator/`).
 incidentpilot/
 ├── api/                    # incidentpilot-api (FastAPI HTTP + webhooks)
 ├── worker/                 # incidentpilot-worker (Temporal + reasoning)
-├── remediation_worker/     # remediation-worker (queue + execute library; see temporal-queues)
+├── remediation_worker/     # remediation-worker (privileged execute queue)
 ├── web/                    # incidentpilot-web (ops dashboard)
 ├── shared/                 # shared domain library (API + workers import this)
 ├── adapters/               # outbound integrations (Slack, GitHub, K8s, …)

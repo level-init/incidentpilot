@@ -53,7 +53,7 @@ QUEUE_CONSUMER_CONTRACTS: Final[tuple[QueueConsumerContract, ...]] = (
         privilege_class="orchestration",
         description=(
             "IncidentWorkflow + investigation/reasoning activities. "
-            "No rollback keys, no GroundTruth, no privileged execute."
+            "No rollback keys, no GroundTruth; privileged execute is on remediation."
         ),
     ),
     QueueConsumerContract(

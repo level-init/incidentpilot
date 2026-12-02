@@ -22,6 +22,7 @@ with workflow.unsafe.imports_passed_through():
     from incidentpilot_shared.approval_signals import ApprovalDecisionSignal
     from incidentpilot_shared.collect_job import EvidenceUpdated
     from incidentpilot_shared.incident_workflow import IncidentWorkflowInput
+    from incidentpilot_shared.temporal_queues import TaskQueue
     from incidentpilot_worker.activities.incident_transitions import (
         STALE_REVISION_ERROR_TYPE,
     )
@@ -308,8 +309,8 @@ class IncidentWorkflow:
             )
         self._remediation_executed = False
 
-    async def _on_approval_approved(self, incident_id: str) -> None:
-        """J10: policy-gated execute after APPROVED (Level-2 harness path)."""
+    async def _on_approval_approved(self, incident_id: str, *, remediation_task_queue: str) -> None:
+        """J10: policy-gated execute after APPROVED (remediation queue)."""
         decision = self._last_approval_decision
         if decision is None:
             raise ApplicationError(
@@ -326,6 +327,7 @@ class IncidentWorkflow:
                 "approval_id": decision.approval_id,
             },
             result_type=dict[str, Any],
+            task_queue=remediation_task_queue,
             start_to_close_timeout=timedelta(seconds=120),
             retry_policy=RetryPolicy(
                 initial_interval=timedelta(milliseconds=200),
@@ -436,8 +438,9 @@ class IncidentWorkflow:
                 # I6: reject → replan (DIAGNOSED); never execute.
                 await self._on_approval_rejected(input.incident_id)
             elif outcome == "APPROVED" and input.execute_on_approval:
-                # J10: reserve → MITIGATING → verify/execute (BLOCK never adapts).
-                await self._on_approval_approved(input.incident_id)
+                # J10: reserve → MITIGATING → verify/execute on remediation queue.
+                rem_q = input.remediation_task_queue or str(TaskQueue.REMEDIATION)
+                await self._on_approval_approved(input.incident_id, remediation_task_queue=rem_q)
 
         if input.wait_for_validation:
             if not input.execution_attempt_id:

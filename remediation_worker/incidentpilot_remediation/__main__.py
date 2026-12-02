@@ -1,4 +1,4 @@
-"""Entrypoint for remediation-worker (D1 queue subscription)."""
+"""Entrypoint for remediation-worker (privileged execute queue)."""
 
 from __future__ import annotations
 
@@ -11,11 +11,12 @@ from incidentpilot_shared.temporal_runtime import run_smoke_subscribe
 
 
 async def _run_forever() -> None:
-    from incidentpilot_shared.temporal_runtime import build_queue_worker, connect_temporal
+    from incidentpilot_remediation.activities import build_remediation_worker
+    from incidentpilot_shared.temporal_runtime import connect_temporal
 
     queues = queues_for_process("remediation-worker")
     client = await connect_temporal()
-    workers = [build_queue_worker(client, q) for q in queues]
+    workers = [build_remediation_worker(client, q) for q in queues]
     await asyncio.gather(*(w.run() for w in workers))
 
 
