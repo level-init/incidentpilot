@@ -108,6 +108,7 @@ Closed-set RCA on a self-authored sim — not a claim about arbitrary fleets.
 | [docs/evidence.md](docs/evidence.md) | Evidence producers + fingerprint dedup (G1) |
 | [docs/auth.md](docs/auth.md) | Session identity (stub → OIDC contract) |
 | [docs/temporal-queues.md](docs/temporal-queues.md) | Temporal task queues + privilege classes |
+| [docs/unfinished-surfaces.md](docs/unfinished-surfaces.md) | Library-only / not-yet-HTTP surfaces (honest gates) |
 | [openapi/openapi.json](openapi/openapi.json) | Published HTTP OpenAPI contract |
 
 ## Repository layout

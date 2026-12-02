@@ -131,10 +131,12 @@ Collectors write RAW Evidence via `append_raw_evidence_with_blob`
 Env: `S3_ENDPOINT`, `S3_BUCKET_EVIDENCE`, `MINIO_ROOT_USER` /
 `MINIO_ROOT_PASSWORD` (or `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`).
 
-## Deterministic processors (G4)
+## Deterministic processors (G4) — library
 
 Rule-id processors write **DETERMINISTIC_DERIVED** Evidence (never RAW) and
-`DERIVED_FROM` edges to parent collector rows:
+`DERIVED_FROM` edges to parent collector rows. They are callable from the
+evidence path and unit tests; there is no standalone product “processors
+runner” deployable yet ([unfinished-surfaces.md](unfinished-surfaces.md)):
 
 | Rule id | Input | Module |
 | --- | --- | --- |
