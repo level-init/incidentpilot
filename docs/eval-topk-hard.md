@@ -26,7 +26,7 @@ Do **not** retune rule_baseline.v1 against these results.
 | `rollback-ineffective` | `rollback_ineffective` | 1 / pass | 13 / miss |
 | `red-herring` | `red_herring` | 1 / pass | 12 / miss |
 
-## Resume-safe wording
+## Measured results
 
 - On a **hard** decoy tier (5 scenarios): Gemini top-3 **80%** vs frozen rule **0%** vs random **23.1%** (`gemini-3.1-flash-lite-preview`).
 - Easy-tier repeats remain in `docs/eval-topk-repeats.md` (do not conflate).

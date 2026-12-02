@@ -114,7 +114,7 @@ make obs-smoke
 Configs live under `deploy/compose/observability/`. Grafana ships a provisioned
 **Simulation traffic** dashboard (`uid=sim-traffic`) for request/error/latency rates.
 
-Task queue names and Freeze-9 consumer mapping: [temporal-queues.md](temporal-queues.md).
+Task queue names and privilege mapping: [temporal-queues.md](temporal-queues.md).
 
 ## Secrets
 

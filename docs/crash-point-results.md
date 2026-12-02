@@ -45,7 +45,7 @@ In-process barriers over the transactional outbox + Temporal signal path (same p
 - second try_begin_idempotent is False (no-op)
 - duplicate domain_event does not bump revision / event count
 
-## Resume-safe wording
+## Measured results
 
 - Verified transactional outbox + idempotency across **5** crash points (commit/rollback, durable pending, soft lease reclaim, signal-before-publish retry, duplicate ingress/signal); **5/5** invariants held.
 

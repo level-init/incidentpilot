@@ -74,7 +74,7 @@ Stub latency **200 ms**, 429 rate **12%**, max_inflight **8**, timeout **1500 ms
 - **Baseline correlation only:** one incident per `labels.service`. Cross-service cascades, near-duplicate fingerprints, and out-of-order/flapping alerts are harder and not covered.
 - **Stub LLM ≠ Gemini:** latency/429 schedule is synthetic; it exercises queueing, backpressure, and rule fallback without API spend. Real provider quotas may differ.
 
-## Resume-safe wording
+## Measured results
 
 - Alert storm **100, 1000, 10000** sequential on one Postgres (GT incidents held, no split/merge); concurrent ingest tested at **16, 32** workers (GT held); stub LLM fan-out at N=50,500 with max_inflight=8 (fallback to rule_baseline.v1 on 429/timeout); two harness-found races fixed (decide_approval noop loser; correlate advisory locks).
 
