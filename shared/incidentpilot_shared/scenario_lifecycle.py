@@ -64,9 +64,7 @@ def outcome_for(*, status: str, passed: bool | None) -> str:
     return OUTCOME_IN_PROGRESS
 
 
-def _load_manifest_dict(
-    conn: Connection, manifest_id: UUID | None
-) -> dict[str, Any] | None:
+def _load_manifest_dict(conn: Connection, manifest_id: UUID | None) -> dict[str, Any] | None:
     if manifest_id is None:
         return None
     from incidentpilot_shared.environment_manifest import get_environment_manifest
@@ -89,9 +87,7 @@ def _load_manifest_dict(
     }
 
 
-def _row_to_view(
-    row: dict[str, Any], *, manifest: dict[str, Any] | None = None
-) -> ScenarioRunView:
+def _row_to_view(row: dict[str, Any], *, manifest: dict[str, Any] | None = None) -> ScenarioRunView:
     passed = row.get("passed")
     status = str(row["status"])
     mid_raw = row.get("environment_manifest_id")
@@ -194,9 +190,7 @@ def mark_evaluated(
             # Idempotent re-read; N6 will pin immutable eval ids later.
             return get_scenario_run(conn, run_id=run_id)
         if current != "FAULT_INJECTED":
-            raise IllegalScenarioTransition(
-                f"EVALUATED requires FAULT_INJECTED, got {current}"
-            )
+            raise IllegalScenarioTransition(f"EVALUATED requires FAULT_INJECTED, got {current}")
 
         cur.execute(
             """
@@ -211,9 +205,7 @@ def mark_evaluated(
             (passed, Json(summary), str(run_id)),
         )
         if cur.rowcount != 1:
-            raise IllegalScenarioTransition(
-                f"concurrent update lost for scenario_run {run_id}"
-            )
+            raise IllegalScenarioTransition(f"concurrent update lost for scenario_run {run_id}")
     if commit:
         conn.commit()
     return get_scenario_run(conn, run_id=run_id)

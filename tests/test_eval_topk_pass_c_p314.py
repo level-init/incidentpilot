@@ -65,10 +65,7 @@ def test_v2_beats_v1_on_memory_leak_trend():
     v1 = _load("rule_baseline_v1", "scripts/rule_baseline_v1.py")
     v2 = _load("rule_baseline_v2", "scripts/rule_baseline_v2.py")
     candidates = list(gen.EASY_KEYS)
-    suite = [
-        gen.generate_variant("memory_leak", seed=314, variant_index=i)
-        for i in range(5)
-    ]
+    suite = [gen.generate_variant("memory_leak", seed=314, variant_index=i) for i in range(5)]
     v1_hits = 0
     v2_hits = 0
     for item in suite:

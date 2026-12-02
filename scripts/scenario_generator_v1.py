@@ -67,16 +67,12 @@ _TEMPLATES: dict[str, dict[str, Any]] = {
         "default_change": None,
     },
     "queue_backlog": {
-        "services": [
-            ("notification", {"queue_delay_ms": 1500, "latency_ms": 500})
-        ],
+        "services": [("notification", {"queue_delay_ms": 1500, "latency_ms": 500})],
         "symptoms": ["notification"],
         "default_change": None,
     },
     "bad_config": {
-        "services": [
-            ("auth", {"error_rate": 1.0, "error_status": 401})
-        ],
+        "services": [("auth", {"error_rate": 1.0, "error_status": 401})],
         "symptoms": ["auth", "gateway"],
         "default_change": "CONFIG_CHANGE",
     },

@@ -29,9 +29,7 @@ from incidentpilot_shared.slack_notify import incident_ui_url
 if TYPE_CHECKING:
     from psycopg import Connection
 
-READ_COMMANDS = frozenset(
-    {"status", "evidence", "hypotheses", "timeline", "impact", "help"}
-)
+READ_COMMANDS = frozenset({"status", "evidence", "hypotheses", "timeline", "impact", "help"})
 MUTATE_COMMANDS = frozenset({"approve", "reject", "escalate", "resolve"})
 ALL_COMMANDS = READ_COMMANDS | MUTATE_COMMANDS
 
@@ -60,9 +58,7 @@ def slack_user_may_mutate(slack_user_id: str) -> bool:
     return slack_user_id in allowed
 
 
-def _resolve_incident(
-    conn: Connection, token: str
-) -> tuple[UUID, str, str, int] | None:
+def _resolve_incident(conn: Connection, token: str) -> tuple[UUID, str, str, int] | None:
     """Return (id, public_id, state, revision) by public_id or UUID."""
     token = token.strip()
     with conn.cursor() as cur:
@@ -115,10 +111,7 @@ def _help_text() -> str:
 
 def _fmt_status(public_id: str, state: str, title: str, revision: int) -> str:
     link = incident_ui_url(public_id)
-    return (
-        f"*{public_id}* — `{state}` (rev {revision})\n"
-        f"{title}\n<{link}|Open in IncidentPilot>"
-    )
+    return f"*{public_id}* — `{state}` (rev {revision})\n{title}\n<{link}|Open in IncidentPilot>"
 
 
 def handle_slash_command(
@@ -169,7 +162,9 @@ def handle_slash_command(
                 "SELECT title FROM domain.incident WHERE id = %s",
                 (str(incident_id),),
             )
-            title = str(cur.fetchone()[0])
+            title_row = cur.fetchone()
+            assert title_row is not None
+            title = str(title_row[0])
         return SlashCommandResult(text=_fmt_status(public_id, state, title, revision))
 
     if cmd == "evidence":
@@ -207,9 +202,7 @@ def handle_slash_command(
             return SlashCommandResult(text=f"*{public_id}*: no hypotheses yet.")
         lines = [f"*{public_id}* hypotheses:"]
         for status, statement, confidence, rank in rows:
-            lines.append(
-                f"• [{status}] r={rank} conf={confidence}: {statement}"
-            )
+            lines.append(f"• [{status}] r={rank} conf={confidence}: {statement}")
         return SlashCommandResult(text="\n".join(lines))
 
     if cmd == "timeline":

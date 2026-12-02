@@ -33,9 +33,7 @@ class EvalPinHookResult:
     reason: str
 
 
-def lookup_scenario_run_id_for_incident(
-    conn: Connection, *, incident_id: UUID
-) -> UUID | None:
+def lookup_scenario_run_id_for_incident(conn: Connection, *, incident_id: UUID) -> UUID | None:
     """Resolve linked ScenarioRun id — SELECT only; no GroundTruth."""
     with conn.cursor() as cur:
         cur.execute(
@@ -127,7 +125,5 @@ def assert_eval_pin_payload(payload: dict[str, Any]) -> UUID:
     """Validate worker-emitted payload: scenario_run_id only."""
     keys = set(payload)
     if keys != _ALLOWED_PAYLOAD_KEYS:
-        raise ValueError(
-            f"eval pin payload must be exactly {_ALLOWED_PAYLOAD_KEYS}, got {keys}"
-        )
+        raise ValueError(f"eval pin payload must be exactly {_ALLOWED_PAYLOAD_KEYS}, got {keys}")
     return UUID(str(payload["scenario_run_id"]))

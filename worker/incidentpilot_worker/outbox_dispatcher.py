@@ -22,8 +22,8 @@ from incidentpilot_shared.domain.outbox import (
     mark_outbox_retry,
     release_outbox_lease,
 )
-from incidentpilot_shared.incident_workflow import incident_workflow_id
 from incidentpilot_shared.eval_pin_hook import EVAL_OPERATIONAL_PIN_EVENT
+from incidentpilot_shared.incident_workflow import incident_workflow_id
 from incidentpilot_shared.slack_notify import SLACK_NOTIFY_EVENT
 from incidentpilot_shared.temporal_queues import TaskQueue
 from incidentpilot_worker.db import connect

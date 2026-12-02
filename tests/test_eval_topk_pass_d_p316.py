@@ -31,9 +31,7 @@ def _load(name: str, rel: str):
 def test_full_permutation_required():
     topk = _load("eval_topk_matrix", "scripts/eval_topk_matrix.py")
     cands = ["bad_deploy", "memory_leak", "cpu_exhaustion"]
-    ok, err = topk.normalize_closed_ranking(
-        ["memory_leak", "cpu_exhaustion", "bad_deploy"], cands
-    )
+    ok, err = topk.normalize_closed_ranking(["memory_leak", "cpu_exhaustion", "bad_deploy"], cands)
     assert err is None
     assert ok == ["memory_leak", "cpu_exhaustion", "bad_deploy"]
     bad, err2 = topk.normalize_closed_ranking(["bad_deploy", "memory_leak"], cands)
@@ -85,13 +83,9 @@ def test_hard_change_feed_discriminators():
     assert snap["change_events"]
     assert snap["change_events"][0].get("target_service") == "payment"
 
-    rb = topk.build_sanitized_snapshot(
-        resolve_scenario_name("rollback-ineffective"), CATALOG
-    )
+    rb = topk.build_sanitized_snapshot(resolve_scenario_name("rollback-ineffective"), CATALOG)
     types = [ev.get("type") for ev in rb["change_events"]]
     assert "ROLLBACK" in types
 
-    canary = topk.build_sanitized_snapshot(
-        resolve_scenario_name("canary-partial"), CATALOG
-    )
+    canary = topk.build_sanitized_snapshot(resolve_scenario_name("canary-partial"), CATALOG)
     assert canary["change_events"][0].get("canary_percent") == 10

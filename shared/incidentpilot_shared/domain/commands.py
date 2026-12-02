@@ -470,9 +470,7 @@ def transition_incident_command(
                 (str(incident_id),),
             )
             inc_row = cur.fetchone()
-            current_for_close = (
-                IncidentState(inc_row[0]) if inc_row is not None else None
-            )
+            current_for_close = IncidentState(inc_row[0]) if inc_row is not None else None
             if current_for_close is IncidentState.POSTMORTEM:
                 cur.execute(
                     """
@@ -484,8 +482,7 @@ def transition_incident_command(
                 pm = cur.fetchone()
                 if pm is None or str(pm[0]) != "FINAL":
                     raise PostmortemFinalRequiredError(
-                        "CLOSED requires a FINAL postmortem "
-                        "(RESOLVED→POSTMORTEM→FINAL→CLOSED)"
+                        "CLOSED requires a FINAL postmortem (RESOLVED→POSTMORTEM→FINAL→CLOSED)"
                     )
     uow = UnitOfWork(conn, requires_outbox=True)
     result = apply_transition(
@@ -533,9 +530,7 @@ def transition_incident_command(
     return result
 
 
-def _latest_validation_health(
-    conn: Connection, *, incident_id: UUID
-) -> dict[str, Any] | None:
+def _latest_validation_health(conn: Connection, *, incident_id: UUID) -> dict[str, Any] | None:
     with conn.cursor() as cur:
         cur.execute(
             """
@@ -588,9 +583,7 @@ def manual_resolve_incident_command(
         raise LookupError(f"incident not found: {incident_id}")
     state = str(row[0])
     if state != IncidentState.RECOVERED.value:
-        raise ManualResolveNotAllowed(
-            f"manual resolve requires RECOVERED (current {state})"
-        )
+        raise ManualResolveNotAllowed(f"manual resolve requires RECOVERED (current {state})")
 
     health = _latest_validation_health(conn, incident_id=incident_id)
     result = transition_incident_command(
@@ -1038,9 +1031,7 @@ def decide_approval_command(
                     (str(action_id),),
                 )
                 action_row = cur.fetchone()
-                action_status_now = (
-                    str(action_row[0]) if action_row is not None else "UNKNOWN"
-                )
+                action_status_now = str(action_row[0]) if action_row is not None else "UNKNOWN"
                 if commit:
                     conn.commit()
                 return ApprovalDecisionResult(
@@ -1049,15 +1040,10 @@ def decide_approval_command(
                     action_id=action_id,
                     action_version=action_version,
                     action_status=action_status_now,
-                    decided_by=(
-                        None if raced[1] is None else str(raced[1])
-                    )
-                    or decided_by,
+                    decided_by=(None if raced[1] is None else str(raced[1])) or decided_by,
                     noop=True,
                 )
-            raise LookupError(
-                f"no PENDING approval for action {action_id} v{action_version}"
-            )
+            raise LookupError(f"no PENDING approval for action {action_id} v{action_version}")
         cur.execute(
             """
             UPDATE domain.action
@@ -1073,9 +1059,7 @@ def decide_approval_command(
             (str(action_id),),
         )
         incident_row = cur.fetchone()
-        incident_id: UUID | None = (
-            UUID(str(incident_row[0])) if incident_row is not None else None
-        )
+        incident_id: UUID | None = UUID(str(incident_row[0])) if incident_row is not None else None
         if incident_id is not None:
             cur.execute(
                 """
@@ -1755,9 +1739,7 @@ def route_validation_outcome_command(
         )
         row = cur.fetchone()
         if row is None:
-            raise LookupError(
-                f"ValidationResult for attempt {execution_attempt_id} not found"
-            )
+            raise LookupError(f"ValidationResult for attempt {execution_attempt_id} not found")
         outcome = str(row[0])
         cur.execute(
             """
@@ -1797,9 +1779,7 @@ def route_validation_outcome_command(
         )
         steps.append(f"{current}→{to.value}")
         current = (
-            result.to_state.value
-            if hasattr(result.to_state, "value")
-            else str(result.to_state)
+            result.to_state.value if hasattr(result.to_state, "value") else str(result.to_state)
         )
         revision = result.new_revision
 
@@ -1814,9 +1794,7 @@ def route_validation_outcome_command(
                 request_operational_evaluation_hook,
             )
 
-            request_operational_evaluation_hook(
-                conn, incident_id=incident_id, commit=False
-            )
+            request_operational_evaluation_hook(conn, incident_id=incident_id, commit=False)
     elif route == ROUTE_PLANNING_REMEDIATION:
         if current == IncidentState.VALIDATING.value:
             _advance(IncidentState.DEGRADED)
@@ -2230,9 +2208,7 @@ def create_postmortem_draft_command(
             raise LookupError(f"incident {incident_id} not found")
         public_id, incident_title, state = str(row[0]), str(row[1]), str(row[2])
         if state != IncidentState.RESOLVED.value:
-            raise PostmortemNotReadyError(
-                f"postmortem draft requires RESOLVED (got {state})"
-            )
+            raise PostmortemNotReadyError(f"postmortem draft requires RESOLVED (got {state})")
         cur.execute(
             """
             SELECT id, status FROM domain.postmortem
@@ -2256,9 +2232,7 @@ def create_postmortem_draft_command(
     else:
         parsed = [parse_claim_dict(c) for c in claims]
 
-    cited_evidence = validate_postmortem_claims(
-        conn, incident_id=incident_id, claims=parsed
-    )
+    cited_evidence = validate_postmortem_claims(conn, incident_id=incident_id, claims=parsed)
     draft_title = (title or f"Postmortem draft — {public_id}").strip()
     body = body_markdown or render_draft_markdown(
         public_id=public_id,
@@ -2343,14 +2317,10 @@ def _normalize_corrective_actions(
     normalized: list[dict[str, Any]] = []
     for i, raw in enumerate(corrective_actions):
         if not isinstance(raw, dict):
-            raise PostmortemCorrectiveActionsError(
-                f"corrective_actions[{i}] must be an object"
-            )
+            raise PostmortemCorrectiveActionsError(f"corrective_actions[{i}] must be an object")
         title = str(raw.get("title") or "").strip()
         if not title:
-            raise PostmortemCorrectiveActionsError(
-                f"corrective_actions[{i}].title is required"
-            )
+            raise PostmortemCorrectiveActionsError(f"corrective_actions[{i}].title is required")
         item: dict[str, Any] = {"title": title}
         owner = raw.get("owner")
         if owner is not None and str(owner).strip():
@@ -2393,9 +2363,7 @@ def finalize_postmortem_command(
             IncidentState.RESOLVED.value,
             IncidentState.POSTMORTEM.value,
         }:
-            raise PostmortemNotReadyError(
-                f"finalize requires RESOLVED or POSTMORTEM (got {state})"
-            )
+            raise PostmortemNotReadyError(f"finalize requires RESOLVED or POSTMORTEM (got {state})")
         cur.execute(
             """
             SELECT id, status FROM domain.postmortem
@@ -2408,9 +2376,7 @@ def finalize_postmortem_command(
             raise LookupError(f"postmortem draft not found for incident {incident_id}")
         postmortem_id = UUID(str(pm[0]))
         if str(pm[1]) == "FINAL":
-            raise PostmortemFinalImmutableError(
-                f"postmortem for {incident_id} is already FINAL"
-            )
+            raise PostmortemFinalImmutableError(f"postmortem for {incident_id} is already FINAL")
         if str(pm[1]) != "DRAFT":
             raise PostmortemNotReadyError(f"postmortem status is {pm[1]}, expected DRAFT")
         cur.execute(
@@ -2435,9 +2401,7 @@ def finalize_postmortem_command(
             ),
         )
         if cur.rowcount != 1:
-            raise PostmortemFinalImmutableError(
-                f"failed to finalize postmortem for {incident_id}"
-            )
+            raise PostmortemFinalImmutableError(f"failed to finalize postmortem for {incident_id}")
 
     incident_state = state
     incident_revision = revision
@@ -3105,7 +3069,9 @@ def create_runbook_version_command(
                 """,
                 (str(runbook_id),),
             )
-            next_version = int(cur.fetchone()[0])
+            ver_row = cur.fetchone()
+            assert ver_row is not None
+            next_version = int(ver_row[0])
         else:
             next_version = int(version)
         version_id = uuid4()
@@ -4048,9 +4014,7 @@ def propose_compensation_action_command(
         parent_type = str(parent[1])
         current_version = int(parent[2])
         parent_version = (
-            int(parent_action_version)
-            if parent_action_version is not None
-            else current_version
+            int(parent_action_version) if parent_action_version is not None else current_version
         )
         reverse_type = str(parent[4]) if parent[4] is not None else None
         cur.execute(
@@ -4081,8 +4045,7 @@ def propose_compensation_action_command(
         target_ref=target_ref,
         action_id=None,
         proposed_by=proposed_by,
-        rationale=rationale
-        or f"compensation for {parent_action_id} v{parent_version}",
+        rationale=rationale or f"compensation for {parent_action_id} v{parent_version}",
         commit=False,
     )
 
@@ -4261,7 +4224,9 @@ def publish_policy_version_command(
             """,
             (key,),
         )
-        next_version = int(cur.fetchone()[0]) + 1
+        ver_row = cur.fetchone()
+        assert ver_row is not None
+        next_version = int(ver_row[0]) + 1
         version_label = f"v{next_version}"
         definition_id = uuid4()
         cur.execute(

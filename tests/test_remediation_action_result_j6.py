@@ -148,9 +148,7 @@ def test_remediation_adapters_cannot_write_evidence() -> None:
         tree = ast.parse(text)
         for node in ast.walk(tree):
             if isinstance(node, ast.ImportFrom) and node.module:
-                if node.module.endswith("domain.commands") or node.module.endswith(
-                    ".commands"
-                ):
+                if node.module.endswith("domain.commands") or node.module.endswith(".commands"):
                     # allow typing-only? none expected in remediation adapters
                     offenders.append(f"{path.relative_to(ROOT)}:import {node.module}")
     assert offenders == []

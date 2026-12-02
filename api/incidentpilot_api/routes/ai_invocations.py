@@ -18,9 +18,7 @@ from incidentpilot_shared.ai_invocation import get_ai_invocation_provenance
 
 router = APIRouter(tags=["ai-invocations"])
 
-_AdminConn = Annotated[
-    Connection, Depends(get_conn_with_permission(Permission.ADMIN_CONFIG))
-]
+_AdminConn = Annotated[Connection, Depends(get_conn_with_permission(Permission.ADMIN_CONFIG))]
 
 
 class AiInvocationProvenanceOut(BaseModel):

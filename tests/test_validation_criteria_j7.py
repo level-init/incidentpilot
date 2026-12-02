@@ -75,9 +75,7 @@ def test_still_degraded_when_error_rate_high() -> None:
 
 def test_unknown_without_metrics_or_action_result() -> None:
     assert (
-        evaluate_checkout_recovery(
-            metric_rows=[], action_result_present=True
-        ).outcome
+        evaluate_checkout_recovery(metric_rows=[], action_result_present=True).outcome
         == OUTCOME_UNKNOWN
     )
     assert (

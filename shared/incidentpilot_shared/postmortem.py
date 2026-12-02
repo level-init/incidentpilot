@@ -146,9 +146,7 @@ def validate_postmortem_claims(
 
     for claim in claims:
         if not claim.citations:
-            raise UnsupportedClaimError(
-                f"uncited claim rejected: {claim.text[:120]!r}"
-            )
+            raise UnsupportedClaimError(f"uncited claim rejected: {claim.text[:120]!r}")
         for cite in claim.citations:
             resolved = _resolve_citation(conn, incident_id=incident_id, citation=cite)
             if cite.kind == "evidence":
@@ -208,8 +206,7 @@ def _resolve_citation(
         row = cur.fetchone()
     if row is None:
         raise UnsupportedClaimError(
-            f"unsupported claim citation {citation.kind}:{citation.ref} "
-            f"for incident {incident_id}"
+            f"unsupported claim citation {citation.kind}:{citation.ref} for incident {incident_id}"
         )
     return UUID(str(row[0]))
 
@@ -255,9 +252,7 @@ def build_draft_claims_from_incident(
             claims.append(
                 PostmortemClaim(
                     text=f"Process: [{event_type}] {summary}",
-                    citations=(
-                        PostmortemCitation(kind="timeline", ref=str(tid)),
-                    ),
+                    citations=(PostmortemCitation(kind="timeline", ref=str(tid)),),
                 )
             )
 
@@ -293,9 +288,7 @@ def build_draft_claims_from_incident(
             claims.append(
                 PostmortemClaim(
                     text=f"Validation outcome {outcome}",
-                    citations=(
-                        PostmortemCitation(kind="validation_result", ref=str(vid)),
-                    ),
+                    citations=(PostmortemCitation(kind="validation_result", ref=str(vid)),),
                 )
             )
     return claims

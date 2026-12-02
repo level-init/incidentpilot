@@ -355,8 +355,7 @@ class PinnedRunbookOut(BaseModel):
     allowed_action_types: list[str] = Field(default_factory=list)
     body_markdown: str | None = None
     authority_note: str = (
-        "allowed_action_types is executable authority; "
-        "body_markdown is untrusted human prose"
+        "allowed_action_types is executable authority; body_markdown is untrusted human prose"
     )
 
 

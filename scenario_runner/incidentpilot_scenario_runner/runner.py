@@ -133,7 +133,8 @@ def reset_environment(*, run_id: UUID | None = None) -> dict[str, Any]:
         # Prove history still queryable
         with conn.cursor() as cur:
             cur.execute("SELECT count(*) FROM scenarios.scenario_run")
-            history_count = int(cur.fetchone()[0])
+            count_row = cur.fetchone()
+            history_count = int(count_row[0]) if count_row is not None else 0
     return {
         "injectors": inject_result,
         "runs_stamped": stamped,

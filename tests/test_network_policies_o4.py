@@ -53,7 +53,7 @@ def test_no_system_to_eval_allow_path() -> None:
             continue
         blob = yaml.safe_dump(p)
         assert "incidentpilot-eval" not in blob
-        assert 'plane: eval' not in blob
+        assert "plane: eval" not in blob
         assert "incidentpilot.io/plane: eval" not in blob
 
 
@@ -76,9 +76,9 @@ def test_allowlists_cover_dns_temporal_postgres() -> None:
 
 
 def test_helm_pods_carry_privilege_class_label() -> None:
-    helpers = (
-        ROOT / "deploy/helm/incidentpilot/templates/_helpers.tpl"
-    ).read_text(encoding="utf-8")
+    helpers = (ROOT / "deploy/helm/incidentpilot/templates/_helpers.tpl").read_text(
+        encoding="utf-8"
+    )
     assert "incidentpilot.io/privilege-class" in helpers
 
 

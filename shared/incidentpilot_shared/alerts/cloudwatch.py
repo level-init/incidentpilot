@@ -84,7 +84,8 @@ def normalize_cloudwatch_alarm(raw: dict[str, Any]) -> NormalizedAlert:
     alarm_name = str(alarm.get("AlarmName") or alarm.get("alarmName") or "").strip()
     region = str(alarm.get("Region") or alarm.get("region") or "").strip()
     account = str(alarm.get("AWSAccountId") or alarm.get("AccountId") or "").strip()
-    trigger = alarm.get("Trigger") if isinstance(alarm.get("Trigger"), dict) else {}
+    raw_trigger = alarm.get("Trigger")
+    trigger: dict[str, Any] = raw_trigger if isinstance(raw_trigger, dict) else {}
 
     labels: dict[str, str] = {"alertname": alarm_name}
     if region:
@@ -110,9 +111,7 @@ def normalize_cloudwatch_alarm(raw: dict[str, Any]) -> NormalizedAlert:
     ends_at = state_time if status == "resolved" else None
 
     # Prefer ARN / AlarmName as vendor identity input when present.
-    provider_fp = (
-        str(alarm.get("AlarmArn") or alarm.get("AlarmName") or alarm_name).strip() or None
-    )
+    provider_fp = str(alarm.get("AlarmArn") or alarm.get("AlarmName") or alarm_name).strip() or None
 
     return NormalizedAlert(
         fingerprint=cloudwatch_fingerprint(
@@ -129,14 +128,15 @@ def normalize_cloudwatch_alarm(raw: dict[str, Any]) -> NormalizedAlert:
     )
 
 
-def normalize_cloudwatch_payload(payload: dict[str, Any]) -> list[NormalizedAlert]:
+def normalize_cloudwatch_payload(payload: object) -> list[NormalizedAlert]:
     """Normalize one CW/SNS notification into ``NormalizedAlert`` list (0–1)."""
     if not isinstance(payload, dict):
         return []
+    raw: dict[str, Any] = payload
     # SNS subscription confirmation has no alarm body — skip.
-    if payload.get("Type") == "SubscriptionConfirmation":
+    if raw.get("Type") == "SubscriptionConfirmation":
         return []
-    alarm = _unwrap_sns_or_direct(payload)
+    alarm = _unwrap_sns_or_direct(raw)
     if not (alarm.get("AlarmName") or alarm.get("alarmName") or alarm.get("NewStateValue")):
         return []
-    return [normalize_cloudwatch_alarm(payload)]
+    return [normalize_cloudwatch_alarm(raw)]

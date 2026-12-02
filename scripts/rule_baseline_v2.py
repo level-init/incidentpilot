@@ -157,9 +157,7 @@ def rank_rule_baseline(
         scored.sort(key=lambda t: (-t[0], -t[1], -t[2], t[3]))
         loudest = scored[0][3]
         if loudest == "payment":
-            primary = _payment_primary(
-                signals_by_service, changes, payment_p99=payment_p99
-            )
+            primary = _payment_primary(signals_by_service, changes, payment_p99=payment_p99)
         elif loudest == "checkout":
             primary = _checkout_primary(signals_by_service.get("checkout") or {})
         else:

@@ -25,9 +25,7 @@ ALLOW_FILES = {
 }
 
 # Eval HTTP is entitled GT access — skip.
-SKIP_PREFIXES = (
-    ROOT / "api" / "incidentpilot_api" / "routes" / "eval.py",
-)
+SKIP_PREFIXES = (ROOT / "api" / "incidentpilot_api" / "routes" / "eval.py",)
 
 FORBIDDEN = [
     (re.compile(r"FROM\s+eval\.ground_truth", re.I), "SQL SELECT of eval.ground_truth"),
@@ -72,9 +70,13 @@ def main() -> int:
                 if not cre.search(line):
                     continue
                 # Allowed file may mention ground_truth only for denial probe.
-                if allowed and "ground_truth" in line and (
-                    "assert_ground_truth_denied" in text
-                    or "SELECT 1 FROM eval.ground_truth" in line
+                if (
+                    allowed
+                    and "ground_truth" in line
+                    and (
+                        "assert_ground_truth_denied" in text
+                        or "SELECT 1 FROM eval.ground_truth" in line
+                    )
                 ):
                     if "INSERT" in line.upper() or "answer_payload" in line:
                         violations.append(f"{rel}:{i}: {label}: {line.strip()}")

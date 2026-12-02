@@ -34,9 +34,7 @@ def test_terraform_temporal_cloud_secret() -> None:
 
 def test_helm_staging_prefers_cloud() -> None:
     staging = yaml.safe_load((CHART / "values-staging.yaml").read_text(encoding="utf-8"))
-    demo = yaml.safe_load(
-        (CHART / "values-production-demo.yaml").read_text(encoding="utf-8")
-    )
+    demo = yaml.safe_load((CHART / "values-production-demo.yaml").read_text(encoding="utf-8"))
     local = yaml.safe_load((CHART / "values-local.yaml").read_text(encoding="utf-8"))
     assert staging["config"]["temporal"]["hosting"] == "cloud"
     assert staging["config"]["temporal"]["tls"] is True
@@ -53,9 +51,7 @@ def test_helm_helpers_emit_temporal_address_not_only_host() -> None:
 
 
 def test_network_policy_cloud_egress() -> None:
-    text = (
-        ROOT / "deploy/k8s/networkpolicies/system-allowlists.yaml"
-    ).read_text(encoding="utf-8")
+    text = (ROOT / "deploy/k8s/networkpolicies/system-allowlists.yaml").read_text(encoding="utf-8")
     assert "allow-temporal-cloud-egress" in text
     assert "incidentpilot.io/temporal-hosting: cloud" in text
 

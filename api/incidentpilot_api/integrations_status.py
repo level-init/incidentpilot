@@ -40,9 +40,7 @@ def alertmanager_integration() -> dict[str, Any]:
 def slack_inbound_integration() -> dict[str, Any]:
     open_mode = _truthy("SLACK_COMMANDS_OPEN")
     responders = [
-        u.strip()
-        for u in os.environ.get("SLACK_COMMAND_RESPONDERS", "").split(",")
-        if u.strip()
+        u.strip() for u in os.environ.get("SLACK_COMMAND_RESPONDERS", "").split(",") if u.strip()
     ]
     return {
         "key": "slack_inbound",

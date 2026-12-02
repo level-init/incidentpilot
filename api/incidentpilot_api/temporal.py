@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 from temporalio.client import Client
 
 from incidentpilot_shared.incident_workflow import ensure_incident_workflow_started
@@ -27,7 +29,7 @@ async def get_temporal_client() -> Client:
     return _cached_client
 
 
-async def start_incident_workflows(incident_ids: list) -> None:
+async def start_incident_workflows(incident_ids: Sequence[object]) -> None:
     """Idempotent start for each unique incident id (post-commit webhook)."""
     if not incident_ids:
         return

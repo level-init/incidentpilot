@@ -117,10 +117,7 @@ class SimRollbackAdapter:
             )
         return RemediationResult(
             ok=True,
-            summary=(
-                f"{deployment} NOT_APPLIED "
-                f"(observed={observed!r}, desired={desired!r})"
-            ),
+            summary=(f"{deployment} NOT_APPLIED (observed={observed!r}, desired={desired!r})"),
             adapter_result={
                 "deployment": deployment,
                 "desired_revision": desired,
@@ -162,9 +159,7 @@ class SimRollbackAdapter:
 
         # Semantic rollback: set observed revision to SoR desired (clears bad rev).
         self.world.revisions[deployment] = desired
-        self.world.apply_counts[deployment] = (
-            self.world.apply_counts.get(deployment, 0) + 1
-        )
+        self.world.apply_counts[deployment] = self.world.apply_counts.get(deployment, 0) + 1
         self.world.applied_attempts.add(request.attempt_id)
 
         if deployment in self.world.lose_ack_once:

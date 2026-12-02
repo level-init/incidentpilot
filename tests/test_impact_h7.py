@@ -60,9 +60,7 @@ def test_impact_calculator_ranges() -> None:
     assert mid is not None
     assert mid.severity == "SEV2"
 
-    high = impact_from_metrics(
-        [{"series": [{"values": [[1, "0.1"], [2, "0.6"]]}]}]
-    )
+    high = impact_from_metrics([{"series": [{"values": [[1, "0.1"], [2, "0.6"]]}]}])
     assert high is not None
     assert high.severity == "SEV1"
 

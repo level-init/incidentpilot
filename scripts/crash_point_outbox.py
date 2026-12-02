@@ -14,10 +14,11 @@ import os
 import subprocess
 import sys
 import uuid
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_JSON = ROOT / "docs" / "crash-point-results.json"
@@ -138,6 +139,7 @@ def _pg_state(incident_id: uuid.UUID) -> tuple[str, int]:
 def cp1_rollback_before_commit() -> dict[str, Any]:
     """After domain+outbox INSERT, before COMMIT — crash/rollback loses both."""
     import psycopg
+
     from incidentpilot_shared import UnitOfWork
 
     iid = uuid.uuid4()
@@ -178,6 +180,7 @@ def cp1_rollback_before_commit() -> dict[str, Any]:
 def cp2_durable_after_commit() -> dict[str, Any]:
     """After COMMIT, before dispatcher claim — intent must be durable pending."""
     import psycopg
+
     from incidentpilot_shared.domain.outbox import enqueue_outbox
 
     iid = _seed_incident("cp2 durable")
@@ -214,6 +217,7 @@ def cp2_durable_after_commit() -> dict[str, Any]:
 def cp3_claim_before_signal() -> dict[str, Any]:
     """After claim/lease, before Temporal signal — not double-claimed until lease released."""
     import psycopg
+
     from incidentpilot_shared.domain.outbox import (
         enqueue_outbox,
         fetch_pending_outbox,
@@ -232,18 +236,14 @@ def cp3_claim_before_signal() -> dict[str, Any]:
         conn.commit()
 
     with psycopg.connect(_dsn()) as conn:
-        claimed = fetch_pending_outbox(
-            conn, limit=10, lease_seconds=60.0, aggregate_id=str(iid)
-        )
+        claimed = fetch_pending_outbox(conn, limit=10, lease_seconds=60.0, aggregate_id=str(iid))
         conn.commit()
     assert any(m.id == mid for m in claimed)
     leased = _outbox_row(mid)
 
     # Soft lease: still pending, attempts bumped; second claim should not see it yet.
     with psycopg.connect(_dsn()) as conn:
-        again = fetch_pending_outbox(
-            conn, limit=10, lease_seconds=60.0, aggregate_id=str(iid)
-        )
+        again = fetch_pending_outbox(conn, limit=10, lease_seconds=60.0, aggregate_id=str(iid))
         conn.commit()
     invisible = mid not in {m.id for m in again}
 
@@ -251,9 +251,7 @@ def cp3_claim_before_signal() -> dict[str, Any]:
         release_outbox_lease(conn, mid)
         conn.commit()
     with psycopg.connect(_dsn()) as conn:
-        reclaimed = fetch_pending_outbox(
-            conn, limit=10, lease_seconds=5.0, aggregate_id=str(iid)
-        )
+        reclaimed = fetch_pending_outbox(conn, limit=10, lease_seconds=5.0, aggregate_id=str(iid))
         conn.commit()
     reclaim_ok = mid in {m.id for m in reclaimed}
     reclaimed_row = _outbox_row(mid)
@@ -345,9 +343,7 @@ async def _cp4_signal_before_publish_async() -> dict[str, Any]:
             with psycopg.connect(_dsn()) as conn:
                 release_outbox_lease(conn, mid)
                 conn.commit()
-            published = await dispatch_once(
-                env.client, lease_seconds=5.0, aggregate_id=str(iid)
-            )
+            published = await dispatch_once(env.client, lease_seconds=5.0, aggregate_id=str(iid))
             result = await handle.result()
             event_count = await handle.query(IncidentWorkflow.domain_event_count)
 
@@ -388,6 +384,7 @@ def cp4_signal_before_publish() -> dict[str, Any]:
 def cp5_duplicate_ingress_and_signal() -> dict[str, Any]:
     """Duplicate ingress fingerprint is no-op; duplicate Temporal signal does not double-apply."""
     import psycopg
+
     from incidentpilot_shared import try_begin_idempotent
 
     # --- ingress idempotency ---
@@ -493,9 +490,7 @@ async def _cp5_duplicate_signal_async() -> dict[str, Any]:
             )
             with psycopg.connect(_dsn()) as conn:
                 release_outbox_lease(conn, mid)
-                msgs = fetch_pending_outbox(
-                    conn, limit=20, lease_seconds=0, aggregate_id=str(iid)
-                )
+                msgs = fetch_pending_outbox(conn, limit=20, lease_seconds=0, aggregate_id=str(iid))
                 conn.commit()
             target = next(m for m in msgs if m.id == mid)
             await deliver_outbox_signal(env.client, target)
@@ -552,9 +547,7 @@ def render_md(payload: dict[str, Any]) -> str:
         "| --- | --- | --- |",
     ]
     for row in payload["points"]:
-        lines.append(
-            f"| `{row['id']}` | {row['title']} | {'pass' if row['held'] else 'FAIL'} |"
-        )
+        lines.append(f"| `{row['id']}` | {row['title']} | {'pass' if row['held'] else 'FAIL'} |")
     lines.extend(
         [
             "",
@@ -581,7 +574,8 @@ def render_md(payload: dict[str, Any]) -> str:
             "## Limitations",
             "",
             "- Barriers are in-process (claim/signal/publish stages), not docker-kill of Temporal.",
-            "- Postgres bounce under lease is covered by soft-lease reclaim (cp3), not a live DB restart.",
+            "- Postgres bounce under lease is covered by soft-lease reclaim (cp3), "
+            "not a live DB restart.",
             "",
             "## Regenerate",
             "",
