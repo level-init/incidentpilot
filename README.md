@@ -107,7 +107,7 @@ Closed-set RCA on a self-authored sim — not a claim about arbitrary fleets.
 | [docs/alert-webhooks.md](docs/alert-webhooks.md) | Alert ingest: AM webhook (F1/F2) + CW adapter (F3) |
 | [docs/evidence.md](docs/evidence.md) | Evidence producers + fingerprint dedup (G1) |
 | [docs/auth.md](docs/auth.md) | Session identity (stub → OIDC contract) |
-| [docs/temporal-queues.md](docs/temporal-queues.md) | Temporal task queues + Freeze-9 consumers |
+| [docs/temporal-queues.md](docs/temporal-queues.md) | Temporal task queues + privilege classes |
 | [openapi/openapi.json](openapi/openapi.json) | Published HTTP OpenAPI contract |
 
 ## Repository layout
@@ -116,7 +116,7 @@ Closed-set RCA on a self-authored sim — not a claim about arbitrary fleets.
 | --- | --- |
 | `api/` | `incidentpilot-api` (FastAPI) |
 | `worker/` | `incidentpilot-worker` (Temporal + reasoning) |
-| `remediation_worker/` | privileged remediation execute |
+| `remediation_worker/` | remediation queue + execute library (see temporal-queues) |
 | `web/` | `incidentpilot-web` dashboard |
 | `shared/` | shared domain library |
 | `adapters/` | outbound integrations |

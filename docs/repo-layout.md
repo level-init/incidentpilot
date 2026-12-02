@@ -1,14 +1,15 @@
 # Repository layout
 
 Top-level packages map 1:1 to the deployables in
-[product-overview.md](product-overview.md). This ticket (#1 / A2) only scaffolds
-folders and placeholders—no business domain logic.
+[product-overview.md](product-overview.md). Domain logic lives under `shared/`,
+`api/`, `worker/`, and `adapters/`; eval isolation is enforced by package
+boundaries (control plane must not import `evaluator/`).
 
 ```text
 incidentpilot/
 ├── api/                    # incidentpilot-api (FastAPI HTTP + webhooks)
 ├── worker/                 # incidentpilot-worker (Temporal + reasoning)
-├── remediation_worker/     # remediation-worker (privileged execute only)
+├── remediation_worker/     # remediation-worker (queue + execute library; see temporal-queues)
 ├── web/                    # incidentpilot-web (ops dashboard)
 ├── shared/                 # shared domain library (API + workers import this)
 ├── adapters/               # outbound integrations (Slack, GitHub, K8s, …)
@@ -90,14 +91,14 @@ Scored bad-deployment portfolio path: [demo-guide.md](demo-guide.md).
 | --- | --- | --- |
 | `api/` | `incidentpilot_api` | Short-lived HTTP / webhooks (incl. AM `/webhooks/alerts`) |
 | `worker/` | `incidentpilot_worker` | Temporal activities + reasoning (no rollback keys, no GT) |
-| `remediation_worker/` | `incidentpilot_remediation` | Privileged remediation execute / reconcile |
+| `remediation_worker/` | `incidentpilot_remediation` | Privileged execute library + remediation-queue worker (see [temporal-queues.md](temporal-queues.md)) |
 | `shared/` | `incidentpilot_shared` | Domain types, commands, shared utilities |
 | `adapters/` | `incidentpilot_adapters` | External system clients behind stable interfaces |
 | `scenario_runner/` | `incidentpilot_scenario_runner` | Injects faults / traffic; never reads GroundTruth answers |
 | `evaluator/` | `incidentpilot_evaluator` | Scores ScenarioRuns; only process that may read GroundTruth |
 
 Import convention: packages use the `incidentpilot_*` prefix so names stay
-unambiguous when installed editable (tooling lands in #2 / A3).
+unambiguous when installed editable.
 
 ## Web
 

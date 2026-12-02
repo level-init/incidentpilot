@@ -23,7 +23,7 @@ Frozen `rule_baseline.v1` is **not** retuned.
 
 Hard miss remaining: `innocent-deploy` (Gemini rank 12). Rule v1 stays 0% on hard by design.
 
-## Resume-safe wording
+## Measured results
 
 - Easy closed-set RCA: top-3 **100%** / 80 vs rule_baseline.v1 **87.5%** vs random **37.5%** (`gemini-3.1-flash-lite-preview`, `topk-rca.v2`).
 - Hard decoy tier: Gemini top-3 **80%** (4/5) vs frozen rule **0%** vs random **23.1%**.
