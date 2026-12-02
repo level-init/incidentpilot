@@ -1,0 +1,359 @@
+{
+  "generated_at": "2026-12-02T06:46:47Z",
+  "git_sha": "2079214",
+  "config": {
+    "n_fp_per_service": 10,
+    "n_dupes": 2,
+    "designed_input_dupe_rate": 0.5,
+    "scales": [
+      100,
+      1000,
+      10000
+    ],
+    "primary_raw": 1000,
+    "concurrent_workers": [
+      16,
+      32
+    ],
+    "llm_n": [
+      50,
+      500
+    ],
+    "run_id": "8cc572e0"
+  },
+  "setup": {
+    "host": "lenovo-yoga7",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "database": "single local Postgres (compose profile=core)",
+    "sequential_ingest": "single-connection upsert+correlate per alert",
+    "concurrent_ingest_workers_tested": [
+      16,
+      32
+    ],
+    "temporal_workflow_start": "skipped (in-process domain commands only)",
+    "remediation_approve_concurrency": 2,
+    "correlation_case": "baseline: one incident per labels.service; not cascades / near-dupe fingerprints / flapping or out-of-order alerts"
+  },
+  "scale_curve": [
+    {
+      "label": "seq-100",
+      "workers": 1,
+      "raw_alerts": 100,
+      "unique_fingerprints": 50,
+      "alert_rows_inserted": 50,
+      "incidents_created": 5,
+      "distinct_incidents": 5,
+      "expected_incidents": 5,
+      "expected_inserted": 50,
+      "designed_input_dupe_rate": 0.5,
+      "observed_dupe_rate": 0.5,
+      "ground_truth_ok": true,
+      "split_count": 0,
+      "merge_count": 0,
+      "split_services_sample": {},
+      "merged_incidents_sample": {},
+      "errors": [],
+      "error_count": 0,
+      "wall_seconds": 1.189844175001781,
+      "throughput_alerts_per_s": 84.04461869962957,
+      "latency_ms": {
+        "p50": 9.902679499646183,
+        "p95": 24.385628849631757,
+        "p99": 34.600913287286055,
+        "mean": 11.714787909513689,
+        "max": 55.90861300152028
+      },
+      "incident_ids_sample": [
+        "8d78555a-a782-4217-b5d6-4ab0b68e02b4",
+        "9b1edc14-d6f8-43b3-a269-27290643febe",
+        "bd797b33-61ed-461c-892a-7da46c5fdb5c",
+        "c53e1974-ffff-4686-820c-a6d9e251534e",
+        "f5247586-f892-457c-91ee-76ea59652bed"
+      ]
+    },
+    {
+      "label": "seq-1000",
+      "workers": 1,
+      "raw_alerts": 1000,
+      "unique_fingerprints": 500,
+      "alert_rows_inserted": 500,
+      "incidents_created": 50,
+      "distinct_incidents": 50,
+      "expected_incidents": 50,
+      "expected_inserted": 500,
+      "designed_input_dupe_rate": 0.5,
+      "observed_dupe_rate": 0.5,
+      "ground_truth_ok": true,
+      "split_count": 0,
+      "merge_count": 0,
+      "split_services_sample": {},
+      "merged_incidents_sample": {},
+      "errors": [],
+      "error_count": 0,
+      "wall_seconds": 13.192123834000085,
+      "throughput_alerts_per_s": 75.80280571826488,
+      "latency_ms": {
+        "p50": 11.121811498014722,
+        "p95": 28.600598552657175,
+        "p99": 40.43816667232022,
+        "mean": 13.150972901094065,
+        "max": 61.031770004774444
+      },
+      "incident_ids_sample": [
+        "0196e87a-72d4-4dcd-afaa-c3e69c469be8",
+        "03eb7321-0c3b-4962-b793-e32afaa70c8d",
+        "126a3299-aa5a-4469-93f0-d135920d7123",
+        "136b56f9-d2d3-4417-9a67-7aa021c9ff2f",
+        "163e33fa-372b-4516-92ab-64f583b126f7"
+      ]
+    },
+    {
+      "label": "seq-10000",
+      "workers": 1,
+      "raw_alerts": 10000,
+      "unique_fingerprints": 5000,
+      "alert_rows_inserted": 5000,
+      "incidents_created": 500,
+      "distinct_incidents": 500,
+      "expected_incidents": 500,
+      "expected_inserted": 5000,
+      "designed_input_dupe_rate": 0.5,
+      "observed_dupe_rate": 0.5,
+      "ground_truth_ok": true,
+      "split_count": 0,
+      "merge_count": 0,
+      "split_services_sample": {},
+      "merged_incidents_sample": {},
+      "errors": [],
+      "error_count": 0,
+      "wall_seconds": 100.44718648400158,
+      "throughput_alerts_per_s": 99.5548043706801,
+      "latency_ms": {
+        "p50": 8.809383001789683,
+        "p95": 20.823255450159188,
+        "p99": 28.629563664508172,
+        "mean": 10.020853090307355,
+        "max": 199.1168549939175
+      },
+      "incident_ids_sample": [
+        "00c71ff6-b8f8-4a12-80da-d81d711dcb90",
+        "013c8ab4-2108-4c48-a6aa-282c6c7f049e",
+        "026856b8-1166-43b1-a596-713fad9e89f2",
+        "0312a928-7a4e-4d3f-b8de-bbae3de0f21c",
+        "0327b389-b212-4b45-a54d-10d73ee5f675"
+      ]
+    }
+  ],
+  "primary": {
+    "label": "seq-1000",
+    "workers": 1,
+    "raw_alerts": 1000,
+    "unique_fingerprints": 500,
+    "alert_rows_inserted": 500,
+    "incidents_created": 50,
+    "distinct_incidents": 50,
+    "expected_incidents": 50,
+    "expected_inserted": 500,
+    "designed_input_dupe_rate": 0.5,
+    "observed_dupe_rate": 0.5,
+    "ground_truth_ok": true,
+    "split_count": 0,
+    "merge_count": 0,
+    "split_services_sample": {},
+    "merged_incidents_sample": {},
+    "errors": [],
+    "error_count": 0,
+    "wall_seconds": 13.192123834000085,
+    "throughput_alerts_per_s": 75.80280571826488,
+    "latency_ms": {
+      "p50": 11.121811498014722,
+      "p95": 28.600598552657175,
+      "p99": 40.43816667232022,
+      "mean": 13.150972901094065,
+      "max": 61.031770004774444
+    },
+    "incident_ids_sample": [
+      "0196e87a-72d4-4dcd-afaa-c3e69c469be8",
+      "03eb7321-0c3b-4962-b793-e32afaa70c8d",
+      "126a3299-aa5a-4469-93f0-d135920d7123",
+      "136b56f9-d2d3-4417-9a67-7aa021c9ff2f",
+      "163e33fa-372b-4516-92ab-64f583b126f7"
+    ]
+  },
+  "concurrent_ingest": [
+    {
+      "label": "conc-16",
+      "workers": 16,
+      "raw_alerts": 1000,
+      "unique_fingerprints": 500,
+      "alert_rows_inserted": 500,
+      "incidents_created": 50,
+      "distinct_incidents": 50,
+      "expected_incidents": 50,
+      "expected_inserted": 500,
+      "designed_input_dupe_rate": 0.5,
+      "observed_dupe_rate": 0.5,
+      "ground_truth_ok": true,
+      "split_count": 0,
+      "merge_count": 0,
+      "split_services_sample": {},
+      "merged_incidents_sample": {},
+      "errors": [],
+      "error_count": 0,
+      "wall_seconds": 7.6030218540036,
+      "throughput_alerts_per_s": 131.52665074524543,
+      "latency_ms": {
+        "p50": 117.1374175028177,
+        "p95": 204.87803140167662,
+        "p99": 405.9251079877867,
+        "mean": 120.58112960098515,
+        "max": 471.4107799954945
+      },
+      "incident_ids_sample": [
+        "0a0dff29-18f1-41a1-9a82-658727a1fb77",
+        "0c020316-f1ee-4481-9242-552dcb36015c",
+        "150af944-d0d0-4ca5-8e75-f5dcb1d65d2b",
+        "156e6f2d-010f-4a34-b302-36de963eb118",
+        "1605cc0b-a623-4d9c-840b-bf94a623f0d1"
+      ]
+    },
+    {
+      "label": "conc-32",
+      "workers": 32,
+      "raw_alerts": 1000,
+      "unique_fingerprints": 500,
+      "alert_rows_inserted": 500,
+      "incidents_created": 50,
+      "distinct_incidents": 50,
+      "expected_incidents": 50,
+      "expected_inserted": 500,
+      "designed_input_dupe_rate": 0.5,
+      "observed_dupe_rate": 0.5,
+      "ground_truth_ok": true,
+      "split_count": 0,
+      "merge_count": 0,
+      "split_services_sample": {},
+      "merged_incidents_sample": {},
+      "errors": [],
+      "error_count": 0,
+      "wall_seconds": 7.440213460002269,
+      "throughput_alerts_per_s": 134.40474596271798,
+      "latency_ms": {
+        "p50": 221.42385599727277,
+        "p95": 425.0538148971827,
+        "p99": 593.2564892622028,
+        "mean": 234.6289267781176,
+        "max": 716.2473779972061
+      },
+      "incident_ids_sample": [
+        "03de01c2-31ea-4b75-88c9-2e3cf6385929",
+        "10b575bc-b48e-403e-ac0f-af53b2ba9678",
+        "14f0be37-0e75-4c4d-ae32-b13341bb0f6d",
+        "1a5e95ec-1e37-4fe7-aa8b-9ceba0209469",
+        "1bda5bec-f171-469d-9f22-360babf76672"
+      ]
+    }
+  ],
+  "timeline_append": {
+    "n": 200,
+    "incident_id": "0196e87a-72d4-4dcd-afaa-c3e69c469be8",
+    "latency_ms": {
+      "p50": 6.129657998826588,
+      "p95": 16.566636653078582,
+      "p99": 27.467333367385358,
+      "mean": 7.546961675179773,
+      "max": 46.15949400613317
+    }
+  },
+  "no_double_remediation": {
+    "held": true,
+    "decisive_approvals": 1,
+    "noop_approvals": 1,
+    "apply_counts": {
+      "checkout": 1
+    },
+    "execute_calls": 1,
+    "reconciliation_state": "APPLIED",
+    "incident_id": "0196e87a-72d4-4dcd-afaa-c3e69c469be8",
+    "action_id": "a2d63237-4e66-42a9-9506-c1712d197622",
+    "concurrent_approvers": 2
+  },
+  "llm_under_storm": [
+    {
+      "n_incidents": 50,
+      "max_inflight": 8,
+      "stub_latency_ms": 200.0,
+      "stub_429_rate": 0.12,
+      "timeout_ms": 1500.0,
+      "wall_seconds": 1.6084194290015148,
+      "inflight_peak": 8,
+      "by_source": {
+        "stub_llm": 49,
+        "rule_fallback": 1
+      },
+      "by_reason": {
+        "ok": 45,
+        "ok_after_retry": 4,
+        "timeout": 1
+      },
+      "fallback_rate": 0.02,
+      "latency_ms": {
+        "p50": 200.2552219964855,
+        "p95": 1398.094549499001,
+        "max": 1601.0395769990282
+      },
+      "queue_wait_ms": {
+        "p50": 0.002429998858133331,
+        "p95": 1197.8330541533069,
+        "max": 1200.5890590007766
+      }
+    },
+    {
+      "n_incidents": 500,
+      "max_inflight": 8,
+      "stub_latency_ms": 200.0,
+      "stub_429_rate": 0.12,
+      "timeout_ms": 1500.0,
+      "wall_seconds": 12.231174233005731,
+      "inflight_peak": 8,
+      "by_source": {
+        "stub_llm": 435,
+        "rule_fallback": 65
+      },
+      "by_reason": {
+        "ok": 388,
+        "ok_after_retry": 47,
+        "queue_timeout": 64,
+        "429": 1
+      },
+      "fallback_rate": 0.13,
+      "latency_ms": {
+        "p50": 200.3811479989963,
+        "p95": 1500.3016252994712,
+        "max": 1500.9399449991179
+      },
+      "queue_wait_ms": {
+        "p50": 0.0021444975573103875,
+        "p95": 1500.2341991999856,
+        "max": 1500.902842002688
+      }
+    }
+  ],
+  "concurrency_bug": {
+    "decide_approval": {
+      "observed": "Two concurrent decide_approval(APPROVED) callers both read PENDING; loser\u2019s UPDATE \u2026 WHERE status='PENDING' returned 0 rows and raised LookupError instead of a safe noop.",
+      "harness_reveal": "Alert-storm remedia check (2 ThreadPoolExecutor approvers) crashed on the first full run after the 1k ingest \u2014 same race sm2 intends to cover, previously timing-lucky.",
+      "fix": "On 0-row UPDATE, re-read approval; if status already equals requested decision, return noop=True (same as duplicate same-status decide).",
+      "pinned_by": "tests/test_remediation_safety_matrix.py::test_sm2_concurrent_approvals_single_decisive_and_single_apply; tests/test_alert_storm.py::test_storm_no_double_remediation_after_ingest; tests/test_alert_storm.py::test_decide_approval_concurrent_loser_is_noop"
+    },
+    "correlate_service": {
+      "observed": "Concurrent ingest workers with distinct fingerprints on the same labels.service each missed the open-incident lookup and created their own incident (GT splits).",
+      "harness_reveal": "test_storm_concurrent_ingest_ground_truth + concurrent 16/32 worker runs failed GT with split_count > 0.",
+      "fix": "correlate_alert_command takes pg_advisory_xact_lock on fingerprint and service keys, re-reads attachment, then match/create.",
+      "pinned_by": "tests/test_alert_storm.py::test_storm_concurrent_ingest_ground_truth"
+    }
+  },
+  "ground_truth_sequential_ok": true,
+  "ground_truth_concurrent_ok": true
+}
