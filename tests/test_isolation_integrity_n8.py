@@ -164,11 +164,13 @@ def test_scenario_runner_has_no_gt_event_log_module() -> None:
 
 def test_shared_investigation_modules_do_not_import_evaluator_gt() -> None:
     """Worker-facing shared domain must not import evaluator ground_truth helper."""
+    commands_pkg = ROOT / "shared" / "incidentpilot_shared" / "domain" / "commands"
     suspects = [
-        ROOT / "shared" / "incidentpilot_shared" / "domain" / "commands.py",
+        *sorted(commands_pkg.glob("*.py")),
         ROOT / "shared" / "incidentpilot_shared" / "ai_tools.py",
         ROOT / "shared" / "incidentpilot_shared" / "ai_tool_broker.py",
     ]
+    assert commands_pkg.is_dir(), "domain commands package missing after split"
     for path in suspects:
         text = path.read_text(encoding="utf-8")
         assert "incidentpilot_evaluator.ground_truth" not in text
