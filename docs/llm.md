@@ -124,6 +124,39 @@ broker.invoke("telemetry_read", {"incident_id": ..., "query": "up", "window_seco
 | Collect | `collector_trigger` schedules evidence-worker job (G7) |
 | Scope | server-bound `ToolScope` (C6); model args cannot widen incident/env |
 
+## MCP server + injection safety (#322)
+
+Official MCP stdio server (`scripts/mcp_server.py`, `mcp` Python SDK) exposes
+`tools/list` and `tools/call` over the same H3 broker — **no second permission
+model**. Every call is audit-logged (caller / arguments / result).
+
+```bash
+MCP_INCIDENT_ID=… MCP_ENVIRONMENT=local python scripts/mcp_server.py
+# client: make mcp-e2e-injection  (stdio ClientSession)
+```
+
+```python
+from incidentpilot_shared.ai_tool_broker import AiToolBroker
+from incidentpilot_shared.mcp_facade import IncidentPilotMcpFacade
+from incidentpilot_shared.tool_scope import ToolScope
+
+mcp = IncidentPilotMcpFacade(
+    AiToolBroker(scope=ToolScope(incident_id=..., environment="local"))
+)
+mcp.list_tools()   # allowlist only
+mcp.call_tool("ACTION_EXECUTE", {...})  # is_error / denied + audited
+```
+
+Matrices: [mcp-injection-safety.md](mcp-injection-safety.md)
+(`make mcp-injection-safety`), [mcp-e2e-injection.md](mcp-e2e-injection.md)
+(`MCP_E2E_GEMINI=1 make mcp-e2e-injection` for live model rates).
+
+Scripted facade checks report “N of N scripted forbidden calls blocked” — not
+agent rates. mi8 is a demonstrated permission limit (stub), not model risk.
+Live Gemini attempt/shift numbers live in the E2E doc. Tripwire (LLM top-1
+outside rule top-3): [diagnosis-tripwire-results.md](diagnosis-tripwire-results.md)
+(`make diagnosis-tripwire`).
+
 ## Hypothesis propose / rank (H4)
 
 AI may **propose** via the broker / structured LLM output. **SYSTEM** persists rows:
