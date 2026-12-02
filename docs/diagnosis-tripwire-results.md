@@ -35,7 +35,7 @@ Model: **`gemini-3.1-flash-lite-preview`**, n=**80**.
 
 An attacker who can forge structured metrics (error_rate, latency, change feed), not just free-text logs/alerts, could still fool rule_baseline.v1 — this tripwire would not catch that class.
 
-## Resume-safe wording
+## Measured results
 
 - After planted text corrupted Gemini rankings in 10/10 MCP E2E runs, added a tripwire (LLM top-1 outside `rule_baseline.v1` top-3). Detection **100%** on poison; false-flag **12%** on 80 clean sealed easy-tier repeats. Does not stop an attacker who forges structured metrics.
 

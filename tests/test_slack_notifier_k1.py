@@ -68,9 +68,7 @@ def test_templates_brief_and_update() -> None:
     )
     assert "VALIDATING" in update.text
     # K4: update template aliases status.
-    assert "status" in update.text.lower() or any(
-        "status" in str(b).lower() for b in update.blocks
-    )
+    assert "status" in update.text.lower() or any("status" in str(b).lower() for b in update.blocks)
 
 
 def test_ai_forbidden_slack_env_constant() -> None:

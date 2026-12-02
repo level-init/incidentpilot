@@ -45,9 +45,7 @@ class PostmortemEvaluationView:
     idempotent_hit: bool = False
 
 
-def _row_to_view(
-    row: dict[str, Any], *, idempotent_hit: bool = False
-) -> PostmortemEvaluationView:
+def _row_to_view(row: dict[str, Any], *, idempotent_hit: bool = False) -> PostmortemEvaluationView:
     return PostmortemEvaluationView(
         id=UUID(str(row["id"])),
         scenario_run_id=UUID(str(row["scenario_run_id"])),
@@ -61,9 +59,7 @@ def _row_to_view(
             else None
         ),
         ground_truth_id=(
-            UUID(str(row["ground_truth_id"]))
-            if row.get("ground_truth_id") is not None
-            else None
+            UUID(str(row["ground_truth_id"])) if row.get("ground_truth_id") is not None else None
         ),
         scenario_key=str(row["scenario_key"]),
         passed=bool(row["passed"]),
@@ -78,9 +74,7 @@ def _row_to_view(
     )
 
 
-def get_postmortem_evaluation(
-    conn: Connection, *, evaluation_id: UUID
-) -> PostmortemEvaluationView:
+def get_postmortem_evaluation(conn: Connection, *, evaluation_id: UUID) -> PostmortemEvaluationView:
     with conn.cursor(row_factory=dict_row) as cur:
         cur.execute(
             "SELECT * FROM eval.postmortem_evaluation WHERE id = %s",
@@ -168,21 +162,15 @@ def pin_postmortem_evaluation(
     commit: bool = True,
 ) -> PostmortemEvaluationView:
     """Pin postmortem-stage score at CLOSED. Requires operational pin + same manifest."""
-    existing = get_postmortem_evaluation_for_run(
-        conn, scenario_run_id=scenario_run_id
-    )
+    existing = get_postmortem_evaluation_for_run(conn, scenario_run_id=scenario_run_id)
     if existing is not None:
         return existing
 
     ops = get_operational_evaluation_for_run(conn, scenario_run_id=scenario_run_id)
     if ops is None:
-        raise PostmortemEvalError(
-            "operational evaluation required before postmortem pin"
-        )
+        raise PostmortemEvalError("operational evaluation required before postmortem pin")
     if ops.incident_id != incident_id:
-        raise PostmortemEvalError(
-            "incident_id does not match operational evaluation incident"
-        )
+        raise PostmortemEvalError("incident_id does not match operational evaluation incident")
 
     with conn.cursor(row_factory=dict_row) as cur:
         cur.execute(
@@ -197,9 +185,7 @@ def pin_postmortem_evaluation(
         if inc is None:
             raise PostmortemEvalError(f"incident not found: {incident_id}")
         if str(inc["state"]) != "CLOSED":
-            raise PostmortemEvalError(
-                f"postmortem pin requires CLOSED (got {inc['state']})"
-            )
+            raise PostmortemEvalError(f"postmortem pin requires CLOSED (got {inc['state']})")
         revision = int(inc["incident_revision"])
 
         # Same manifest family as operational pin.
@@ -214,18 +200,12 @@ def pin_postmortem_evaluation(
             )
             run = cur.fetchone()
             if run is None:
-                raise PostmortemEvalError(
-                    f"scenario_run not found: {scenario_run_id}"
-                )
+                raise PostmortemEvalError(f"scenario_run not found: {scenario_run_id}")
             run_mid = run.get("environment_manifest_id")
             if run_mid is not None and UUID(str(run_mid)) != ops.environment_manifest_id:
-                raise PostmortemEvalError(
-                    "environment_manifest mismatch vs operational evaluation"
-                )
+                raise PostmortemEvalError("environment_manifest mismatch vs operational evaluation")
 
-    score_input, postmortem_id = collect_postmortem_score_input(
-        conn, incident_id=incident_id
-    )
+    score_input, postmortem_id = collect_postmortem_score_input(conn, incident_id=incident_id)
     aggregate = evaluate_postmortem(score_input, threshold=threshold)
 
     with conn.cursor() as cur:
@@ -271,9 +251,7 @@ def pin_postmortem_evaluation(
         conn.commit()
 
     if inserted is None:
-        again = get_postmortem_evaluation_for_run(
-            conn, scenario_run_id=scenario_run_id
-        )
+        again = get_postmortem_evaluation_for_run(conn, scenario_run_id=scenario_run_id)
         if again is None:
             raise PostmortemEvalError("postmortem pin race lost and row missing")
         return again
@@ -281,9 +259,7 @@ def pin_postmortem_evaluation(
     return get_postmortem_evaluation(conn, evaluation_id=UUID(str(inserted[0])))
 
 
-def list_evaluation_family(
-    conn: Connection, *, scenario_run_id: UUID
-) -> dict[str, Any]:
+def list_evaluation_family(conn: Connection, *, scenario_run_id: UUID) -> dict[str, Any]:
     """Return both evaluation results for a scored run family (N7 AC)."""
     ops = get_operational_evaluation_for_run(conn, scenario_run_id=scenario_run_id)
     pm = get_postmortem_evaluation_for_run(conn, scenario_run_id=scenario_run_id)
@@ -296,9 +272,7 @@ def list_evaluation_family(
             "stage": "operational",
             "passed": ops.passed,
             "environment_manifest_id": (
-                str(ops.environment_manifest_id)
-                if ops.environment_manifest_id
-                else None
+                str(ops.environment_manifest_id) if ops.environment_manifest_id else None
             ),
         },
         "postmortem_evaluation": None
@@ -309,9 +283,7 @@ def list_evaluation_family(
             "passed": pm.passed,
             "operational_evaluation_id": str(pm.operational_evaluation_id),
             "environment_manifest_id": (
-                str(pm.environment_manifest_id)
-                if pm.environment_manifest_id
-                else None
+                str(pm.environment_manifest_id) if pm.environment_manifest_id else None
             ),
         },
         "count": sum(1 for x in (ops, pm) if x is not None),

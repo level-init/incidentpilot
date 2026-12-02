@@ -195,9 +195,7 @@ def test_adapters_reject_wrong_action_type() -> None:
 @pytest.mark.skipif(not _db_available(), reason="Postgres not reachable")
 def test_restart_verify_reconcile_path(conn: object) -> None:
     params = {"workload": "checkout-api"}
-    proposed, attempt = _approved_attempt(
-        conn, action_type="RESTART_WORKLOAD", parameters=params
-    )
+    proposed, attempt = _approved_attempt(conn, action_type="RESTART_WORKLOAD", parameters=params)
     world = SimWorkloadWorld()
     world.seed("checkout-api", generation=1)
     adapter = SimRestartAdapter(world)
@@ -219,9 +217,7 @@ def test_restart_verify_reconcile_path(conn: object) -> None:
 @pytest.mark.skipif(not _db_available(), reason="Postgres not reachable")
 def test_scale_verify_reconcile_path(conn: object) -> None:
     params = {"workload": "checkout-api", "replicas": 4}
-    proposed, attempt = _approved_attempt(
-        conn, action_type="SCALE_WORKLOAD", parameters=params
-    )
+    proposed, attempt = _approved_attempt(conn, action_type="SCALE_WORKLOAD", parameters=params)
     world = SimWorkloadWorld()
     world.seed("checkout-api", replicas=1)
     adapter = SimScaleAdapter(world)
@@ -243,9 +239,7 @@ def test_scale_verify_reconcile_path(conn: object) -> None:
 @pytest.mark.skipif(not _db_available(), reason="Postgres not reachable")
 def test_scale_lost_ack_no_double_apply(conn: object) -> None:
     params = {"workload": "checkout-api", "replicas": 3}
-    proposed, attempt = _approved_attempt(
-        conn, action_type="SCALE_WORKLOAD", parameters=params
-    )
+    proposed, attempt = _approved_attempt(conn, action_type="SCALE_WORKLOAD", parameters=params)
     world = SimWorkloadWorld()
     world.seed("checkout-api", replicas=1)
     world.lose_ack_once.add("checkout-api")
@@ -282,9 +276,7 @@ def test_scale_lost_ack_no_double_apply(conn: object) -> None:
 @pytest.mark.skipif(not _db_available(), reason="Postgres not reachable")
 def test_restart_unknown_refuses_blind_retry(conn: object) -> None:
     params = {"workload": "checkout-api"}
-    proposed, attempt = _approved_attempt(
-        conn, action_type="RESTART_WORKLOAD", parameters=params
-    )
+    proposed, attempt = _approved_attempt(conn, action_type="RESTART_WORKLOAD", parameters=params)
     world = SimWorkloadWorld()
     world.seed("checkout-api")
     world.force_unknown.add("checkout-api")

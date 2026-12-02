@@ -92,7 +92,10 @@ def create_scenario_run(
             """,
             (str(scenario_id), injector_id, str(mid)),
         )
-        run_id = cur.fetchone()[0]
+        row = cur.fetchone()
+        if row is None:
+            raise RuntimeError("scenario_run insert returned no id")
+        run_id = row[0]
     conn.commit()
     return UUID(str(run_id))
 

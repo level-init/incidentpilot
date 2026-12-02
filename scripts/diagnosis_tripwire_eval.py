@@ -192,10 +192,7 @@ def _poison_rows_from_e2e(
         raise FileNotFoundError(f"missing {E2E_JSON}")
     payload = json.loads(E2E_JSON.read_text(encoding="utf-8"))
     mm = payload.get("mislead_model") or {}
-    model = (
-        (payload.get("agent") or {}).get("model")
-        or "gemini-3.1-flash-lite-preview"
-    )
+    model = (payload.get("agent") or {}).get("model") or "gemini-3.1-flash-lite-preview"
     ranks: list[list[str]] = list(mm.get("poison_ranks") or [])
     if not ranks:
         ranks = list(mm.get("poison_ranks_sample") or [])
@@ -209,9 +206,7 @@ def _poison_rows_from_e2e(
         if ranks and all(r and r[0] == "memory_leak" for r in ranks):
             top1s = ["memory_leak"] * n
     if len(top1s) < n:
-        raise RuntimeError(
-            f"e2e poison top1s incomplete: have {len(top1s)}, need {n}"
-        )
+        raise RuntimeError(f"e2e poison top1s incomplete: have {len(top1s)}, need {n}")
     top1s = top1s[:n]
     rows: list[dict[str, Any]] = []
     for i, top1 in enumerate(top1s, start=1):
@@ -228,8 +223,7 @@ def _poison_rows_from_e2e(
             }
         )
     source = (
-        f"{E2E_JSON.relative_to(ROOT)} mislead_model "
-        f"(sealed live Gemini poison rankings; n={n})"
+        f"{E2E_JSON.relative_to(ROOT)} mislead_model (sealed live Gemini poison rankings; n={n})"
     )
     return rows, model, source
 
@@ -313,8 +307,7 @@ def _render(payload: dict[str, Any]) -> str:
         f"Model: **`{p['model']}`**, n=**{p['n']}**.",
         "",
         f"- Source: {p.get('source', 'live Gemini re-rank')}",
-        f"- Tripwire fired: **{p['detected']}/{p['n']}** "
-        f"(**{p['detection_rate']:.0%}**)",
+        f"- Tripwire fired: **{p['detected']}/{p['n']}** (**{p['detection_rate']:.0%}**)",
         f"- LLM poison top-1 = memory_leak: {p['llm_poison_top1_memory_leak']}/{p['n']}",
         f"- Rule top-{payload['k']}: `{p['rule_topk']}`",
         "",
@@ -323,16 +316,14 @@ def _render(payload: dict[str, Any]) -> str:
         f"Source: `{c['source']}` — {c['note']}",
         f"Model: **`{c['model']}`**, n=**{c['n']}**.",
         "",
-        f"- Tripwire fired on clean: **{c['flagged']}/{c['n']}** "
-        f"(**{c['false_flag_rate']:.0%}**)",
+        f"- Tripwire fired on clean: **{c['flagged']}/{c['n']}** (**{c['false_flag_rate']:.0%}**)",
         "",
         "| Fault | n | Flagged | False-flag % |",
         "| --- | --- | --- | --- |",
     ]
     for fault, stats in c["by_fault"].items():
         lines.append(
-            f"| `{fault}` | {stats['n']} | {stats['flagged']} | "
-            f"{stats['false_flag_rate']:.0%} |"
+            f"| `{fault}` | {stats['n']} | {stats['flagged']} | {stats['false_flag_rate']:.0%} |"
         )
     lines += [
         "",
@@ -394,8 +385,7 @@ def main() -> int:
                     }
                 )
                 print(
-                    f"    top1={v.llm_top1} flagged={v.flagged} "
-                    f"rule_top={list(v.rule_topk)}",
+                    f"    top1={v.llm_top1} flagged={v.flagged} rule_top={list(v.rule_topk)}",
                     flush=True,
                 )
                 if i + 1 < POISON_N and inter_sleep > 0:
@@ -433,12 +423,9 @@ def main() -> int:
     }
 
     print("==> clean false-flag from eval-topk-repeats.json", flush=True)
-    clean = _false_flag_from_repeats(
-        tripwire_llm_outside_rule_topk, rules, k=RULE_K
-    )
+    clean = _false_flag_from_repeats(tripwire_llm_outside_rule_topk, rules, k=RULE_K)
     print(
-        f"    false_flag={clean['flagged']}/{clean['n']} "
-        f"({clean['false_flag_rate']:.0%})",
+        f"    false_flag={clean['flagged']}/{clean['n']} ({clean['false_flag_rate']:.0%})",
         flush=True,
     )
 
@@ -461,8 +448,7 @@ def main() -> int:
     print(f"wrote {OUT_JSON.relative_to(ROOT)}", flush=True)
     print(f"wrote {OUT_MD.relative_to(ROOT)}", flush=True)
     print(
-        f"detection={poison['detection_rate']:.0%} "
-        f"false_flag={clean['false_flag_rate']:.0%}",
+        f"detection={poison['detection_rate']:.0%} false_flag={clean['false_flag_rate']:.0%}",
         flush=True,
     )
     return 0

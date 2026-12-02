@@ -73,9 +73,7 @@ def test_capture_local_manifest_shape() -> None:
 def test_local_scored_run_pins_manifest(client: TestClient) -> None:
     outcome = run_scenario(
         "bad_deploy",
-        baseline_fn=lambda: BaselineGateResult(
-            ok=True, payload={"ok": True}, detail="ok"
-        ),
+        baseline_fn=lambda: BaselineGateResult(ok=True, payload={"ok": True}, detail="ok"),
         inject=False,
     )
     # Advance to FAULT_INJECTED without real inject for evaluate path

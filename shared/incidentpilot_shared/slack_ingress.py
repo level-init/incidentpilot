@@ -24,9 +24,7 @@ class PersistSlackInteractionResult:
     interaction_type: str
 
 
-def _fetch_by_trigger(
-    conn: Connection, trigger_id: str
-) -> PersistSlackInteractionResult | None:
+def _fetch_by_trigger(conn: Connection, trigger_id: str) -> PersistSlackInteractionResult | None:
     with conn.cursor() as cur:
         cur.execute(
             """

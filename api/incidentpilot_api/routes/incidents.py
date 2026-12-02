@@ -50,7 +50,9 @@ def _as_str_list(value: object) -> list[str]:
         return []
     if isinstance(value, str):
         return [value] if value else []
-    return [str(v) for v in list(value)]
+    if isinstance(value, (list, tuple, set, frozenset)):
+        return [str(v) for v in value]
+    return [str(value)]
 
 
 def _row_to_incident(row: dict[str, object]) -> IncidentOut:

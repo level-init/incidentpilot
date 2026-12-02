@@ -11,7 +11,7 @@ Generated: `2026-12-02T06:23:50Z` · git `b8c4675`
 | `sm3_failed_healthcheck` | Failed validation / health-check leaves incident unresolved (DEGRADED) | **pass** |
 | `sm4_rollback_restores` | Rollback restores the prior revision | **pass** |
 
-## Resume-safe wording
+## Measured results
 
 - Policy-gated remediations: approval cannot bypass BLOCK; REQUIRE_APPROVAL gates execution until approved.
 - Concurrent approve is single-use; verified rollback applies once and restores the prior revision.

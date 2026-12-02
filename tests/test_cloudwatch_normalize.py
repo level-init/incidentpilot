@@ -42,9 +42,7 @@ def test_cloudwatch_sns_fixture_same_shape_as_am() -> None:
     assert len(am) == 1 and len(cw) == 1
 
     am_alert, cw_alert = am[0], cw[0]
-    assert {f.name for f in fields(NormalizedAlert)} == {
-        f.name for f in fields(type(am_alert))
-    }
+    assert {f.name for f in fields(NormalizedAlert)} == {f.name for f in fields(type(am_alert))}
     assert type(am_alert) is type(cw_alert) is NormalizedAlert
 
     for name in (

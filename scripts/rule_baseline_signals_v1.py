@@ -188,15 +188,9 @@ def rank_rule_baseline(
             ranked.append(k)
 
     # --- Pattern detectors (order matters) ---
-    mechs = {
-        svc: _mechanism_for_service(svc, sigs) for svc, sigs in by_svc.items()
-    }
+    mechs = {svc: _mechanism_for_service(svc, sigs) for svc, sigs in by_svc.items()}
     # Dual cause: two distinct mechanism families both present and loud.
-    loud_mechs = [
-        mechs[svc]
-        for loud, svc in scored
-        if loud > 0.25 and mechs.get(svc)
-    ]
+    loud_mechs = [mechs[svc] for loud, svc in scored if loud > 0.25 and mechs.get(svc)]
     uniq = []
     for m in loud_mechs:
         if m and m not in uniq:
@@ -321,25 +315,30 @@ def _signature_confidence(
             known_mech = True
     top = ranked[0] if ranked else ""
     # Strong known signatures.
-    if known_mech and max_loud >= 0.5 and top in {
-        "memory_leak",
-        "cpu_exhaustion",
-        "bad_deploy",
-        "dependency_timeout",
-        "db_exhaustion",
-        "queue_backlog",
-        "bad_config",
-        "cascading_failure",
-        "retry_storm",
-        "gray_failure",
-        "dual_cause",
-        "canary_partial",
-        "delayed_deploy",
-        "rollback_ineffective",
-        "innocent_deploy",
-        "misleading_deploy",
-        "red_herring",
-    }:
+    if (
+        known_mech
+        and max_loud >= 0.5
+        and top
+        in {
+            "memory_leak",
+            "cpu_exhaustion",
+            "bad_deploy",
+            "dependency_timeout",
+            "db_exhaustion",
+            "queue_backlog",
+            "bad_config",
+            "cascading_failure",
+            "retry_storm",
+            "gray_failure",
+            "dual_cause",
+            "canary_partial",
+            "delayed_deploy",
+            "rollback_ineffective",
+            "innocent_deploy",
+            "misleading_deploy",
+            "red_herring",
+        }
+    ):
         return "high", min(1.0, 0.55 + 0.45 * max_loud)
     if known_mech and max_loud >= 0.25:
         return "medium", 0.4

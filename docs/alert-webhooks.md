@@ -47,12 +47,13 @@ The workflow advances **DETECTED → TRIAGING → INVESTIGATING**, then (G10)
 kicks off a default collect cycle and waits for ``EvidenceUpdated`` so
 citable EV-ids exist for reasoning.
 
-## CloudWatch (F3)
+## CloudWatch (F3) — library only
 
 `CloudWatchAdapter` normalizes CW alarm / SNS notification fixtures to the
 **same** `NormalizedAlert` shape (`source=cloudwatch`, fingerprint `cw:<sha256>`).
-HTTP ingress for CW is optional later — F3 is the adapter + unit fixtures.
-See `tests/fixtures/cloudwatch_alarm_*.json` and `tests/test_cloudwatch_normalize.py`.
+**No HTTP ingress yet** — there is no `POST /webhooks/alerts/cloudwatch`.
+Live alert ingest today is Alertmanager only. See fixtures/tests and
+[unfinished-surfaces.md](unfinished-surfaces.md).
 
 ## Admin scope (M8)
 

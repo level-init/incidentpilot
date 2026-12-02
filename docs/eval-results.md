@@ -27,7 +27,7 @@ Deterministic Level-2 scored harness + GroundTruth dual-stage pins (operational 
 | `bad-config` | `bad_config` | pass | pass | pass | EVALUATED |
 | `cascading-failure` | `cascading_failure` | pass | pass | pass | EVALUATED |
 
-## Resume-safe wording
+## Measured results
 
 - Scored **8/8** injected-fault ScenarioRuns (operational + postmortem GroundTruth pins, Level-2 harness, `LLM_PROVIDER=fake`).
 - Do **not** claim LLM top-k ranking from this matrix; that needs a separate ranking experiment.

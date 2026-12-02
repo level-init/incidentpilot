@@ -50,9 +50,7 @@ def _db_available() -> bool:
                 )
                 row = cur.fetchone()
                 return (
-                    row is not None
-                    and int(row[0]) >= 2
-                    and "DISABLE_FEATURE_FLAG" in list(row[1])
+                    row is not None and int(row[0]) >= 2 and "DISABLE_FEATURE_FLAG" in list(row[1])
                 )
     except Exception:
         return False

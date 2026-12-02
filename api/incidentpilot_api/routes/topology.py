@@ -21,9 +21,7 @@ router = APIRouter(tags=["topology"])
 
 @router.get("/topology/dependencies", response_model=DependencyMapOut)
 def get_topology_dependencies(
-    conn: Annotated[
-        Connection, Depends(get_conn_with_permission(Permission.INCIDENT_READ))
-    ],
+    conn: Annotated[Connection, Depends(get_conn_with_permission(Permission.INCIDENT_READ))],
     environment: str = Query(default="local", min_length=1, max_length=64),
 ) -> dict[str, Any]:
     """Catalog service dependency graph for the environment."""
@@ -36,9 +34,7 @@ def get_topology_dependencies(
 )
 def get_incident_dependency_map(
     incident_id: UUID,
-    conn: Annotated[
-        Connection, Depends(get_conn_with_permission(Permission.INCIDENT_READ))
-    ],
+    conn: Annotated[Connection, Depends(get_conn_with_permission(Permission.INCIDENT_READ))],
     environment: str = Query(default="local", min_length=1, max_length=64),
 ) -> dict[str, Any]:
     """Incident overlay: linked services + 1-hop upstream/downstream propagation."""
@@ -50,6 +46,4 @@ def get_incident_dependency_map(
         if cur.fetchone() is None:
             raise HTTPException(status_code=404, detail="incident not found")
     linked = incident_service_keys(conn, incident_id=incident_id)
-    return build_dependency_map(
-        conn, environment=environment, linked_keys=linked
-    )
+    return build_dependency_map(conn, environment=environment, linked_keys=linked)

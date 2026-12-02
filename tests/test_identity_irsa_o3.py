@@ -34,9 +34,7 @@ def test_identity_kustomization_has_namespaces_and_sas() -> None:
 
 
 def test_remediation_kustomize_uses_identity_not_duplicate_sa() -> None:
-    kust = (ROOT / "deploy/k8s/remediation/kustomization.yaml").read_text(
-        encoding="utf-8"
-    )
+    kust = (ROOT / "deploy/k8s/remediation/kustomization.yaml").read_text(encoding="utf-8")
     assert "../identity" in kust
     assert "serviceaccount.yaml" not in kust
     assert not (ROOT / "deploy/k8s/remediation/serviceaccount.yaml").exists()
@@ -50,9 +48,7 @@ def test_irsa_module_maps_each_class() -> None:
     assert "AssumeRoleWithWebIdentity" in main
     assert "AdministratorAccess" not in main
     assert "incidentpilot-eval" in vars_tf
-    staging = (
-        ROOT / "deploy/terraform/environments/staging/main.tf"
-    ).read_text(encoding="utf-8")
+    staging = (ROOT / "deploy/terraform/environments/staging/main.tf").read_text(encoding="utf-8")
     assert 'source = "../../modules/irsa"' in staging
     assert "aws_iam_openid_connect_provider" in staging
 

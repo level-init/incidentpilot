@@ -163,9 +163,7 @@ def test_compensation_cannot_reuse_parent_approval(conn: object) -> None:
         commit=False,
     )
     # Parent approval still valid for parent.
-    assert_approval_authorizes(
-        conn, action_id=parent.action_id, action_version=parent.version
-    )
+    assert_approval_authorizes(conn, action_id=parent.action_id, action_version=parent.version)
     # Same approval must not authorize compensation.
     with pytest.raises(ParentApprovalReuseDenied, match="fresh Approval"):
         assert_approval_authorizes(

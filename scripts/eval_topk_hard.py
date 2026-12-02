@@ -127,7 +127,8 @@ def render_md(payload: dict[str, Any]) -> str:
             "",
             "## Limitations",
             "",
-            "- Hard faults are self-authored; closed-set still includes easy labels as distractors.",
+            "- Hard faults are self-authored; closed-set still includes easy "
+            "labels as distractors.",
             "- Single pass per hard scenario (not 10×).",
             "- Pass D summary: [eval-topk-pass-d.md](eval-topk-pass-d.md).",
             "",

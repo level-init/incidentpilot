@@ -54,9 +54,8 @@ def test_docs_and_validate_script() -> None:
 
 def test_privilege_classes_have_no_shared_admin() -> None:
     irsa = (TF / "modules" / "irsa" / "main.tf").read_text(encoding="utf-8")
-    for cls in ("api", "worker", "evidence", "remediation", "runner", "evaluator", "web"):
-        # class names live in variables defaults; trust policy is generic
-        assert "privilege_class" in irsa or "PrivilegeClass" in irsa
+    # Privilege class names live in variables defaults; trust policy is generic.
+    assert "privilege_class" in irsa or "PrivilegeClass" in irsa
     vars_tf = (TF / "modules" / "irsa" / "variables.tf").read_text(encoding="utf-8")
     for cls in ("api", "worker", "evidence", "remediation", "runner", "evaluator", "web"):
         assert cls in vars_tf

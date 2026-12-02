@@ -107,7 +107,8 @@ Closed-set RCA on a self-authored sim — not a claim about arbitrary fleets.
 | [docs/alert-webhooks.md](docs/alert-webhooks.md) | Alert ingest: AM webhook (F1/F2) + CW adapter (F3) |
 | [docs/evidence.md](docs/evidence.md) | Evidence producers + fingerprint dedup (G1) |
 | [docs/auth.md](docs/auth.md) | Session identity (stub → OIDC contract) |
-| [docs/temporal-queues.md](docs/temporal-queues.md) | Temporal task queues + Freeze-9 consumers |
+| [docs/temporal-queues.md](docs/temporal-queues.md) | Temporal task queues + privilege classes |
+| [docs/unfinished-surfaces.md](docs/unfinished-surfaces.md) | Library-only / not-yet-HTTP surfaces (honest gates) |
 | [openapi/openapi.json](openapi/openapi.json) | Published HTTP OpenAPI contract |
 
 ## Repository layout
@@ -116,7 +117,7 @@ Closed-set RCA on a self-authored sim — not a claim about arbitrary fleets.
 | --- | --- |
 | `api/` | `incidentpilot-api` (FastAPI) |
 | `worker/` | `incidentpilot-worker` (Temporal + reasoning) |
-| `remediation_worker/` | privileged remediation execute |
+| `remediation_worker/` | remediation queue + execute library (see temporal-queues) |
 | `web/` | `incidentpilot-web` dashboard |
 | `shared/` | shared domain library |
 | `adapters/` | outbound integrations |
@@ -161,9 +162,12 @@ git checkout dev
 
 make bootstrap   # creates .venv + installs ruff, mypy, pytest
 make lint        # ruff check + format check + mypy
-make test        # pytest smoke imports
+make test        # pytest suite (Postgres-dependent tests may skip)
 make format      # auto-fix lint + format (optional)
 ```
+
+License: [Apache-2.0](LICENSE). Security reports: [SECURITY.md](SECURITY.md).
+Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 | Target | Purpose |
 | --- | --- |
@@ -171,7 +175,7 @@ make format      # auto-fix lint + format (optional)
 | `make lint` | Ruff lint + format check + mypy |
 | `make format` | Apply ruff fixes / format |
 | `make typecheck` | mypy only |
-| `make test` | pytest (scaffold smoke tests for now) |
+| `make test` | pytest suite (domain, remedia, eval, MCP, …) |
 | `make compose-core` | Start `core` infra (Postgres, Temporal, local S3 + buckets) |
 | `make compose-full` | Start all profiles (includes optional Redis) |
 | `make compose-down` | Stop compose services |

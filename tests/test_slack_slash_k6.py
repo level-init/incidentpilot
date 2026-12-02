@@ -125,9 +125,7 @@ def _signed(form: dict[str, str], *, secret: str) -> tuple[bytes, dict[str, str]
 
 
 @pytest.mark.skipif(not _db_available(), reason="Postgres not reachable")
-def test_slash_status_evidence_resolve(
-    client: TestClient, slack_secret: str
-) -> None:
+def test_slash_status_evidence_resolve(client: TestClient, slack_secret: str) -> None:
     iid = uuid.uuid4()
     public_id = f"INC-K6-{iid.hex[:8]}"
     with psycopg.connect(_dsn()) as conn, conn.cursor() as cur:

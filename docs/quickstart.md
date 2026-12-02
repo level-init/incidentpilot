@@ -136,7 +136,7 @@ Default clone stays on `LLM_PROVIDER=fake` (no key).
 ```bash
 # in .env — use YOUR key; never commit
 LLM_PROVIDER=gemini
-LLM_MODEL=gemini-2.0-flash
+LLM_MODEL=gemini-3.1-flash-lite-preview
 LLM_API_KEY=your-key-here
 # or: GEMINI_API_KEY=your-key-here
 ```

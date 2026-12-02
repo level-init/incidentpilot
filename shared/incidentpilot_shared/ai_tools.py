@@ -84,7 +84,6 @@ DENIED_TOOL_NAMES: Final[frozenset[str]] = frozenset(
 )
 
 
-
 class _StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

@@ -130,9 +130,7 @@ def verify_execution_attempt(
         )
 
     if action_id is not None and action_id != sor_action_id:
-        raise BindingMismatchError(
-            f"action_id mismatch: claimed {action_id}, SoR {sor_action_id}"
-        )
+        raise BindingMismatchError(f"action_id mismatch: claimed {action_id}, SoR {sor_action_id}")
     if action_version is not None and int(action_version) != sor_version:
         raise BindingMismatchError(
             f"action_version mismatch: claimed {action_version}, SoR {sor_version}"

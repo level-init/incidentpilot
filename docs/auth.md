@@ -18,6 +18,10 @@ HTTP: `Authorization: Bearer <token>` only. Identity headers like `X-Actor` are
 
 ## Local stub (`AUTH_MODE=stub`, default)
 
+**Local / kind only.** Never expose stub auth on a shared network. Helm base and
+staging/demo charts use stub until OIDC is implemented. Unknown `AUTH_MODE`
+values **fail fast** (no silent stub fallback).
+
 | Bearer token | `actor_id` | ops role | `eval_entitled` |
 | --- | --- | --- | --- |
 | `local-dev` | `user_local_dev` | responder | no |
@@ -91,6 +95,7 @@ denied on `eval.ground_truth`) remains the second line of defense — see
    `principal.actor_id` from `get_principal()`.
 
 Until OIDC is wired, leave `AUTH_MODE=stub` for local Compose.
+Tracked as unfinished: [unfinished-surfaces.md](unfinished-surfaces.md).
 
 ## Edge vs app auth (O5)
 

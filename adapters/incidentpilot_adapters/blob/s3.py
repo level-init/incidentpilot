@@ -78,9 +78,7 @@ class S3BlobStore:
                     Metadata={"sha256": digest},
                 )
             except Exception as exc:  # noqa: BLE001
-                raise BlobStoreError(
-                    f"s3 put failed for s3://{self.bucket}/{key}: {exc}"
-                ) from exc
+                raise BlobStoreError(f"s3 put failed for s3://{self.bucket}/{key}: {exc}") from exc
             return BlobPutResult(
                 uri=f"s3://{self.bucket}/{key}",
                 sha256=digest,
@@ -92,9 +90,7 @@ class S3BlobStore:
         except BlobStoreError:
             raise
         except Exception as exc:  # noqa: BLE001
-            raise BlobStoreError(
-                f"s3 put failed for s3://{self.bucket}/{key}: {exc}"
-            ) from exc
+            raise BlobStoreError(f"s3 put failed for s3://{self.bucket}/{key}: {exc}") from exc
         return BlobPutResult(
             uri=f"s3://{self.bucket}/{key}",
             sha256=digest,
@@ -167,9 +163,7 @@ class S3BlobStore:
         try:
             with urlopen(req, timeout=30) as resp:  # noqa: S310 — configured S3/MinIO endpoint
                 if resp.status not in (200, 201, 204):
-                    raise BlobStoreError(
-                        f"s3 put unexpected status {resp.status} for {url}"
-                    )
+                    raise BlobStoreError(f"s3 put unexpected status {resp.status} for {url}")
         except HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")[:500]
             raise BlobStoreError(f"HTTP {exc.code} putting {url}: {detail}") from exc
@@ -206,9 +200,7 @@ def resolve_ai_artifacts_blob_store() -> S3BlobStore | None:
 
 
 def build_postmortem_export_blob_store() -> S3BlobStore:
-    bucket = os.environ.get(
-        "S3_BUCKET_POSTMORTEM_EXPORTS", "incidentpilot-postmortem-exports"
-    )
+    bucket = os.environ.get("S3_BUCKET_POSTMORTEM_EXPORTS", "incidentpilot-postmortem-exports")
     return S3BlobStore(bucket=bucket)
 
 

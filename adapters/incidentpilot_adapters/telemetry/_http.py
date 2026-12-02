@@ -25,8 +25,6 @@ def get_json(url: str, *, params: dict[str, Any], timeout: float = 15.0) -> Any:
             return json.loads(body) if body else {}
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:500]
-        raise TelemetryHttpError(
-            f"HTTP {exc.code} from {url}: {detail}", status=exc.code
-        ) from exc
+        raise TelemetryHttpError(f"HTTP {exc.code} from {url}: {detail}", status=exc.code) from exc
     except urllib.error.URLError as exc:
         raise TelemetryHttpError(f"request failed for {url}: {exc}") from exc

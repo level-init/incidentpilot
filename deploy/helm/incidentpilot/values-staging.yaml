@@ -39,7 +39,9 @@ api:
       cpu: "1"
       memory: 1Gi
   env:
-    AUTH_MODE: oidc
+    # OIDC is not implemented yet (API returns 501). Keep stub until wired;
+    # do not imply OIDC is active. See docs/auth.md / SECURITY.md.
+    AUTH_MODE: stub
     CORS_ORIGINS: "https://staging.incidentpilot.example"
 
 worker:
