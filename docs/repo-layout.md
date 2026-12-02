@@ -83,7 +83,7 @@ Self-host Gemini with your key: [byo-llm.md](byo-llm.md).
 
 ## Demo guide (P8)
 
-Scored bad-deployment portfolio path: [demo-guide.md](demo-guide.md).
+Scored bad-deployment path: [demo-guide.md](demo-guide.md).
 
 ## Python packages
 

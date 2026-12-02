@@ -151,7 +151,7 @@ def main() -> int:
     lines.extend(
         [
             "",
-            "## Resume-safe wording",
+            "## Measured results",
             "",
             "- Official MCP stdio server (`scripts/mcp_server.py`, `mcp` SDK) "
             "wraps H3 `AiToolBroker`: `tools/list` / `tools/call` expose only "
