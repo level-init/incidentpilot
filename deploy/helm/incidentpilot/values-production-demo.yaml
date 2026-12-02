@@ -38,7 +38,8 @@ api:
       cpu: "1"
       memory: 1Gi
   env:
-    AUTH_MODE: oidc
+    # OIDC not wired yet — stub only for local/demo charts. See docs/auth.md.
+    AUTH_MODE: stub
     CORS_ORIGINS: "https://demo.incidentpilot.example"
 
 worker:
