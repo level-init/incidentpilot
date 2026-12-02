@@ -4,8 +4,9 @@ Portfolio demo someone else can follow. Primary path: **scored
 `bad-deployment`** (N9) with the Level-2 approval harness (no Slack required).
 For a shorter “first alert” path, use [quickstart.md](quickstart.md).
 
-**Audience:** engineers cloning the product repo. Marketing site is out of
-scope here (Q3 sibling repo).
+**Audience:** engineers cloning the product repo. Public story site:
+[incidentpilot-site](https://level-init.github.io/incidentpilot-site/)
+(Q3 sibling repo — brochure only).
 
 ## What you will show
 
