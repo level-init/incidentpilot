@@ -45,8 +45,8 @@ transitions, and outbox rules cannot be bypassed.
 | `export_postmortem_package_command` | FINAL export package + best-effort S3 archive (L6) |
 | `attach_alert_command` | Set `alert.incident_id` |
 | `correlate_alert_command` | Fingerprint/time/service match or create (F4) |
-| `propose_hypothesis_command` | SYSTEM insert PROPOSED hypothesis; resolve EV citations (H4) |
-| `rank_hypotheses_command` | Heuristic rank/score for PROPOSED rows (not LEADING/CONFIRM) |
+| `propose_hypothesis_command` | SYSTEM insert PROPOSED hypothesis; resolve EV citations (H4). **Library + tests / AI broker — not a public HTTP route** ([unfinished-surfaces.md](unfinished-surfaces.md)) |
+| `rank_hypotheses_command` | Heuristic rank/score for PROPOSED rows (not LEADING/CONFIRM). **Same — not exposed on API yet** |
 | `resolve_incident_evidence_refs` | Map `EV-…` / uuid cites → evidence UUIDs on an incident |
 | `diagnose_incident_command` | SYSTEM gate: mark LEADING + `INVESTIGATING→DIAGNOSED` (H5); AI denied |
 | `create_runbook_command` / `create_runbook_version_command` | Draft runbook + version (H6) |

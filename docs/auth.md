@@ -95,6 +95,7 @@ denied on `eval.ground_truth`) remains the second line of defense — see
    `principal.actor_id` from `get_principal()`.
 
 Until OIDC is wired, leave `AUTH_MODE=stub` for local Compose.
+Tracked as unfinished: [unfinished-surfaces.md](unfinished-surfaces.md).
 
 ## Edge vs app auth (O5)
 
