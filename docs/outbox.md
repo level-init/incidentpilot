@@ -1,7 +1,9 @@
 # Outbox and idempotency (B6)
 
 IncidentPilot uses a **transactional outbox** instead of Kafka for durable
-async intents (Temporal signals, Slack notifications, etc.).
+async intents (Temporal signals, Slack notifications, etc.). Optional Kafka for
+**alert ingress / fan-out only** is specified in [kafka-ingress.md](kafka-ingress.md)
+(Epic R) and must not replace this outbox.
 
 ## At-least-once semantics
 

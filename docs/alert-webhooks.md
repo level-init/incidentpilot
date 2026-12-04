@@ -3,6 +3,10 @@
 Separate ingress for Alertmanager. **Not** Slack HMAC — AM uses bearer,
 basic, or a shared custom header.
 
+Optional Kafka dual-publish / consumer paths (Epic R) are defined in
+[kafka-ingress.md](kafka-ingress.md). The webhook correlate path remains the
+default and does not require Kafka.
+
 ## Endpoint
 
 ```http
