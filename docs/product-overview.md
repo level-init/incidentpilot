@@ -100,7 +100,7 @@ Configurable per service / action / environment / severity.
 | Domain system of record | PostgreSQL |
 | Vector / hybrid retrieval | pgvector + Postgres FTS |
 | Evidence graph | Postgres relations (Neo4j not assumed) |
-| Event-driven delivery | Transactional outbox (Kafka not required) |
+| Event-driven delivery | Transactional outbox (Kafka not required for domain intents; optional alert ingress — [kafka-ingress.md](kafka-ingress.md)) |
 | Blobs / raw refs | S3 / MinIO |
 | Cache | Redis optional, never authoritative |
 
